@@ -2,7 +2,7 @@
 import "../styles/global.css";
 import { buildSeo, organizationJsonLd, websiteJsonLd, type SeoProps } from "../lib/seo";
 import { GA_MEASUREMENT_ID } from "../lib/analytics";
-import { urls } from "../lib/urls";
+import { urls, LOGO_URL } from "../lib/urls";
 
 interface Props extends SeoProps {
   structuredData?: object[];
@@ -45,6 +45,7 @@ const gaId = import.meta.env.PROD ? GA_MEASUREMENT_ID : "";
     <meta name="twitter:image" content={seo.ogImage} />
 
     <meta name="theme-color" content="#ffffff" />
+    <link rel="preconnect" href={new URL(LOGO_URL).origin} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

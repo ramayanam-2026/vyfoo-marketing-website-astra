@@ -57,6 +57,19 @@ Reusable pieces: `ui/Icon` (single SVG icon set), `ui/BrandLogo`, `navigation/Si
 `ArchitectureDiagram`, `HQDashboardPreview`, `FaqAccordion`, `LeakageCalculator`,
 `conversion/EnterpriseLeadForm`, `conversion/ContactForm`.
 
+## Brand assets
+
+The header and footer use the official logo hosted on Vercel Blob: `LOGO_URL` in
+`src/lib/urls.ts` (override with `PUBLIC_VYFOO_LOGO_URL`). It is shown 36px tall (capped at
+176px wide so a wide lockup cannot crowd the nav), sits on a white plate in the dark footer so
+it stays legible, and is the `logo` in the Organization structured data. If the image ever
+fails to load, the original gradient "V" lockup takes over automatically.
+
+**Still placeholders:** the favicon (`public/favicon.svg`, `favicon.ico`), the apple-touch icon,
+and the social share image (`public/images/og-default.png`) show the placeholder "V" mark. They
+need the logo file itself (not just a hosted URL) to be regenerated; hosting the file in
+`public/` would also remove the dependency on the external URL.
+
 ## Configuration
 
 Copy `.env.example` to `.env`. Nothing is required to build.
@@ -69,6 +82,7 @@ Copy `.env.example` to `.env`. Nothing is required to build.
 | `PUBLIC_VYFOO_APP_URL` | Base app URL (reserved) | none |
 | `PUBLIC_VYFOO_LEADS_ENDPOINT` | Webhook that receives all three lead forms | forms say they are not connected (mailto fallback) |
 | `PUBLIC_GA_MEASUREMENT_ID` | Optional GA4 ID override | `G-14XFNTXMSY` (see `src/lib/analytics.ts`) |
+| `PUBLIC_VYFOO_LOGO_URL` | Optional logo image override | Vercel Blob logo (see `src/lib/urls.ts`) |
 
 All CTA destinations are centralised in `src/lib/urls.ts`. `PUBLIC_` values are inlined
 into the browser bundle, so never put secrets in them.

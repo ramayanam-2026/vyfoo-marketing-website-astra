@@ -1,4 +1,4 @@
-import { SITE_NAME, SITE_URL } from "./urls";
+import { SITE_NAME, SITE_URL, LOGO_URL } from "./urls";
 
 export interface SeoProps {
   title: string;
@@ -30,7 +30,7 @@ export function organizationJsonLd() {
     "@type": "Organization",
     name: "Vyfoo",
     url: SITE_URL,
-    logo: new URL("/icons/vyfoo-logo.svg", SITE_URL).toString(),
+    logo: LOGO_URL,
     parentOrganization: {
       "@type": "Organization",
       name: "VYQDA Technologies",

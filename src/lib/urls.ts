@@ -48,6 +48,13 @@ export const urls = {
  */
 export const leadsEndpoint: string = (env.PUBLIC_VYFOO_LEADS_ENDPOINT ?? "").trim();
 
+/**
+ * Official Vyfoo logo, hosted by the owner on Vercel Blob (a public asset, safe to commit).
+ * Override with PUBLIC_VYFOO_LOGO_URL. Used by the header/footer lockup and structured data.
+ */
+export const LOGO_URL: string =
+  (env.PUBLIC_VYFOO_LOGO_URL ?? "").trim() || "https://thm48z6y8bsrgthx.public.blob.vercel-storage.com/vyfoo-logo";
+
 export const CONTACT_EMAIL = "contact@vyfoo.com";
 export const CONTACT_PHONE = "+91 72172 15635";
 export const COMPANY_NAME = "VYQDA Technologies";
