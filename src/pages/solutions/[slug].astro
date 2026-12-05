@@ -1,38 +1,44 @@
 ---
 import MarketingLayout from "../../layouts/MarketingLayout.astro";
+import FaqSection from "../../components/marketing/FaqSection.astro";
 import { solutions } from "../../data/solutions";
 import { urls } from "../../lib/urls";
-import { breadcrumbJsonLd } from "../../lib/seo";
+import { breadcrumbJsonLd, faqJsonLd } from "../../lib/seo";
 
 export function getStaticPaths() {
   return solutions.map((s) => ({ params: { slug: s.slug }, props: { solution: s } }));
 }
 
 const { solution } = Astro.props;
+const path = `/solutions/${solution.slug}`;
+const enterprise = solution.category === "enterprise";
 ---
 <MarketingLayout
-  title={`Restaurant OS for ${solution.name} — Vyfoo`}
+  title={`Restaurant OS for ${solution.name}`}
   description={`${solution.headline} Built for ${solution.buyer}.`}
-  path={`/solutions/${solution.slug}`}
-  structuredData={[breadcrumbJsonLd([
-    { name: "Home", path: "/" },
-    { name: "Solutions", path: "/solutions" },
-    { name: solution.name, path: `/solutions/${solution.slug}` },
-  ])]}
+  path={path}
+  structuredData={[
+    breadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Solutions", path: "/solutions" },
+      { name: solution.name, path },
+    ]),
+    faqJsonLd(solution.faqs),
+  ]}
 >
   <section class="page-hero">
     <div class="container">
       <p class="breadcrumbs"><a href="/">Home</a> / <a href="/solutions">Solutions</a> / {solution.name}</p>
-      <span class="tag">{solution.category === "enterprise" ? "Enterprise" : "Specialized"}</span>
+      <span class="tag">{enterprise ? "Enterprise" : "Specialized"}</span>
       <h1>{solution.headline}</h1>
       <p>Built for {solution.buyer}.</p>
       <div class="cta-group">
-        {solution.category === "enterprise" ? (
+        {enterprise ? (
           <a class="btn btn--primary" href={urls.bookDemo}>Book Enterprise Demo</a>
         ) : (
           <a class="btn btn--primary" href={urls.startTrial}>Start Free Trial</a>
         )}
-        <a class="btn btn--ghost" href={urls.contact}>Talk to us</a>
+        <a class="btn btn--ghost" href={enterprise ? urls.startTrial : urls.bookDemo}>{enterprise ? "Start Free Trial" : "Book Enterprise Demo"}</a>
       </div>
     </div>
   </section>
@@ -53,34 +59,36 @@ const { solution } = Astro.props;
           <ul class="check-list">{solution.focusAreas.map((f: string) => <li>{f}</li>)}</ul>
         </div>
         <div class="card">
-          <h3>Mapped capabilities</h3>
+          <h3>Vyfoo capabilities that apply</h3>
           <ul>
             {solution.mappedCapabilities.map((m: { module: string; href: string; note: string }) => (
-              <li><a href={m.href}>{m.module}</a> — {m.note}</li>
+              <li><a href={m.href}>{m.module}</a>: {m.note}</li>
             ))}
           </ul>
+          {solution.integrationNote && <p class="integration"><span class="integration__label">Integrations</span>{solution.integrationNote}</p>}
         </div>
       </div>
-      {solution.integrationCaveat && (
-        <p class="caveat-note">{solution.integrationCaveat}</p>
-      )}
     </div>
   </section>
+
+  <FaqSection faqs={solution.faqs} title={`${solution.name}: common questions`} tone="subtle" />
 
   <section class="section section--ink">
     <div class="container cta-split">
       <div>
         <h2>See it on your menu, your way.</h2>
-        <p>Talk through how Vyfoo maps to your specific operating model.</p>
+        <p>Talk through how Vyfoo maps to your operating model.</p>
       </div>
-      {solution.category === "enterprise" ? (
-        <a class="btn btn--on-ink btn--lg" href={urls.bookDemo}>Book Enterprise Demo</a>
+      {enterprise ? (
+        <a class="btn btn--on-ink" href={urls.bookDemo}>Book Enterprise Demo</a>
       ) : (
-        <a class="btn btn--on-ink btn--lg" href={urls.startTrial}>Start Free Trial</a>
+        <a class="btn btn--on-ink" href={urls.startTrial}>Start Free Trial</a>
       )}
     </div>
   </section>
 </MarketingLayout>
 
 <style>
+  .integration { margin: var(--space-5) 0 0; padding-top: var(--space-4); border-top: 1px solid var(--color-border); font-size: 0.92rem; }
+  .integration__label { display: block; margin-bottom: var(--space-1); font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-tertiary); }
 </style>

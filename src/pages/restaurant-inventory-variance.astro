@@ -1,40 +1,82 @@
 ---
 import MarketingLayout from "../layouts/MarketingLayout.astro";
+import FaqSection from "../components/marketing/FaqSection.astro";
 import { urls } from "../lib/urls";
+import { breadcrumbJsonLd, faqJsonLd } from "../lib/seo";
+
+const faqs = [
+  {
+    question: "How do you calculate inventory variance?",
+    answer:
+      "Variance is actual usage minus theoretical usage. Theoretical usage is units sold times recipe quantity; actual usage is opening stock plus purchases minus closing stock.",
+  },
+  {
+    question: "Why does inventory variance occur?",
+    answer:
+      "Over-portioning, waste, spoilage, unrecorded comps, receiving errors, and theft all widen the gap between theoretical and actual usage.",
+  },
+  {
+    question: "How accurate is Vyfoo's variance reporting?",
+    answer:
+      "Accuracy follows your inputs: recipes, portion sizes, and stock counts. Vyfoo deducts each sale against its recipe automatically, so the theoretical side stays current.",
+  },
+];
 ---
 <MarketingLayout
   title="Restaurant Inventory Variance Explained"
-  description="What inventory variance is, why it happens in restaurants, and how recipe-based stock deduction in Vyfoo helps connect what's sold to what's actually in stock."
+  description="What inventory variance is, why it happens, how to calculate it, and how Vyfoo's recipe-based stock deduction connects what you sell to what you actually use."
   path="/restaurant-inventory-variance"
+  structuredData={[
+    breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Inventory Variance", path: "/restaurant-inventory-variance" }]),
+    faqJsonLd(faqs),
+  ]}
 >
   <section class="page-hero">
-    <div class="container">
+    <div class="container prose">
       <p class="breadcrumbs"><a href="/">Home</a> / Inventory Variance</p>
-      <h1>The gap between what you bought and what you sold.</h1>
-      <p>Inventory variance is the difference between theoretical stock usage (based on recipes and sales) and actual stock on hand. A widening gap usually points to waste, portioning drift, or unrecorded loss.</p>
+      <h1>The gap between what you sold and what you used.</h1>
+      <p>Inventory variance is the difference between theoretical stock usage, based on recipes and sales, and actual stock on hand. A widening gap points to waste, portioning drift, or unrecorded loss.</p>
     </div>
   </section>
+
   <section class="section section--cream">
     <div class="container prose">
-      <h2>Why variance is hard to see without recipe-based tracking</h2>
-      <p>
-        A till that only records revenue has no way to know how much of an ingredient a sold dish should have used.
-        Recipe-based inventory links each menu item to its ingredients, so a sale automatically deducts expected
-        stock — giving you a theoretical baseline to compare against physical counts.
-      </p>
+      <h2>How variance is calculated</h2>
+      <p class="formula">Variance = actual usage − theoretical usage</p>
+      <ul>
+        <li><strong>Theoretical usage</strong> = units sold × recipe quantity per unit</li>
+        <li><strong>Actual usage</strong> = opening stock + purchases − closing stock</li>
+      </ul>
+      <p>A till that only records revenue cannot produce the theoretical side. Recipe-linked inventory can, because each menu item knows its ingredients.</p>
+      <h2>Why variance happens</h2>
+      <ul>
+        <li>Over-portioning and inconsistent prep</li>
+        <li>Waste and spoilage, especially with perishables</li>
+        <li>Unrecorded comps and staff meals</li>
+        <li>Receiving and counting errors</li>
+        <li>Theft: see <a href="/restaurant-staff-theft-prevention">staff theft prevention</a></li>
+      </ul>
       <h2>What Vyfoo provides</h2>
       <ul>
-        <li>Recipe-linked stock deduction, where recipes are configured</li>
-        <li>Stock monitoring across ingredients</li>
-        <li>Waste and variance workflows, where enabled</li>
+        <li>Recipe-level stock deduction on every sale</li>
+        <li>Live stock levels by ingredient and SKU</li>
+        <li>Waste logging and variance tracking against theoretical usage</li>
+        <li>Purchase and supplier management</li>
       </ul>
-      <p class="caveat-note">The accuracy of variance reporting depends on how completely recipes and portion sizes are configured — it isn't automatic without that setup work.</p>
+      <p>Learn more on the <a href="/features/inventory-management">Inventory &amp; Recipes</a> page, or read the operator guide to <a href="/blog/restaurant-inventory-variance-explained">inventory variance</a>.</p>
     </div>
   </section>
+
+  <FaqSection faqs={faqs} title="Inventory variance: common questions" />
+
   <section class="section section--ink">
     <div class="container cta-split">
       <div><h2>Talk through your recipe setup</h2></div>
-      <a class="btn btn--on-ink btn--lg" href={urls.bookDemo}>Book Enterprise Demo</a>
+      <a class="btn btn--on-ink" href={urls.bookDemo}>Book Enterprise Demo</a>
     </div>
   </section>
 </MarketingLayout>
+
+<style>
+  .formula { padding: var(--space-4) var(--space-5); border-radius: var(--radius-md); background: #fff; border: 1px solid var(--color-border); font-family: var(--font-mono); font-size: 0.95rem; color: var(--color-text-primary); max-width: none; }
+</style>

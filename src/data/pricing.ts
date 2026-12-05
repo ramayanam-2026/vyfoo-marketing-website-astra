@@ -4,7 +4,7 @@ export interface PricingTier {
   id: "starter" | "growth" | "enterprise";
   name: string;
   price: string;
-  priceNote?: string;
+  priceNote: string;
   buyer: string;
   positioning: string;
   included: string[];
@@ -18,21 +18,21 @@ export const pricingTiers: PricingTier[] = [
     id: "starter",
     name: "Starter — Vyfoo Complete",
     price: "$99",
-    priceNote: "/month, single outlet",
+    priceNote: "/month per outlet",
     buyer: "Independent restaurants, cafés, and single-outlet operators",
     positioning:
-      "An integrated operating system for a single location, without a procurement process.",
+      "The all-inclusive restaurant OS for one outlet. $0 setup fee, no lock-in contract, and a 30-day money-back guarantee.",
     included: [
-      "Restaurant POS & billing",
+      "Restaurant POS and billing",
       "Kitchen Display System",
       "QR ordering",
       "Order Status Display",
-      "Inventory & recipes",
+      "Inventory and recipes",
       "Restaurant CRM",
       "Reporting",
       "Staff mobile POS",
-      "WhatsApp-related workflows, where supported",
-      "Setup and training as outlined at signup",
+      "WhatsApp order notifications",
+      "Setup and training",
     ],
     ctaLabel: "Start Free Trial",
     ctaHref: urls.startTrial,
@@ -40,17 +40,17 @@ export const pricingTiers: PricingTier[] = [
   {
     id: "growth",
     name: "Growth",
-    price: "Custom",
-    priceNote: "per-location pricing, subject to confirmed commercial policy",
-    buyer: "Multi-outlet restaurant groups",
+    price: "Per-location",
+    priceNote: "volume pricing for multi-outlet groups",
+    buyer: "Restaurant groups with 2–10 outlets",
     positioning:
-      "For growing groups that need cross-outlet visibility and more coordinated operations than a single-location plan covers.",
+      "Built for 2–10 outlets with centralized HQ menu publishing, cross-store analytics, and guided onboarding.",
     included: [
-      "Everything in Starter, per outlet",
-      "Cross-outlet reporting",
-      "Centralized menu and configuration management",
-      "Regional configuration support",
-      "Onboarding coordination across locations",
+      "Everything in Starter, at every outlet",
+      "Centralized HQ menu publishing",
+      "Cross-store analytics and outlet comparison",
+      "Regional tax configuration per outlet",
+      "Guided onboarding across locations",
     ],
     ctaLabel: "Book a Demo",
     ctaHref: urls.bookDemo,
@@ -60,16 +60,17 @@ export const pricingTiers: PricingTier[] = [
     id: "enterprise",
     name: "Enterprise",
     price: "Custom",
-    buyer: "Large restaurant groups, franchises, and enterprise F&B organizations",
+    priceNote: "annual agreement for 10 to 200+ outlets",
+    buyer: "Franchises and restaurant groups with 10 to 200+ outlets",
     positioning:
-      "For chains and enterprise operators that need scoped rollout planning, governance, and deployment support.",
+      "Tailored rollout playbooks, dedicated onboarding engineering, custom role hierarchies, and priority SLAs on a custom annual agreement.",
     included: [
       "Everything in Growth",
-      "Rollout and migration planning",
-      "Architecture and deployment review",
-      "Integration scoping",
-      "Role, permission, and governance configuration",
-      "Commercial and support terms confirmed during scoping",
+      "Tailored rollout playbooks",
+      "Dedicated onboarding engineering",
+      "Custom role hierarchies",
+      "Priority SLAs",
+      "Custom annual agreement",
     ],
     ctaLabel: "Contact Enterprise Sales",
     ctaHref: urls.talkToSales,
@@ -77,8 +78,30 @@ export const pricingTiers: PricingTier[] = [
 ];
 
 export const starterOfferTerms = [
-  "No credit card required for the trial",
-  "$0 setup fee, as outlined in the current offer",
-  "No long-term lock-in, as outlined in the current offer",
-  "30-day money-back guarantee, as outlined in the current offer — distinct from the free trial itself",
+  "No credit card required for the free trial",
+  "$0 setup fee",
+  "No long-term lock-in contract",
+  "30-day money-back guarantee on your first paid Starter subscription",
+];
+
+export const pricingFaqs = [
+  {
+    question: "Is a credit card required for the trial?",
+    answer: "No. You can start the Starter free trial without entering a credit card.",
+  },
+  {
+    question: "Can I switch plans later?",
+    answer:
+      "Yes. Move from Starter to Growth or Enterprise whenever you add outlets. Talk to our team and we will plan the upgrade with you.",
+  },
+  {
+    question: "What determines Growth and Enterprise pricing?",
+    answer:
+      "Growth is priced per location, with volume pricing across 2–10 outlets. Enterprise is a custom annual agreement for 10 to 200+ outlets, shaped by rollout scope, onboarding engineering, and SLA requirements.",
+  },
+  {
+    question: "Is support included?",
+    answer:
+      "Setup and training are included with Starter. Enterprise adds dedicated onboarding engineering and priority SLAs.",
+  },
 ];

@@ -1,26 +1,210 @@
 ---
 import MarketingLayout from "../layouts/MarketingLayout.astro";
 import { urls } from "../lib/urls";
+import { breadcrumbJsonLd } from "../lib/seo";
+
+interface Blueprint {
+  id: string;
+  title: string;
+  setting: string;
+  replaces: string;
+  flow: { step: string; detail: string }[];
+  controls: string[];
+  rollout: string;
+  modules: { label: string; href: string }[];
+  plan: string;
+  note?: string;
+}
+
+const blueprints: Blueprint[] = [
+  {
+    id: "qsr-chain",
+    title: "Multi-Outlet QSR Chain (12 Locations)",
+    setting:
+      "A twelve-location quick-service brand replacing paper KOTs and fragmented billing with one operating model: station-routed kitchens, token pickup screens, and menus governed from headquarters.",
+    replaces: "Paper KOTs, separate billing tools, and menus edited outlet by outlet.",
+    flow: [
+      { step: "Counter POS at every outlet", detail: "Fast order entry with combos and modifiers feeds a single order stream." },
+      { step: "Station-routed KDS", detail: "Each ticket reaches the fry, grill, or assembly screen that prepares it, with live timers." },
+      { step: "Token OSDS TVs", detail: "Pickup screens show preparing and ready tokens, synced to KDS bump actions." },
+      { step: "Centralized HQ menu governance", detail: "Headquarters publishes menus and pricing once; every outlet receives them." },
+      { step: "Cross-store analytics", detail: "Sales, volume, and product mix compare outlet against outlet." },
+    ],
+    controls: ["Role-based discounts and voids with manager PINs", "Per-outlet sync status for every terminal", "HQ-level reporting without manual rollups"],
+    rollout: "Pilot one outlet, validate hardware and menu setup, then roll out in waves with a review after each.",
+    modules: [
+      { label: "Restaurant POS", href: "/features/restaurant-pos" },
+      { label: "Kitchen Display System", href: "/features/kitchen-display-system" },
+      { label: "Order Status Display", href: "/features/order-status-display" },
+      { label: "Multi-Outlet Management", href: "/features/multi-outlet-management" },
+    ],
+    plan: "Enterprise (10 to 200+ outlets)",
+  },
+  {
+    id: "cloud-kitchen-hub",
+    title: "Multi-Brand Cloud Kitchen Hub (4 Virtual Brands, 1 Shared Commissary Line)",
+    setting:
+      "Four delivery-only brands cooking from one shared commissary line, where prep routing, packaging draw-down, and brand-level margins have to stay separate even though the kitchen is shared.",
+    replaces: "Brand-by-brand spreadsheets and a kitchen that cannot tell which order belongs to which brand.",
+    flow: [
+      { step: "Orders from every brand and channel", detail: "Each order enters one queue, labeled by brand." },
+      { step: "Unified prep-station routing", detail: "Items route to the station that prepares them, regardless of brand." },
+      { step: "Recipe and packaging BOM auto-deduction", detail: "Every sale deducts its ingredients and packaging from shared stock." },
+      { step: "Brand-wise margin reporting", detail: "Sales and ingredient usage roll up per brand for a clear margin view." },
+    ],
+    controls: ["Shared stock with brand-level draw-down", "Brand-by-brand performance reporting", "Waste logging against theoretical usage"],
+    rollout: "Model each brand's menu and recipes, route stations on the shared line, then run brands live one at a time.",
+    modules: [
+      { label: "Kitchen Display System", href: "/features/kitchen-display-system" },
+      { label: "Inventory & Recipes", href: "/features/inventory-management" },
+      { label: "Restaurant Reporting", href: "/features/restaurant-reporting" },
+    ],
+    plan: "Growth or Enterprise, depending on the number of hubs",
+    note: "Delivery-aggregator brand routing is scoped per delivery platform with our integration team.",
+  },
+  {
+    id: "specialty-cafe",
+    title: "High-Velocity Specialty Café & Bakery",
+    setting:
+      "A specialty café whose morning rush is the whole business: drinks and pastry sold in the same minute, perishables that spoil if untracked, and a counter that cannot afford a verbal relay.",
+    replaces: "Shouted drink orders, a single shared screen, and end-of-day guesses at what spoiled.",
+    flow: [
+      { step: "Dual-screen counter POS", detail: "Quick, modifier-heavy order entry at the counter during the rush." },
+      { step: "Espresso and pastry KDS split routing", detail: "The bar sees drinks and the counter sees pastry, from the same order." },
+      { step: "Perishable batch tracking", detail: "Recipe-based deduction and batch-level tracking for milk, dairy, and baked goods." },
+      { step: "Waste and rush reporting", detail: "Waste logging shows what spoiled versus what sold, by day part." },
+    ],
+    controls: ["Modifier notes shown on every bar ticket", "Waste logging against recipe usage", "Day-part sales reporting"],
+    rollout: "Configure drink modifiers and station split first, then recipes and batches, then go live on a quiet day before the first full rush.",
+    modules: [
+      { label: "Restaurant POS", href: "/features/restaurant-pos" },
+      { label: "Kitchen Display System", href: "/features/kitchen-display-system" },
+      { label: "Inventory & Recipes", href: "/features/inventory-management" },
+    ],
+    plan: "Starter ($99/month per outlet)",
+  },
+  {
+    id: "fine-dining-rooftop",
+    title: "Full-Service Fine Dining & Rooftop Bar",
+    setting:
+      "A full-service room and rooftop bar that runs on pacing and accountability: courses fired on time, checks split every way, and every discount or void traceable to a person.",
+    replaces: "Verbal course calls, hand-split checks, and discounts nobody can trace after the shift.",
+    flow: [
+      { step: "Table floor mapping", detail: "Live table states across the dining room and the rooftop." },
+      { step: "Course hold-and-fire pacing", detail: "Courses are held and fired from the POS so the kitchen paces the table." },
+      { step: "Kitchen and bar routing", detail: "Allergy and modifier notes reach the right station on every ticket." },
+      { step: "Seat and item split billing", detail: "Checks split by seat or by item, with discounts applied per item." },
+      { step: "Manager void and discount audit", detail: "Every void and discount is PIN-gated and logged with who approved it." },
+    ],
+    controls: ["Manager PINs for voids, comps, and discounts", "Full audit trail by staff member", "Void and discount reporting for management"],
+    rollout: "Map the floor and tables, configure courses and stations, train floor staff on hold-and-fire, then switch over on a low-cover night.",
+    modules: [
+      { label: "Restaurant POS", href: "/features/restaurant-pos" },
+      { label: "Kitchen Display System", href: "/features/kitchen-display-system" },
+      { label: "Restaurant Reporting", href: "/features/restaurant-reporting" },
+    ],
+    plan: "Starter for one venue; Growth for a group",
+  },
+];
 ---
 <MarketingLayout
-  title="Case Studies"
-  description="Vyfoo customer case studies — published as verified customer stories become available."
+  title="Restaurant Deployment Blueprints & Reference Architectures"
+  description="Four reference architectures for deploying Vyfoo: a multi-outlet QSR chain, a multi-brand cloud kitchen hub, a specialty café and bakery, and a full-service fine dining room with rooftop bar."
   path="/case-studies"
+  structuredData={[breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Deployment Blueprints", path: "/case-studies" }])]}
 >
   <section class="page-hero">
     <div class="container prose">
-      <p class="breadcrumbs"><a href="/">Home</a> / Case Studies</p>
-      <h1>Case studies</h1>
+      <p class="breadcrumbs"><a href="/">Home</a> / Deployment Blueprints</p>
+      <h1>Restaurant Deployment Blueprints &amp; Reference Architectures</h1>
       <p>
-        We publish case studies only once they reflect genuine, verified customer outcomes. This section doesn't
-        have published case studies yet — check back, or talk to our team directly for reference conversations.
+        Four production-ready ways to assemble Vyfoo's modules around the way a restaurant actually operates. Each blueprint
+        shows the order flow, the controls, and the rollout approach for one operating model.
+      </p>
+      <p class="framing">
+        These are reference implementation architectures: they describe how Vyfoo is configured for each operating model. They are
+        not customer case studies and do not report customer results.
       </p>
     </div>
   </section>
+
   <section class="section section--cream">
+    <div class="container">
+      <ul class="jump">
+        {blueprints.map((b) => <li><a href={`#${b.id}`}>{b.title}</a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  {blueprints.map((b, i) => (
+    <section class={`section ${i % 2 === 1 ? "section--cream" : ""}`} id={b.id}>
+      <div class="container blueprint">
+        <div class="blueprint__intro">
+          <span class="tag">Blueprint {i + 1}</span>
+          <h2>{b.title}</h2>
+          <p>{b.setting}</p>
+          <p class="blueprint__replaces"><strong>Replaces:</strong> {b.replaces}</p>
+          <p class="blueprint__rollout"><strong>Rollout approach:</strong> {b.rollout}</p>
+          <p class="blueprint__plan"><strong>Fits:</strong> {b.plan}</p>
+          {b.note && <p class="blueprint__note">{b.note}</p>}
+          <ul class="blueprint__modules">
+            {b.modules.map((m) => <li><a href={m.href}>{m.label}</a></li>)}
+          </ul>
+        </div>
+        <div class="blueprint__arch card">
+          <p class="blueprint__label">Order-flow architecture</p>
+          <ol class="flow">
+            {b.flow.map((f, n) => (
+              <li>
+                <span class="flow__n" aria-hidden="true">{n + 1}</span>
+                <div><strong>{f.step}</strong><p>{f.detail}</p></div>
+              </li>
+            ))}
+          </ol>
+          <p class="blueprint__label blueprint__label--controls">Controls and reporting</p>
+          <ul class="check-list">{b.controls.map((c) => <li>{c}</li>)}</ul>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="section section--ink">
     <div class="container cta-split">
-      <div><h2>Want to speak with a reference customer?</h2></div>
-      <a class="btn btn--primary btn--lg" href={urls.talkToSales}>Talk to Enterprise Sales</a>
+      <div>
+        <h2>Map a blueprint to your operation.</h2>
+        <p>Bring your outlet count, menu, and kitchen layout. We will walk through the architecture that fits.</p>
+      </div>
+      <a class="btn btn--on-ink" href={urls.bookDemo}>Book Enterprise Demo</a>
     </div>
   </section>
 </MarketingLayout>
+
+<style>
+  .framing { margin-top: var(--space-4); padding: var(--space-4) var(--space-5); border-left: 3px solid var(--color-text-primary); background: var(--color-surface-subtle); border-radius: var(--radius-sm); font-size: 0.95rem; }
+  .jump { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-3); grid-template-columns: 1fr; }
+  .jump a { display: block; padding: var(--space-3) var(--space-5); background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-md); text-decoration: none; font-weight: 600; font-size: 0.95rem; color: var(--color-text-primary); transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+  .jump a:hover { border-color: var(--color-border-strong); box-shadow: var(--shadow-sm); }
+  @media (min-width: 760px) { .jump { grid-template-columns: repeat(2, 1fr); } }
+
+  .blueprint { display: grid; gap: var(--space-8); grid-template-columns: minmax(0, 1fr); align-items: start; }
+  @media (min-width: 960px) { .blueprint { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 4rem; } }
+  .blueprint__intro .tag { margin-bottom: var(--space-3); }
+  .blueprint__intro h2 { font-size: clamp(1.6rem, 1.1rem + 1.4vw, 2.25rem); }
+  .blueprint__intro p { max-width: none; }
+  .blueprint__replaces, .blueprint__rollout, .blueprint__plan { font-size: 0.95rem; margin-bottom: var(--space-3); }
+  .blueprint__note { font-size: 0.9rem; color: var(--color-text-tertiary); }
+  .blueprint__modules { list-style: none; padding: 0; margin: var(--space-5) 0 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .blueprint__modules a { display: inline-block; padding: 6px 12px; border-radius: var(--radius-pill); background: #fff; border: 1px solid var(--color-border); font-size: 0.82rem; font-weight: 600; text-decoration: none; color: var(--color-text-primary); }
+  .blueprint__modules a:hover { border-color: var(--color-text-primary); }
+
+  .blueprint__arch { padding: var(--space-8); }
+  .blueprint__label { margin: 0 0 var(--space-4); max-width: none; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-tertiary); }
+  .blueprint__label--controls { margin-top: var(--space-6); padding-top: var(--space-5); border-top: 1px solid var(--color-border); }
+  .flow { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-5); position: relative; }
+  .flow li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: var(--space-4); position: relative; }
+  .flow li:not(:last-child)::before { content: ""; position: absolute; left: calc(1rem - 1px); top: 2rem; bottom: calc(-1 * var(--space-5)); width: 2px; background: var(--color-border); }
+  .flow__n { width: 2rem; height: 2rem; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600; color: #fff; background: var(--color-obsidian); position: relative; z-index: 1; }
+  .flow strong { display: block; color: var(--color-text-primary); font-size: 0.98rem; margin-bottom: 2px; }
+  .flow p { margin: 0; max-width: none; font-size: 0.9rem; }
+  .blueprint__arch .check-list { margin-bottom: 0; }
+</style>

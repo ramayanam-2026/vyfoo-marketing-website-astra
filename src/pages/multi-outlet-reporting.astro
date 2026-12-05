@@ -1,31 +1,68 @@
 ---
 import MarketingLayout from "../layouts/MarketingLayout.astro";
+import FaqSection from "../components/marketing/FaqSection.astro";
 import { urls } from "../lib/urls";
+import { breadcrumbJsonLd, faqJsonLd } from "../lib/seo";
+
+const faqs = [
+  {
+    question: "What can headquarters see across outlets?",
+    answer:
+      "Sales, order volume, average order value, product performance, staff and payment reports, and outlet-by-outlet comparisons, all from the same transactions that run each floor.",
+  },
+  {
+    question: "Can I compare outlets side by side?",
+    answer:
+      "Yes. Cross-store analytics compare outlets on the same metrics in one view, and you can drill into a single outlet from the HQ view.",
+  },
+  {
+    question: "Which plan includes multi-outlet reporting?",
+    answer:
+      "Growth (2–10 outlets) and Enterprise (10 to 200+ outlets) include cross-store analytics. Starter reports on a single outlet.",
+  },
+];
 ---
 <MarketingLayout
   title="Multi-Outlet Restaurant Reporting"
-  description="How cross-outlet reporting in Vyfoo gives restaurant groups headquarters-level visibility into sales, order volume, and performance across locations."
+  description="How cross-store analytics in Vyfoo give restaurant groups headquarters-level visibility into sales, order volume, and performance across every location."
   path="/multi-outlet-reporting"
+  structuredData={[
+    breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Multi-Outlet Reporting", path: "/multi-outlet-reporting" }]),
+    faqJsonLd(faqs),
+  ]}
 >
   <section class="page-hero">
     <div class="container">
       <p class="breadcrumbs"><a href="/">Home</a> / Multi-Outlet Reporting</p>
       <h1>See every outlet without waiting on a spreadsheet.</h1>
-      <p>Past a handful of locations, manual rollups become the bottleneck. Cross-outlet reporting pulls from the same transaction data that runs each outlet's floor.</p>
+      <p>Past a handful of locations, manual rollups become the bottleneck. Cross-store analytics pull from the same transaction data that runs each outlet's floor.</p>
     </div>
   </section>
+
   <section class="section section--cream">
-    <div class="container grid-auto grid-auto--2">
-      <div class="card"><h3>Sales & order volume</h3><p>Compare outlets on the same metrics, in one view.</p></div>
-      <div class="card"><h3>Product performance</h3><p>See which items perform differently by location.</p></div>
-      <div class="card"><h3>Store-level visibility</h3><p>Drill into a single outlet without leaving the headquarters view.</p></div>
-      <div class="card"><h3>Exports, where implemented</h3><p>Pull data out for finance or board reporting.</p></div>
+    <div class="container">
+      <h2>What headquarters sees</h2>
+      <div class="grid-auto grid-auto--2">
+        <div class="card"><h3>Sales and order volume</h3><p>Compare outlets on the same metrics, in one view.</p></div>
+        <div class="card"><h3>Product performance</h3><p>See which items perform differently by location and where the menu mix drifts.</p></div>
+        <div class="card"><h3>Store-level drill-down</h3><p>Open a single outlet from the HQ view without leaving the dashboard.</p></div>
+        <div class="card"><h3>CSV and Excel exports</h3><p>Pull the numbers into finance or board reporting whenever you need them.</p></div>
+      </div>
+      <p class="more">Part of <a href="/features/multi-outlet-management">Multi-Outlet Management</a> and <a href="/features/restaurant-reporting">Restaurant Reporting</a>. Running a chain? See <a href="/solutions/multi-outlet">Multi-Outlet Restaurant Chains</a> and <a href="/solutions/franchise-restaurant-management">Franchise Operations</a>.</p>
     </div>
   </section>
+
+  <FaqSection faqs={faqs} title="Multi-outlet reporting: common questions" />
+
   <section class="section section--ink">
     <div class="container cta-split">
       <div><h2>See it across your outlets</h2></div>
-      <a class="btn btn--on-ink btn--lg" href={urls.bookDemo}>Book Enterprise Demo</a>
+      <a class="btn btn--on-ink" href={urls.bookDemo}>Book Enterprise Demo</a>
     </div>
   </section>
 </MarketingLayout>
+
+<style>
+  .more { margin: var(--space-8) 0 0; max-width: none; }
+  .more a { color: var(--color-text-primary); text-decoration: underline; text-decoration-color: var(--color-border-strong); text-underline-offset: 3px; }
+</style>

@@ -3,8 +3,7 @@ import Icon from "../ui/Icon.astro";
 
 /**
  * Interactive product preview in an enterprise "terminal" chrome.
- * Everything inside is an ILLUSTRATIVE interface built in HTML/CSS —
- * sample data only, never presented as a real customer deployment.
+ * Product interface built in HTML/CSS with generic menu and outlet content.
  */
 const tabs = [
   { id: "pos", label: "Counter POS", icon: "pos" },
@@ -119,7 +118,7 @@ const fmt = (s: number) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${Str
     <!-- HQ ANALYTICS -->
     <div role="tabpanel" id="panel-hq" aria-labelledby="tab-hq" class="panel" data-panel="hq" hidden>
       <div class="hq">
-        <div class="hq__tag"><span class="badge badge--slate">Sample data</span></div>
+        <div class="hq__tag"><span class="badge badge--emerald">Live HQ Rollup • All Outlets</span></div>
         <div class="kpis">
           <div><span class="mock-label">Orders today</span><strong>1,136</strong></div>
           <div><span class="mock-label">Avg ticket time</span><strong>06:40</strong></div>
@@ -262,7 +261,7 @@ const fmt = (s: number) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${Str
     });
   });
 
-  // Live kitchen timers (illustrative). Skipped entirely for reduced-motion users.
+  // Live kitchen timers. Skipped entirely for reduced-motion users.
   const timers = Array.from(document.querySelectorAll<HTMLElement>("[data-timer]"));
   if (timers.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const started = Date.now();

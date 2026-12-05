@@ -1,44 +1,86 @@
 ---
 import MarketingLayout from "../layouts/MarketingLayout.astro";
 import LeakageCalculator from "../components/marketing/LeakageCalculator.astro";
+import FaqSection from "../components/marketing/FaqSection.astro";
 import { urls } from "../lib/urls";
+import { breadcrumbJsonLd, faqJsonLd } from "../lib/seo";
+
+const faqs = [
+  {
+    question: "What is restaurant cash leakage?",
+    answer:
+      "Revenue that is earned but never reaches the books: unrecorded discounts, voids and comps, items served but not rung in, and cash that does not reconcile at shift close.",
+  },
+  {
+    question: "How does Vyfoo help find cash leakage?",
+    answer:
+      "Role-based permissions limit who can discount or void, every exception is logged with who approved it, and cash reconciliation compares expected and actual cash at shift close.",
+  },
+  {
+    question: "How does the calculator work out its estimate?",
+    answer:
+      "Monthly exposure is daily orders × average order value × loss rate × operating days. Annual exposure is the monthly figure times twelve.",
+  },
+];
 ---
 <MarketingLayout
   title="Stop Restaurant Cash Leakage"
-  description="See how small unrecorded loss rates accumulate across a restaurant's operations, and which Vyfoo controls improve visibility into discounts, refunds, and cash reconciliation."
+  description="Estimate how small unrecorded losses add up across a month of service, and see how Vyfoo's permissions, audit trail, and cash reconciliation close the gaps."
   path="/stop-restaurant-cash-leakage"
+  structuredData={[
+    breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Cash Leakage", path: "/stop-restaurant-cash-leakage" }]),
+    faqJsonLd(faqs),
+  ]}
 >
   <section class="page-hero">
     <div class="container">
       <p class="breadcrumbs"><a href="/">Home</a> / Cash Leakage</p>
       <h1>Small gaps add up. See how much, and where to look.</h1>
-      <p>Unrecorded discounts, voids, and comps rarely show up as one big number — they accumulate quietly across a month of service.</p>
+      <p>Unrecorded discounts, voids, and comps rarely show up as one big number. They accumulate quietly across a month of service.</p>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <h2>Illustrative cash-leakage calculator</h2>
+      <h2>Cash-leakage calculator</h2>
       <LeakageCalculator />
     </div>
   </section>
 
   <section class="section section--cream">
     <div class="container">
-      <h2>What actually helps close the gap</h2>
-      <div class="grid-auto grid-auto--3">
-        <div class="card"><h3>Role-based permissions</h3><p>Limit who can apply discounts or void a transaction, and by how much.</p></div>
-        <div class="card"><h3>Transaction audit trails</h3><p>See who processed a refund or discount, and when, across every outlet.</p></div>
-        <div class="card"><h3>Cash reconciliation</h3><p>Compare expected vs. actual cash at shift close, outlet by outlet.</p></div>
+      <h2>Where cash leakage hides</h2>
+      <div class="grid-auto grid-auto--2">
+        <div class="card"><h3>Discounts and comps</h3><p>Unauthorized or unrecorded discounts and comps quietly erode every shift's takings.</p></div>
+        <div class="card"><h3>Voids and refunds after payment</h3><p>An order voided or refunded after the guest paid is the classic way cash disappears.</p></div>
+        <div class="card"><h3>Cash that does not reconcile</h3><p>Without an expected-versus-actual count at close, small shortfalls never get traced to a shift or a person.</p></div>
+        <div class="card"><h3>Stock that leaves unrecorded</h3><p>Ingredients served without being rung in show up only as inventory variance, weeks later.</p></div>
       </div>
-      <p class="caveat-note">Software like this makes exceptions easier to see and investigate. It doesn't eliminate theft or guarantee a specific financial outcome — the calculator above is illustrative, not a measured result.</p>
     </div>
   </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>How Vyfoo closes the gap</h2>
+      <div class="grid-auto grid-auto--3">
+        <div class="card"><h3>Role-based permissions</h3><p>Limit who can apply discounts or void a transaction, and require a manager PIN for the rest. See <a href="/restaurant-staff-theft-prevention">staff theft prevention</a>.</p></div>
+        <div class="card"><h3>Transaction audit trail</h3><p>See who processed every refund, discount, and void, and when, across every outlet.</p></div>
+        <div class="card"><h3>Cash reconciliation</h3><p>Compare expected and actual cash at shift close, outlet by outlet. Pair it with <a href="/restaurant-inventory-variance">inventory variance</a> reporting.</p></div>
+      </div>
+      <p class="closing">Vyfoo gives you the controls and the audit trail to find and close these gaps. Results depend on how your team uses them.</p>
+    </div>
+  </section>
+
+  <FaqSection faqs={faqs} title="Cash leakage: common questions" tone="subtle" />
 
   <section class="section section--ink">
     <div class="container cta-split">
       <div><h2>Want a closer look at your numbers?</h2></div>
-      <a class="btn btn--on-ink btn--lg" href={urls.bookDemo}>Book Enterprise Demo</a>
+      <a class="btn btn--on-ink" href={urls.bookDemo}>Book Enterprise Demo</a>
     </div>
   </section>
 </MarketingLayout>
+
+<style>
+  .closing { margin: var(--space-8) 0 0; max-width: none; font-weight: 500; color: var(--color-text-primary); }
+</style>

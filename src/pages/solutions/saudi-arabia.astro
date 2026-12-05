@@ -1,38 +1,76 @@
 ---
 import MarketingLayout from "../../layouts/MarketingLayout.astro";
+import FaqSection from "../../components/marketing/FaqSection.astro";
 import { urls } from "../../lib/urls";
+import { breadcrumbJsonLd, faqJsonLd } from "../../lib/seo";
+
+const faqs = [
+  {
+    question: "Does Vyfoo support Saudi VAT?",
+    answer:
+      "Yes. Vyfoo includes configurable VAT workflows, so tax is calculated and shown on every bill according to your registration settings.",
+  },
+  {
+    question: "Can I bill in SAR?",
+    answer: "Yes. Vyfoo supports SAR display and calculation across the POS, receipts, and reports.",
+  },
+  {
+    question: "What about ZATCA e-invoicing?",
+    answer:
+      "E-invoicing integrations such as ZATCA are scoped per deployment with our team. If ZATCA e-invoicing is your deciding requirement, see how Foodics, which states ZATCA compliance, compares on our comparison page.",
+  },
+  {
+    question: "Can a Saudi restaurant group manage all its outlets together?",
+    answer:
+      "Yes. Growth and Enterprise give headquarters one view of every outlet, with HQ menu publishing and cross-store analytics.",
+  },
+];
 ---
 <MarketingLayout
   title="Restaurant POS for Saudi Arabia"
-  description="Vyfoo for restaurants in Saudi Arabia: configurable VAT workflows, currency setup, and hardware options for QSRs, cafés, and multi-outlet groups."
+  description="Vyfoo for Saudi restaurants: configurable VAT billing, SAR currency, kitchen display, QR ordering, and multi-outlet reporting on iPad, Android, Windows, and smart TVs."
   path="/solutions/saudi-arabia"
+  structuredData={[
+    breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Solutions", path: "/solutions" }, { name: "Saudi Arabia", path: "/solutions/saudi-arabia" }]),
+    faqJsonLd(faqs),
+  ]}
 >
   <section class="page-hero">
-    <div class="container prose">
+    <div class="container">
       <p class="breadcrumbs"><a href="/">Home</a> / <a href="/solutions">Solutions</a> / Saudi Arabia</p>
       <h1>Restaurant operations for the Saudi Arabian market.</h1>
-      <p>Vyfoo supports configurable VAT workflows and SAR currency setup for restaurants and restaurant groups operating in Saudi Arabia.</p>
+      <p>Configurable VAT billing and SAR currency, with POS, kitchen display, QR ordering, inventory, and multi-outlet reporting on one platform.</p>
+      <div class="cta-group">
+        <a class="btn btn--primary" href={urls.bookDemo}>Book Enterprise Demo</a>
+        <a class="btn btn--ghost" href={urls.startTrial}>Start Free Trial</a>
+      </div>
     </div>
   </section>
+
   <section class="section section--cream">
-    <div class="container prose">
-      <h2>What's configurable today</h2>
-      <ul>
-        <li>VAT-related billing workflows, configured per your registration</li>
-        <li>SAR currency display and calculation</li>
-        <li>Standard restaurant hardware (tablets, Android POS, thermal printers)</li>
-      </ul>
-      <h2>What requires confirmation</h2>
-      <p>
-        Arabic-language interface and bilingual receipt requirements, ZATCA e-invoicing specifics, and local payment
-        or aggregator integrations should be confirmed and scoped with our team rather than assumed from this page.
-      </p>
+    <div class="container">
+      <h2>What Vyfoo covers in Saudi Arabia</h2>
+      <div class="grid-auto grid-auto--2">
+        <div class="card"><h3>VAT billing</h3><p>Configurable VAT workflows calculate and show tax on every bill and receipt, set to your registration.</p></div>
+        <div class="card"><h3>SAR currency</h3><p>SAR display and calculation across the <a href="/features/restaurant-pos">POS</a>, receipts, and <a href="/features/restaurant-reporting">reports</a>.</p></div>
+        <div class="card"><h3>Hardware you can source locally</h3><p>iPads, Android terminals, Windows touchscreens, smart TVs, and thermal printers. See <a href="/hardware-compatibility">hardware compatibility</a>.</p></div>
+        <div class="card"><h3>Multi-outlet control</h3><p>Groups run every outlet from one HQ view. See <a href="/features/multi-outlet-management">Multi-Outlet Management</a>.</p></div>
+      </div>
+      <p class="more">E-invoicing, delivery-aggregator, and payment-provider connections are scoped per deployment. See <a href="/integrations">integrations</a>. Compare Vyfoo with <a href="/compare/vyfoo-vs-foodics">Foodics</a> or <a href="/compare/vyfoo-vs-sapaad">Sapaad</a>.</p>
     </div>
   </section>
+
+  <FaqSection faqs={faqs} title="Vyfoo in Saudi Arabia: common questions" />
+
   <section class="section section--ink">
     <div class="container cta-split">
       <div><h2>Discuss your Saudi Arabia rollout</h2></div>
-      <a class="btn btn--on-ink btn--lg" href={urls.bookDemo}>Book Enterprise Demo</a>
+      <a class="btn btn--on-ink" href={urls.bookDemo}>Book Enterprise Demo</a>
     </div>
   </section>
 </MarketingLayout>
+
+<style>
+  .more { margin: var(--space-8) 0 0; max-width: none; }
+  .more a { color: var(--color-text-primary); text-decoration: underline; text-decoration-color: var(--color-border-strong); text-underline-offset: 3px; }
+</style>

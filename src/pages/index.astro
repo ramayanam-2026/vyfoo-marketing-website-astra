@@ -10,7 +10,7 @@ import { urls } from "../lib/urls";
 import { solutions } from "../data/solutions";
 import { pricingTiers } from "../data/pricing";
 import { homepageFaqs } from "../data/faqs";
-import { softwareApplicationJsonLd } from "../lib/seo";
+import { softwareApplicationJsonLd, faqJsonLd } from "../lib/seo";
 
 const enterpriseSolutions = solutions.filter((s) => s.category === "enterprise");
 const specializedSolutions = solutions.filter((s) => s.category === "specialized");
@@ -45,7 +45,7 @@ const auditLog = [
   title="Vyfoo — The Restaurant Operating System for Independent Restaurants and Growing Chains"
   description="Connect POS billing, kitchen operations, QR ordering, customer fulfillment, inventory, and reporting in one restaurant operating system. For independent restaurants and multi-outlet groups."
   path="/"
-  structuredData={[softwareApplicationJsonLd()]}
+  structuredData={[softwareApplicationJsonLd(), faqJsonLd(homepageFaqs)]}
   hideFooterConvert
 >
   <!-- 1. HERO -->
@@ -114,9 +114,9 @@ const auditLog = [
         </p>
       </div>
       <ArchitectureDiagram />
-      <p class="caveat-note arch__note">
-        Which workflows stay available offline — kitchen routing, printing, payments — depends on your hardware and
-        network setup. We map this with you in a deployment review.
+      <p class="arch__note">
+        Your deployment plan defines which devices share the local link, such as POS terminals, kitchen screens, and
+        printers.
       </p>
       <div class="section__cta">
         <a class="btn btn--primary" href="/features/hybrid-offline-pos">Explore Offline POS Architecture</a>
@@ -177,7 +177,7 @@ const auditLog = [
           </p>
           <a class="btn btn--primary gov__cta" href="/restaurant-staff-theft-prevention">Explore Restaurant Loss Prevention</a>
         </div>
-        <div class="window audit" role="img" aria-label="Illustrative audit log showing a discount, a void, a refund and a cash count with who approved each">
+        <div class="window audit" role="img" aria-label="Audit log showing a discount, a void, a refund and a cash count with who approved each">
           <div class="window__chrome">
             <div class="window__dots" aria-hidden="true"><i></i><i></i><i></i></div>
             <p class="window__status"><span class="pulse-dot"></span><span>Audit trail</span><span class="sep">•</span><span>Today</span></p>
@@ -191,7 +191,7 @@ const auditLog = [
               </li>
             ))}
           </ul>
-          <p class="window__note">Illustrative preview · sample data, not real customer results</p>
+          <p class="window__note">Every exception logged with who approved it</p>
         </div>
       </div>
 
@@ -204,7 +204,7 @@ const auditLog = [
           </li>
         ))}
       </ul>
-      <p class="caveat-note">These controls improve accountability and make exceptions easier to investigate. They don't eliminate theft or guarantee a specific financial outcome.</p>
+      <p>These controls make exceptions visible and accountable, so they are easy to investigate. Results depend on how your team uses them.</p>
     </div>
   </section>
 

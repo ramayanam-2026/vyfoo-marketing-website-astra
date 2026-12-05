@@ -1,0 +1,99 @@
+---
+import MarketingLayout from "./MarketingLayout.astro";
+import { breadcrumbJsonLd } from "../lib/seo";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  /** Section anchors; each must match an `id` on an <h2> in the slot. */
+  toc: { id: string; label: string }[];
+  lead: string;
+  updated?: string;
+}
+const { title, description, path, toc, lead, updated = "November 2026" } = Astro.props;
+---
+<MarketingLayout
+  title={title}
+  description={description}
+  path={path}
+  structuredData={[breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: title, path }])]}
+>
+  <section class="page-hero legal-hero">
+    <div class="container">
+      <p class="breadcrumbs"><a href="/">Home</a> / {title}</p>
+      <h1>{title}</h1>
+      <p class="legal-hero__lead">{lead}</p>
+      <p class="legal-hero__updated">Last Updated: {updated}</p>
+    </div>
+  </section>
+
+  <div class="container legal">
+    <details class="legal__toc legal__toc--mobile">
+      <summary>On this page</summary>
+      <ol>{toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}</ol>
+    </details>
+    <nav class="legal__toc legal__toc--desktop" aria-label="Table of contents">
+      <p class="legal__toc-title">On this page</p>
+      <ol data-toc>{toc.map((t) => <li><a href={`#${t.id}`} data-toc-link={t.id}>{t.label}</a></li>)}</ol>
+    </nav>
+    <article class="legal__body"><slot /></article>
+  </div>
+</MarketingLayout>
+
+<style>
+  .legal-hero { padding-bottom: var(--space-8); }
+  .legal-hero__lead { max-width: 46rem; }
+  .legal-hero__updated { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.04em; color: var(--color-text-tertiary); margin: 0; }
+
+  .legal { display: grid; gap: var(--space-8); grid-template-columns: minmax(0, 1fr); padding-bottom: var(--section-pad); }
+  .legal__toc { background: var(--color-surface-subtle); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-5) var(--space-6); }
+  .legal__toc summary { cursor: pointer; font-family: var(--font-display); font-weight: 700; color: var(--color-text-primary); }
+  .legal__toc-title { margin: 0 0 var(--space-3); max-width: none; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-tertiary); }
+  .legal__toc ol { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: flex; flex-direction: column; gap: 2px; counter-reset: toc; }
+  .legal__toc li { counter-increment: toc; }
+  .legal__toc a { display: flex; gap: 0.6rem; padding: 7px 10px; margin-inline: -10px; border-radius: 8px; text-decoration: none; font-size: 0.9rem; line-height: 1.4; color: var(--color-text-secondary); transition: background-color 0.15s ease, color 0.15s ease; }
+  .legal__toc a::before { content: counter(toc) "."; font-family: var(--font-mono); font-size: 0.78rem; color: var(--color-text-tertiary); min-width: 1.4rem; }
+  .legal__toc a:hover { background: #fff; color: var(--color-text-primary); }
+  .legal__toc a[aria-current="true"] { background: #fff; color: var(--color-brand-hover); font-weight: 600; box-shadow: var(--shadow-sm); }
+  .legal__toc--desktop { display: none; }
+
+  .legal__body { max-width: 46rem; }
+  .legal__body :global(h2) { font-size: clamp(1.4rem, 1.1rem + 1vw, 1.8rem); margin: var(--space-12) 0 var(--space-4); }
+  .legal__body :global(h2:first-child) { margin-top: 0; }
+  .legal__body :global(h3) { font-size: 1.1rem; margin: var(--space-6) 0 var(--space-2); }
+  .legal__body :global(p), .legal__body :global(li) { color: var(--color-text-secondary); max-width: none; }
+  .legal__body :global(ul), .legal__body :global(ol) { padding-left: 1.3rem; margin: 0 0 var(--space-4); }
+  .legal__body :global(li) { margin-bottom: var(--space-2); }
+  .legal__body :global(a) { color: var(--color-text-primary); text-decoration: underline; text-decoration-color: var(--color-border-strong); text-underline-offset: 3px; }
+  .legal__body :global(a:hover) { color: var(--color-brand); }
+  .legal__body :global(strong) { color: var(--color-text-primary); }
+  .legal__body :global(.legal-note) { padding: var(--space-4) var(--space-5); border: 1px solid var(--color-border); border-left: 3px solid var(--color-text-primary); border-radius: var(--radius-sm); background: var(--color-surface-subtle); }
+  .legal__body :global(.table-wrap) { margin: var(--space-4) 0 var(--space-6); }
+  .legal__body :global(td), .legal__body :global(th) { vertical-align: top; }
+
+  @media (min-width: 960px) {
+    .legal { grid-template-columns: 17rem minmax(0, 1fr); gap: 4rem; align-items: start; }
+    .legal__toc--mobile { display: none; }
+    .legal__toc--desktop { display: block; position: sticky; top: calc(var(--nav-height) + var(--space-6)); max-height: calc(100vh - var(--nav-height) - 3rem); overflow-y: auto; }
+  }
+</style>
+
+<script>
+  // Highlights the section currently in view in the desktop table of contents.
+  const links = new Map<string, HTMLAnchorElement>();
+  document.querySelectorAll<HTMLAnchorElement>("[data-toc-link]").forEach((a) => links.set(a.dataset.tocLink!, a));
+  const headings = Array.from(document.querySelectorAll<HTMLElement>(".legal__body h2[id]"));
+  if (links.size && headings.length && "IntersectionObserver" in window) {
+    const setCurrent = (id: string) => links.forEach((a, key) => (key === id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]) setCurrent(visible[0].target.id);
+      },
+      { rootMargin: "-90px 0px -65% 0px", threshold: 0 },
+    );
+    headings.forEach((h) => observer.observe(h));
+    setCurrent(headings[0].id);
+  }
+</script>

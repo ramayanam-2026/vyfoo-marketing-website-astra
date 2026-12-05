@@ -1,35 +1,77 @@
 ---
 import MarketingLayout from "../../layouts/MarketingLayout.astro";
+import FaqSection from "../../components/marketing/FaqSection.astro";
 import { urls } from "../../lib/urls";
+import { breadcrumbJsonLd, faqJsonLd } from "../../lib/seo";
+
+const faqs = [
+  {
+    question: "Does Vyfoo support GST billing?",
+    answer:
+      "Yes. Vyfoo includes configurable GST workflows, KOT generation, and restaurant billing for Indian operations.",
+  },
+  {
+    question: "Does Vyfoo generate KOTs?",
+    answer:
+      "Yes. KOTs are generated at order entry and routed to the kitchen, on thermal printers or on the Kitchen Display System.",
+  },
+  {
+    question: "How does Vyfoo handle Swiggy and Zomato orders?",
+    answer:
+      "Aggregator connections are scoped per deployment with our integration team. Once connected, orders from every channel run through the same KDS and reporting.",
+  },
+  {
+    question: "What does Vyfoo cost for an Indian restaurant?",
+    answer:
+      "Starter is $99/month per outlet with POS, KDS, QR ordering, Order Status Display, inventory, CRM, and reporting included. See the India pricing page for plan details.",
+  },
+];
 ---
 <MarketingLayout
   title="Restaurant POS for India"
-  description="Vyfoo for restaurants in India: GST-ready billing configuration, KOT generation, and hardware options for QSRs, cafés, and multi-outlet groups."
+  description="Vyfoo for Indian restaurants: configurable GST billing, KOT generation, kitchen display, QR ordering, and multi-outlet reporting on iPad, Android, Windows, and smart TVs."
   path="/solutions/india-restaurant-pos"
+  structuredData={[
+    breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Solutions", path: "/solutions" }, { name: "India", path: "/solutions/india-restaurant-pos" }]),
+    faqJsonLd(faqs),
+  ]}
 >
   <section class="page-hero">
-    <div class="container prose">
+    <div class="container">
       <p class="breadcrumbs"><a href="/">Home</a> / <a href="/solutions">Solutions</a> / India</p>
       <h1>Restaurant POS built for Indian restaurant operations.</h1>
-      <p>Configurable GST billing, KOT generation, and standard restaurant hardware support for independent restaurants and growing chains across India.</p>
+      <p>Configurable GST billing, KOT generation, and a connected kitchen, pickup, and reporting flow for independent restaurants and growing chains across India.</p>
+      <div class="cta-group">
+        <a class="btn btn--primary" href={urls.startTrial}>Start Free Trial</a>
+        <a class="btn btn--ghost" href={urls.bookDemo}>Book Enterprise Demo</a>
+      </div>
     </div>
   </section>
+
   <section class="section section--cream">
-    <div class="container prose">
-      <h2>What's included</h2>
-      <ul>
-        <li>Configurable GST workflows</li>
-        <li>KOT (kitchen order ticket) generation</li>
-        <li>INR billing and standard restaurant hardware</li>
-      </ul>
-      <p class="caveat-note">Confirm GST filing specifics with your accountant — using Vyfoo configures billing, it doesn't itself guarantee tax compliance.</p>
-      <p>See <a href="/pricing/india">India pricing</a> for commercial terms.</p>
+    <div class="container">
+      <h2>What Vyfoo covers in India</h2>
+      <div class="grid-auto grid-auto--2">
+        <div class="card"><h3>GST billing</h3><p>Configurable GST workflows calculate and show tax on every bill, set to your registration.</p></div>
+        <div class="card"><h3>KOT generation</h3><p>KOTs reach the kitchen at order entry, on thermal printers or on the <a href="/features/kitchen-display-system">Kitchen Display System</a>.</p></div>
+        <div class="card"><h3>INR billing and local hardware</h3><p>INR billing on iPads, Android terminals, Windows touchscreens, and thermal printers. See <a href="/hardware-compatibility">hardware compatibility</a>.</p></div>
+        <div class="card"><h3>Chains and franchises</h3><p>Growth and Enterprise manage every outlet from one HQ view. See <a href="/solutions/multi-outlet">Multi-Outlet Restaurant Chains</a>.</p></div>
+      </div>
+      <p class="more">See <a href="/pricing/india">India pricing</a>. Comparing options? Read <a href="/compare/vyfoo-vs-petpooja">Vyfoo vs Petpooja</a> or <a href="/compare/vyfoo-vs-posist">Vyfoo vs Posist (Restroworks)</a>.</p>
     </div>
   </section>
+
+  <FaqSection faqs={faqs} title="Vyfoo in India: common questions" />
+
   <section class="section section--ink">
     <div class="container cta-split">
       <div><h2>Talk to our India team</h2></div>
-      <a class="btn btn--on-ink btn--lg" href={urls.bookDemo}>Book Enterprise Demo</a>
+      <a class="btn btn--on-ink" href={urls.bookDemo}>Book Enterprise Demo</a>
     </div>
   </section>
 </MarketingLayout>
+
+<style>
+  .more { margin: var(--space-8) 0 0; max-width: none; }
+  .more a { color: var(--color-text-primary); text-decoration: underline; text-decoration-color: var(--color-border-strong); text-underline-offset: 3px; }
+</style>

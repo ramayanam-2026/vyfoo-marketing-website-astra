@@ -1,30 +1,185 @@
 ---
-import MarketingLayout from "../layouts/MarketingLayout.astro";
-import { CONTACT_EMAIL, COMPANY_NAME } from "../lib/urls";
+import LegalLayout from "../layouts/LegalLayout.astro";
+import { CONTACT_EMAIL, CONTACT_PHONE, COMPANY_NAME } from "../lib/urls";
+
+const toc = [
+  { id: "introduction", label: "Introduction and scope" },
+  { id: "information-we-collect", label: "Information we collect" },
+  { id: "how-we-use", label: "How we use information" },
+  { id: "sharing", label: "Sharing and disclosure" },
+  { id: "data-ownership", label: "Data ownership and tenant isolation" },
+  { id: "security", label: "Data security and offline storage" },
+  { id: "cookies-analytics", label: "Cookies and analytics" },
+  { id: "retention", label: "Retention, exports, and deletion" },
+  { id: "rights", label: "International transfers and your rights" },
+  { id: "marketing-children", label: "Marketing choices and children" },
+  { id: "contact", label: "Contact and Grievance Officer" },
+  { id: "changes", label: "Changes to this policy" },
+];
+const phoneHref = `tel:${CONTACT_PHONE.replace(/\s+/g, "")}`;
 ---
-<MarketingLayout
+<LegalLayout
   title="Privacy Policy"
-  description="Vyfoo's privacy policy covering how VYQDA Technologies collects, uses, and protects information submitted through this website."
+  description="How VYQDA Technologies collects, uses, and protects information across vyfoo.com and the Vyfoo Restaurant OS, including data ownership, security, retention, and your rights under GDPR, CCPA, and India's DPDP Act."
   path="/privacy"
-  noindex={false}
+  toc={toc}
+  lead="How Vyfoo collects, uses, and protects information, and the control restaurant operators keep over their own data."
 >
-  <section class="page-hero">
-    <div class="container prose">
-      <p class="breadcrumbs"><a href="/">Home</a> / Privacy Policy</p>
-      <h1>Privacy Policy</h1>
-      <p>This page describes how {COMPANY_NAME} handles information submitted through this website. This is a placeholder structure — replace with counsel-reviewed legal copy before relying on it as a binding policy.</p>
-      <h2>Information we collect</h2>
-      <p>Information you submit through forms on this site (such as the enterprise demo request form), including name, work email, company, and operational details you choose to share.</p>
-      <h2>How we use it</h2>
-      <p>To respond to your inquiry, follow up about a demo or trial, and, where you've agreed, to send relevant product updates.</p>
-      <h2>Website analytics</h2>
-      <p>We use Google Analytics 4 to measure site usage, such as pages viewed and which buttons are clicked. It collects pseudonymous identifiers and device and usage information, and we do not send form contents (names, emails, messages) to Google Analytics. See the <a href="/cookies">Cookie Policy</a> for details and for how consent is handled by region.</p>
-      <h2>Form submissions</h2>
-      <p>When you submit a form on this site (Book Enterprise Demo, Talk to Enterprise Sales, or Contact), the details you enter, the page you submitted from, and any campaign parameters in the URL are sent to our lead-handling automation system so that our team can respond.</p>
-      <h2>What we don't do</h2>
-      <p>We don't sell your personal information to third parties.</p>
-      <h2>Contact</h2>
-      <p>Questions about this policy can be sent to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
-    </div>
-  </section>
-</MarketingLayout>
+  <h2 id="introduction">Introduction and scope</h2>
+  <p>
+    This Privacy Policy describes how {COMPANY_NAME} (&ldquo;Vyfoo&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) collects, uses,
+    discloses, and protects information in connection with <strong>vyfoo.com</strong>, the Vyfoo Restaurant OS at
+    <strong>fooders.vyfoo.com</strong>, our mobile applications, and the related services we operate (together, the
+    &ldquo;Services&rdquo;).
+  </p>
+  <p>
+    It covers three groups of people: visitors and prospective customers, whose information we collect through forms and
+    analytics; account holders, meaning the restaurant operators and authorized staff who register for and use the Services; and
+    the guests of those restaurants, whose dining and QR order records we process on the operator&rsquo;s behalf.
+  </p>
+  <p>
+    For account and website data, Vyfoo is the controller. For operational restaurant data, Vyfoo is the processor and the
+    restaurant operator is the controller. The operator&rsquo;s own privacy notice governs its relationship with its guests.
+    Questions about this policy can be sent to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or <a href={phoneHref}>{CONTACT_PHONE}</a>.
+  </p>
+
+  <h2 id="information-we-collect">Information we collect</h2>
+  <h3>Account and business registration data</h3>
+  <p>
+    Name, work email address, phone number, business entity details, outlet addresses, and tax identification details such as
+    GSTIN, VAT number, or EIN, together with the billing contact details needed to invoice your subscription.
+  </p>
+  <h3>Operational restaurant data (processed as processor)</h3>
+  <p>
+    Menu items and pricing, POS orders, KOT records, table states, inventory and recipe ledgers, staff role and activity logs, and
+    customer dining and QR order records generated when you and your guests use Vyfoo.
+  </p>
+  <h3>Device, network, and local node telemetry</h3>
+  <p>
+    IP address, browser and device type, terminal synchronization status, offline-to-cloud synchronization logs, and crash
+    diagnostics.
+  </p>
+  <h3>Website and form data</h3>
+  <p>
+    When you submit a demo, enterprise sales, or contact form we receive the details you enter (such as name, work email, company,
+    role, country, number of outlets, and your message), the page you submitted from, and any campaign parameters in the URL. If
+    you contact us by email or phone, we keep a record of the conversation.
+  </p>
+
+  <h2 id="how-we-use">How we use information</h2>
+  <ul>
+    <li>Deliver and operate the Services, including real-time POS-to-KDS-to-HQ synchronization across your outlets.</li>
+    <li>Send order notifications, including WhatsApp order notifications, on behalf of the restaurant.</li>
+    <li>Provide technical support and respond to enquiries and demo requests.</li>
+    <li>Maintain security, including audit logging of discounts, voids, refunds, and access.</li>
+    <li>Improve and develop the product using aggregated, de-identified usage information.</li>
+    <li>Comply with legal obligations and enforce our terms.</li>
+  </ul>
+  <p>
+    Where data protection law requires a legal basis, we rely on performance of our contract with you, our legitimate interests in
+    operating and securing the Services, your consent where we ask for it (for example, for certain analytics cookies), and
+    compliance with legal obligations.
+  </p>
+
+  <h2 id="sharing">Sharing and disclosure</h2>
+  <p>We share information only in these situations:</p>
+  <ul>
+    <li><strong>Service providers</strong> that help us operate the Services, such as cloud hosting, messaging (including WhatsApp), analytics, and support tooling. They act on our instructions and are bound by confidentiality and data-protection obligations.</li>
+    <li><strong>The restaurant operator</strong> whose data we process on its behalf.</li>
+    <li><strong>Authorities and advisers</strong> where required by law, to protect rights and safety, or to enforce our terms.</li>
+    <li><strong>A successor entity</strong> in a merger, acquisition, or asset sale, with notice to affected account holders.</li>
+  </ul>
+  <p>We do not sell personal information.</p>
+
+  <h2 id="data-ownership">Data ownership and tenant isolation</h2>
+  <p>
+    The restaurant operator retains <strong>100% ownership</strong> of its menu, sales, inventory, and guest CRM data. Vyfoo acts as
+    the data processor: we process that data only to provide the Services and on the operator&rsquo;s instructions.
+  </p>
+  <p>
+    Each operator&rsquo;s data is isolated to its own account (tenant isolation), so one operator&rsquo;s data is never shown to
+    another. <strong>Vyfoo never sells restaurant data or diner data to third parties or to competing aggregators.</strong>
+  </p>
+
+  <h2 id="security">Data security and offline storage</h2>
+  <p>
+    We protect data in transit with TLS 1.2 and TLS 1.3 encryption and protect stored data with encryption at rest. Access to the
+    Services is governed by role-based access control (RBAC), so staff see only what their role allows, and sensitive actions are
+    logged.
+  </p>
+  <p>
+    When a venue loses internet connectivity, Vyfoo terminals keep operating over the local network and store pending data securely
+    on the device until it synchronizes to the cloud. No method of transmission or storage is perfectly secure, and we cannot
+    guarantee absolute security. More architecture detail is on our <a href="/security">Security</a> page.
+  </p>
+
+  <h2 id="cookies-analytics">Cookies and analytics</h2>
+  <p>
+    We use essential session storage to operate the Services and Google Analytics 4 (measurement ID G-14XFNTXMSY) to understand how
+    our website is used, for example which pages are visited and which buttons are clicked. We do not send form contents, such as
+    names, email addresses, or messages, to Google Analytics, and advertising features are disabled.
+  </p>
+  <p>
+    For visitors in the European Economic Area, the United Kingdom, and Switzerland, analytics storage is denied by default, so no
+    analytics cookies are set and only limited, cookieless signals reach Google. The <a href="/cookies">Cookie Policy</a> lists
+    every cookie and explains how to manage your choices.
+  </p>
+
+  <h2 id="retention">Data retention, exports, and deletion</h2>
+  <p>
+    We keep account data for as long as your account is active and for a limited period afterwards where needed for legal, tax, and
+    accounting purposes. Operational restaurant data is retained for the duration of your subscription.
+  </p>
+  <p>
+    Operators can export their transaction, inventory, and CRM records as CSV or Excel files at any time. After termination you have
+    a 30-day window to export your reports and ledgers, and you can request full account deletion; we will then delete the
+    account&rsquo;s data, except for records we are required to keep by law. Website enquiries are kept for as long as needed to
+    respond and maintain business records, and we delete them on request.
+  </p>
+
+  <h2 id="rights">International data transfers and your rights</h2>
+  <h3>International data transfers</h3>
+  <p>
+    Vyfoo is operated from India and uses cloud infrastructure that may process data in other countries. Where we transfer personal
+    data across borders, we do so in line with applicable law, using contractual and other safeguards where required.
+  </p>
+  <h3>Your rights</h3>
+  <p>
+    Depending on where you live, you may have the right to access, correct, erase, and port your personal data, to object to or
+    restrict certain processing, and to withdraw consent at any time.
+  </p>
+  <ul>
+    <li><strong>GDPR and UK GDPR (EEA and UK):</strong> the rights above, plus the right to lodge a complaint with your supervisory authority.</li>
+    <li><strong>CCPA and CPRA (California):</strong> the rights to know, delete, and correct personal information. We do not sell or share personal information as those laws define it.</li>
+    <li><strong>India&rsquo;s Digital Personal Data Protection Act, 2023:</strong> the rights to access information about processing, to correct and erase data, to grievance redressal, and to nominate another person to exercise your rights.</li>
+  </ul>
+  <p>
+    To exercise a right, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. For data we process on behalf of a restaurant,
+    we may refer your request to that restaurant as the controller. We respond within the period required by applicable law.
+  </p>
+
+  <h2 id="marketing-children">Marketing choices and children</h2>
+  <p>
+    If you request a demo or start a trial, we may send you product and service emails. You can unsubscribe at any time using the
+    link in the message or by emailing us. We will still send essential account, billing, and security messages.
+  </p>
+  <p>
+    The Services are intended for businesses and are not directed to children. We do not knowingly collect personal information from
+    children.
+  </p>
+
+  <h2 id="contact">Contact and Grievance Officer</h2>
+  <p class="legal-note">
+    <strong>Grievance Officer, {COMPANY_NAME}</strong><br />
+    Email: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a><br />
+    Phone: <a href={phoneHref}>{CONTACT_PHONE}</a>
+  </p>
+  <p>Send privacy requests, questions, and grievances to the contact above and we will acknowledge and address them promptly.</p>
+
+  <h2 id="changes">Changes to this policy</h2>
+  <p>
+    We may update this policy as the Services or the law change. When we do, we post the updated version here and change the
+    &ldquo;Last Updated&rdquo; date above. Material changes affecting account holders will also be communicated by email or within the
+    Services.
+  </p>
+</LegalLayout>

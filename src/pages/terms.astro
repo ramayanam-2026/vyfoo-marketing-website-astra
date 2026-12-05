@@ -1,23 +1,179 @@
 ---
-import MarketingLayout from "../layouts/MarketingLayout.astro";
-import { CONTACT_EMAIL, COMPANY_NAME } from "../lib/urls";
+import LegalLayout from "../layouts/LegalLayout.astro";
+import { CONTACT_EMAIL, CONTACT_PHONE, COMPANY_NAME } from "../lib/urls";
+
+const toc = [
+  { id: "acceptance", label: "Acceptance of terms and contracting entity" },
+  { id: "service", label: "Service description" },
+  { id: "accounts", label: "Accounts, staff credentials, and RBAC security" },
+  { id: "billing", label: "Free trial, subscriptions, and money-back guarantee" },
+  { id: "data", label: "Customer data ownership and license" },
+  { id: "confidentiality", label: "Confidentiality and intellectual property" },
+  { id: "responsibility", label: "Hardware, local network, and tax configuration" },
+  { id: "third-party", label: "Third-party services and integrations" },
+  { id: "acceptable-use", label: "Acceptable use and prohibited conduct" },
+  { id: "availability", label: "Availability, maintenance, and hybrid continuity" },
+  { id: "support", label: "Support, onboarding, and service levels" },
+  { id: "liability", label: "Limitation of liability and indemnification" },
+  { id: "term", label: "Term, cancellation, and data export" },
+  { id: "law", label: "Governing law and dispute resolution" },
+  { id: "general", label: "Changes and contact" },
+];
+const phoneHref = `tel:${CONTACT_PHONE.replace(/\s+/g, "")}`;
 ---
-<MarketingLayout
+<LegalLayout
   title="Terms of Service"
-  description="Terms governing use of the Vyfoo marketing website, operated by VYQDA Technologies."
+  description="The terms governing use of the Vyfoo Restaurant OS and vyfoo.com: subscriptions and billing, the 30-day money-back guarantee, data ownership, acceptable use, liability, and governing law."
   path="/terms"
+  toc={toc}
+  lead="The agreement between a restaurant operator and VYQDA Technologies for use of the Vyfoo Restaurant Operating System."
 >
-  <section class="page-hero">
-    <div class="container prose">
-      <p class="breadcrumbs"><a href="/">Home</a> / Terms</p>
-      <h1>Terms of Service</h1>
-      <p>This page is a placeholder structure for terms governing use of this website, operated by {COMPANY_NAME}. Replace with counsel-reviewed terms, and separately confirmed product/subscription terms, before launch.</p>
-      <h2>Use of this website</h2>
-      <p>This website is provided for informational purposes about Vyfoo's product and commercial offerings.</p>
-      <h2>Product terms</h2>
-      <p>Terms governing use of the Vyfoo product itself (the application, not this marketing site) are provided separately at signup.</p>
-      <h2>Contact</h2>
-      <p>Questions can be sent to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
-    </div>
-  </section>
-</MarketingLayout>
+  <h2 id="acceptance">Acceptance of terms and contracting entity</h2>
+  <p>
+    These Terms of Service (the &ldquo;Terms&rdquo;) are an agreement between the restaurant operator that registers for or uses the
+    Services (&ldquo;Customer&rdquo;, &ldquo;you&rdquo;) and <strong>{COMPANY_NAME}</strong> (&ldquo;Vyfoo&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;).
+  </p>
+  <p>
+    By creating an account, starting a free trial, signing an order form, or using the Services, including vyfoo.com, the Vyfoo
+    Restaurant OS at fooders.vyfoo.com, and our mobile applications, you accept these Terms and our <a href="/privacy">Privacy Policy</a>.
+    If you accept on behalf of a company, you confirm that you have authority to bind it. Where Customer and Vyfoo sign an order form,
+    the order form prevails over these Terms to the extent they conflict.
+  </p>
+
+  <h2 id="service">Service description</h2>
+  <p>
+    Vyfoo provides the Vyfoo Restaurant Operating System: POS billing, Kitchen Display System (KDS), QR ordering, Order Status Display
+    (OSDS), inventory management with recipes, restaurant CRM, and multi-outlet reporting, delivered as a hybrid cloud-and-offline
+    service. The features available to you depend on your plan (Starter, Growth, or Enterprise) as described on our
+    <a href="/pricing">pricing page</a> or in your order form. We may improve, add, or modify features over time.
+  </p>
+
+  <h2 id="accounts">Accounts, staff credentials, and RBAC security</h2>
+  <p>
+    You must provide accurate registration information and keep it current. You are responsible for all activity under your account,
+    including the creation and management of staff accounts, manager and cashier PINs, role permissions, and terminal access.
+  </p>
+  <ul>
+    <li>Use role-based access control (RBAC) to give each person only the permissions their role needs.</li>
+    <li>Keep PINs and passwords confidential, and revoke access promptly when staff leave.</li>
+    <li>Tell us immediately if you suspect unauthorized access to your account.</li>
+  </ul>
+  <p>Vyfoo is not liable for actions taken by anyone using valid credentials issued under your account.</p>
+
+  <h2 id="billing">Free trial, subscriptions, billing, and the 30-day money-back guarantee</h2>
+  <ul>
+    <li><strong>Free trial.</strong> The self-serve free trial requires no credit card. At the end of the trial you choose whether to subscribe.</li>
+    <li><strong>Subscriptions.</strong> Paid plans are billed monthly or annually in advance. Starter is $99 per outlet per month. Growth is priced per location, and Enterprise is priced under an agreed order form.</li>
+    <li><strong>Setup and lock-in.</strong> There is a $0 setup fee and no long-term lock-in on monthly plans.</li>
+    <li><strong>30-day money-back guarantee.</strong> For a first-time paid Starter subscription, you may request a refund of the fees paid within 30 days of your first payment.</li>
+    <li><strong>Taxes.</strong> Fees exclude applicable taxes, which you are responsible for paying.</li>
+  </ul>
+  <p>If payment fails, we may suspend the Services after giving you notice and a chance to cure.</p>
+
+  <h2 id="data">Customer data ownership and license</h2>
+  <p>
+    As between the parties, Customer owns all operational data it enters or generates in the Services, including menus, pricing,
+    orders, inventory, recipes, staff records, and guest data (&ldquo;Customer Data&rdquo;).
+  </p>
+  <p>
+    Customer grants Vyfoo a limited, non-exclusive license, for the term, to host, back up, synchronize, process, and display Customer
+    Data solely to provide the Services to Customer and its authorized terminals. Vyfoo may use aggregated, de-identified usage
+    information to operate and improve the Services. Vyfoo owns the Services, the software, and all related intellectual property.
+  </p>
+
+  <h2 id="confidentiality">Confidentiality and intellectual property</h2>
+  <p>
+    Each party will protect the other&rsquo;s non-public business information, use it only to perform under these Terms, and not
+    disclose it except where the law requires. This does not apply to information that is public through no fault of the receiving
+    party.
+  </p>
+  <p>
+    Vyfoo and its licensors own the Services and all related intellectual property. Customer receives a limited, non-transferable right
+    to use the Services during the term. If you send us feedback or suggestions, we may use them to improve the Services without
+    obligation to you.
+  </p>
+
+  <h2 id="responsibility">Hardware, local network, and tax configuration responsibility</h2>
+  <p>
+    Vyfoo provides a configurable tax engine (GST, VAT, and sales tax) and local-network offline continuity. Customer is responsible
+    for verifying that the configured tax rates, tax registration details, and receipt and invoice formats match the requirements of
+    its jurisdiction, and for its own tax filings. Vyfoo is not a tax adviser.
+  </p>
+  <p>
+    Customer is responsible for maintaining its local network, routers, printers, and terminal hardware, and for any hardware it
+    purchases. See <a href="/hardware-compatibility">hardware compatibility</a> for the device categories Vyfoo runs on.
+  </p>
+
+  <h2 id="third-party">Third-party services and integrations</h2>
+  <p>
+    The Services can work alongside third-party services you choose, such as payment providers, delivery platforms, accounting or ERP
+    systems, and messaging providers including WhatsApp. Connections beyond the standard CSV and Excel exports are scoped per
+    deployment. Those services are governed by their own terms, and Vyfoo is not responsible for them or for changes they make.
+  </p>
+
+  <h2 id="acceptable-use">Acceptable use and prohibited conduct</h2>
+  <p>You agree not to:</p>
+  <ul>
+    <li>reverse engineer, decompile, or attempt to extract the source code of the Services, except as the law permits;</li>
+    <li>perform load testing, penetration testing, or security scanning without our prior written consent;</li>
+    <li>use the Services for unlawful transactions or any illegal activity;</li>
+    <li>interfere with the security or integrity of the Services or another customer&rsquo;s account;</li>
+    <li>upload malicious code, or resell or sublicense the Services without our written agreement.</li>
+  </ul>
+
+  <h2 id="availability">Service availability, maintenance, and hybrid continuity</h2>
+  <p>
+    We operate the cloud service with the aim of high availability. Any contractual uptime commitment is stated in your order form,
+    and Enterprise plans include priority SLAs as agreed. We may perform scheduled maintenance and will try to give advance notice
+    where practical.
+  </p>
+  <p>
+    If a venue loses internet connectivity, terminals continue to operate over the local network and synchronize to the cloud when
+    connectivity returns. Local operation depends on Customer&rsquo;s local network, power, and hardware. Vyfoo is not responsible for
+    outages of Customer&rsquo;s network or of third-party services such as internet providers, payment providers, or delivery platforms.
+  </p>
+
+  <h2 id="support">Support, onboarding, and service levels</h2>
+  <p>
+    Setup and training are included with Starter. Growth includes guided onboarding across locations. Enterprise includes dedicated
+    onboarding engineering, tailored rollout playbooks, and priority SLAs as set out in the order form. You can reach support at
+    <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+  </p>
+
+  <h2 id="liability">Limitation of liability and indemnification</h2>
+  <p>
+    To the maximum extent permitted by law, neither party is liable for indirect, incidental, special, consequential, or punitive
+    damages, or for loss of profits, revenue, or data. Each party&rsquo;s total liability arising out of these Terms is limited to the
+    fees Customer paid to Vyfoo in the 12 months preceding the event giving rise to the claim. These limits do not apply to liability
+    that cannot be limited by law. Except as expressly stated in these Terms, the Services are provided &ldquo;as is&rdquo;.
+  </p>
+  <p>
+    Customer will indemnify Vyfoo against third-party claims arising from Customer&rsquo;s misuse of the Services, its violation of
+    law, or its Customer Data, including its tax configuration and any unlawful transactions processed through its account.
+  </p>
+
+  <h2 id="term">Term, cancellation, and post-termination data export</h2>
+  <p>
+    These Terms start when you accept them and continue until terminated. You can cancel a monthly plan at any time; cancellation takes
+    effect at the end of the current billing period, and we do not refund partial periods other than under the 30-day guarantee.
+    Annual and custom agreements run for the term in the order form. Either party may terminate for the other&rsquo;s material breach
+    that is not cured after notice.
+  </p>
+  <p>
+    After cancellation or termination, you have a <strong>30-day window</strong> to export all reports and ledgers as CSV or Excel
+    files. After that window we may delete Customer Data, subject to any retention the law requires.
+  </p>
+
+  <h2 id="law">Governing law and dispute resolution</h2>
+  <p>
+    These Terms are governed by the laws of India. The parties will first try in good faith to resolve any dispute through discussion.
+    If a dispute is not resolved, the courts in Uttar Pradesh, India have jurisdiction over it.
+  </p>
+
+  <h2 id="general">Changes and contact</h2>
+  <p>
+    We may update these Terms. We will post the updated version with a new &ldquo;Last Updated&rdquo; date and notify account holders
+    of material changes. Questions about these Terms can be sent to {COMPANY_NAME} at
+    <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or <a href={phoneHref}>{CONTACT_PHONE}</a>.
+  </p>
+</LegalLayout>

@@ -1,12 +1,33 @@
 ---
 import MarketingLayout from "../../layouts/MarketingLayout.astro";
-import { pricingTiers, starterOfferTerms } from "../../data/pricing";
+import FaqSection from "../../components/marketing/FaqSection.astro";
+import { pricingTiers, starterOfferTerms, pricingFaqs } from "../../data/pricing";
 import { urls } from "../../lib/urls";
+import { breadcrumbJsonLd, faqJsonLd, softwareApplicationJsonLd } from "../../lib/seo";
+
+const yes = true;
+const compare: { label: string; values: (string | boolean)[] }[] = [
+  { label: "Outlets", values: ["1", "2–10", "10 to 200+"] },
+  { label: "POS, KDS, QR ordering, Order Status Display", values: [yes, yes, yes] },
+  { label: "Inventory, CRM, and reporting", values: [yes, yes, yes] },
+  { label: "HQ menu publishing", values: [false, yes, yes] },
+  { label: "Cross-store analytics", values: [false, yes, yes] },
+  { label: "Onboarding", values: ["Self-serve setup and training", "Guided onboarding", "Dedicated onboarding engineering"] },
+  { label: "Tailored rollout playbooks", values: [false, false, yes] },
+  { label: "Custom role hierarchies", values: [false, false, yes] },
+  { label: "Priority SLAs", values: [false, false, yes] },
+  { label: "Agreement", values: ["Monthly, no lock-in", "Per-location volume pricing", "Custom annual agreement"] },
+];
 ---
 <MarketingLayout
   title="Pricing"
-  description="Vyfoo pricing: $99/month for independent restaurants (Vyfoo Complete), custom per-location pricing for growing chains, and enterprise plans for franchises and large groups."
+  description="Vyfoo pricing: $99/month per outlet for Starter with POS, KDS, QR ordering, inventory, CRM, and reporting included; per-location pricing for 2–10 outlets; custom annual agreements for 10 to 200+ outlets."
   path="/pricing"
+  structuredData={[
+    breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Pricing", path: "/pricing" }]),
+    softwareApplicationJsonLd(),
+    faqJsonLd(pricingFaqs),
+  ]}
 >
   <section class="page-hero pricing-intro">
     <div class="container">
@@ -26,7 +47,7 @@ import { urls } from "../../lib/urls";
             <p class="pricing-card__buyer">{tier.buyer}</p>
             <p class="pricing-card__price">
               {tier.price}
-              <span class="pricing-card__price-note">{tier.priceNote ?? " "}</span>
+              <span class="pricing-card__price-note">{tier.priceNote}</span>
             </p>
             <p class="pricing-card__positioning">{tier.positioning}</p>
             <a class={`btn btn--block ${tier.featured ? "btn--primary" : "btn--ghost"}`} href={tier.ctaHref} data-plan={tier.id}>{tier.ctaLabel}</a>
@@ -44,7 +65,7 @@ import { urls } from "../../lib/urls";
       <ul class="check-list">
         {starterOfferTerms.map((t) => <li>{t}</li>)}
       </ul>
-      <p class="caveat-note">A free trial and a money-back guarantee are different things — see above for what applies to each.</p>
+      <p class="terms-note">The free trial needs no credit card. The 30-day money-back guarantee covers your first paid subscription.</p>
     </div>
   </section>
 
@@ -53,38 +74,30 @@ import { urls } from "../../lib/urls";
       <h2>Compare plans</h2>
       <div class="table-wrap">
         <table class="compare-table">
-          <thead><tr><th>Capability</th><th>Starter</th><th>Growth</th><th>Enterprise</th></tr></thead>
+          <thead><tr><th scope="col">Capability</th><th scope="col">Starter</th><th scope="col">Growth</th><th scope="col">Enterprise</th></tr></thead>
           <tbody>
-            <tr><td>POS, KDS, QR ordering, OSDS</td><td><span class="tick" role="img" aria-label="Included"></span></td><td><span class="tick" role="img" aria-label="Included"></span></td><td><span class="tick" role="img" aria-label="Included"></span></td></tr>
-            <tr><td>Inventory, CRM, Reporting</td><td><span class="tick" role="img" aria-label="Included"></span></td><td><span class="tick" role="img" aria-label="Included"></span></td><td><span class="tick" role="img" aria-label="Included"></span></td></tr>
-            <tr><td>Outlets</td><td>1</td><td>Multiple</td><td>Multiple / franchise</td></tr>
-            <tr><td>Cross-outlet reporting</td><td><span aria-label="Not included">—</span></td><td><span class="tick" role="img" aria-label="Included"></span></td><td><span class="tick" role="img" aria-label="Included"></span></td></tr>
-            <tr><td>Rollout & migration planning</td><td><span aria-label="Not included">—</span></td><td>Available</td><td><span class="tick" role="img" aria-label="Included"></span></td></tr>
-            <tr><td>Integration scoping</td><td><span aria-label="Not included">—</span></td><td>Available</td><td><span class="tick" role="img" aria-label="Included"></span></td></tr>
-            <tr><td>Commercial terms</td><td>Published</td><td>Custom</td><td>Custom</td></tr>
+            {compare.map((row) => (
+              <tr>
+                <th scope="row">{row.label}</th>
+                {row.values.map((v) => (
+                  <td>
+                    {v === true ? <span class="tick" role="img" aria-label="Included"></span> : v === false ? <span aria-label="Not included">—</span> : v}
+                  </td>
+                ))}
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>
-      <p class="caveat-note">Enterprise capabilities, SLAs, and commercial terms are confirmed during scoping — they aren't automatically included.</p>
     </div>
   </section>
 
-  <section class="section section--cream">
-    <div class="container">
-      <h2>Pricing FAQ</h2>
-      <div class="pricing-faq">
-        <div class="card"><h3>Is a credit card required for the trial?</h3><p>No — the Starter plan trial does not require a credit card to begin.</p></div>
-        <div class="card"><h3>Can I switch plans later?</h3><p>Yes — as your outlet count grows, talk to our team about moving from Starter to Growth or Enterprise.</p></div>
-        <div class="card"><h3>What determines Growth/Enterprise pricing?</h3><p>Per-location and enterprise pricing depends on outlet count, rollout scope, and integration requirements, confirmed during scoping.</p></div>
-        <div class="card"><h3>Is support included?</h3><p>Setup and training are part of the Starter offer as outlined at signup — confirm current support terms with our team.</p></div>
-      </div>
-    </div>
-  </section>
+  <FaqSection faqs={pricingFaqs} title="Pricing: common questions" tone="subtle" />
 
   <section class="section section--ink">
     <div class="container cta-split">
       <div><h2>Not sure which plan fits?</h2><p>Talk to our team about your outlet count and operating model.</p></div>
-      <a class="btn btn--on-ink btn--lg" href={urls.contact}>Talk to us</a>
+      <a class="btn btn--on-ink" href={urls.contact}>Talk to us</a>
     </div>
   </section>
 </MarketingLayout>
@@ -119,8 +132,8 @@ import { urls } from "../../lib/urls";
       .pricing-card { display: grid; grid-row: span 7; grid-template-rows: subgrid; row-gap: 0; }
     }
   }
-  @supports not (grid-template-rows: subgrid) { .pricing-card__positioning { min-height: 4.5em; } }
+  @supports not (grid-template-rows: subgrid) { .pricing-card__positioning { min-height: 6em; } }
 
-  .pricing-faq { display: grid; gap: var(--space-5); grid-template-columns: 1fr; }
-  @media (min-width: 720px) { .pricing-faq { grid-template-columns: 1fr 1fr; } }
+  .terms-note { margin: 0; max-width: none; color: var(--color-text-primary); font-weight: 500; }
+  .compare-table th[scope="row"] { font-family: var(--font-body); font-size: 0.9rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--color-text-primary); background: transparent; }
 </style>

@@ -180,3 +180,20 @@ Competitor pages mark vendor-specific facts as "confirm directly" rather than as
 - Competitor-specific researched detail on `/compare/*`.
 - More blog articles (two starter posts exist).
 - Self-hosting the fonts (currently Google Fonts, as specified).
+
+## Content maintenance
+
+- **Legal pages** (`/privacy`, `/terms`, `/cookies`) share `src/layouts/LegalLayout.astro`. Its "Last Updated" line defaults to
+  November 2026; pass `updated` or change the default whenever the text changes. Have counsel review these documents before
+  relying on them for contracts or regulatory purposes.
+- **FAQs** live beside the content they describe (`src/data/products.ts`, `solutions.ts`, `comparisons.ts`, `pricing.ts`,
+  `faqs.ts`, and inline on the problem and regional pages). Each array renders both the visible accordion and the FAQPage JSON-LD,
+  so the two cannot drift apart.
+- **Comparisons** (`src/data/comparisons.ts`) use the vendors' own public pages and independent listings, reviewed as of
+  `COMPARISON_AS_OF`. No competitor prices are quoted because they vary by region and date. Update the date whenever the facts
+  are re-verified.
+- **Deliberately not claimed:** ZATCA e-invoicing and Arabic receipts (Saudi/UAE pages), native delivery-aggregator, PMS, and ERP
+  integrations (described as scoped per deployment), and SOC 2 / PCI DSS (Security page). Add a claim only once the product
+  supports it.
+- **Cookie consent:** there is no on-site consent banner. The Cookie Policy describes the regional analytics defaults
+  (denied by default for the EEA, UK, and Switzerland), so add a banner before changing that wording.

@@ -7,70 +7,70 @@ export const homepageFaqs: Faq[] = [
   {
     question: "What is Vyfoo?",
     answer:
-      "Vyfoo is a restaurant operating system — a connected platform for POS billing, kitchen operations, QR ordering, customer fulfillment, inventory, and reporting, built for single restaurants and multi-outlet groups.",
+      "Vyfoo is a restaurant operating system: one platform for POS billing, kitchen display, QR ordering, pickup status screens, inventory and recipes, CRM, and multi-outlet reporting, built for single restaurants and growing groups.",
   },
   {
     question: "How is a Restaurant OS different from a standalone POS?",
     answer:
-      "A standalone POS typically handles order entry and payment. Vyfoo connects that same order to the kitchen display, customer fulfillment, inventory deduction, and management reporting, so one order updates every part of the operation instead of needing separate tools stitched together.",
+      "A standalone POS takes the order and the payment. Vyfoo connects that same order to the kitchen display, the customer's pickup screen, inventory deduction, and headquarters reporting, so one order updates every part of the operation without separate tools stitched together.",
   },
   {
     question: "Can Vyfoo support multiple outlets?",
     answer:
-      "Yes. Multi-outlet management includes centralized menu configuration, store-level visibility, and cross-location reporting. See the Multi-Outlet Management and Growth/Enterprise pricing pages for details.",
+      "Yes. Growth (2–10 outlets) and Enterprise (10 to 200+ outlets) add centralized HQ menu publishing, cross-store analytics, and role hierarchies on top of the same platform a single outlet runs on.",
   },
   {
     question: "What happens when internet connectivity fails?",
     answer:
-      "Vyfoo's architecture is designed to keep core order-taking workflows available during a connectivity interruption, with data synchronizing to the cloud once the connection returns. The exact scope depends on your hardware and network setup — see the Hybrid & Offline Architecture page for a precise breakdown rather than a blanket guarantee.",
+      "Terminals keep taking orders over the venue's local network, and everything synchronizes to the cloud automatically when the connection returns. Your deployment plan defines which devices, such as POS terminals, kitchen screens and printers, share the local link.",
   },
   {
     question: "Which hardware is supported?",
     answer:
-      "Vyfoo is built to run on common restaurant hardware categories including tablets, Android POS terminals, Windows touchscreens, browser-enabled displays, and thermal printers. See the Hardware Compatibility page for current, evidence-based detail — we don't claim compatibility with every manufacturer or model without validation.",
+      "Vyfoo runs on iPads, Android POS terminals, Windows touchscreens, and any browser-enabled screen, including smart TVs for kitchen and pickup displays, with thermal printers for kitchen tickets and receipts.",
   },
   {
     question: "Does Vyfoo include a kitchen display?",
     answer:
-      "Yes, a Kitchen Display System is part of the core platform, included in the Starter plan.",
+      "Yes. The Kitchen Display System is part of every plan, with station routing and live status that flows to the customer pickup screen.",
   },
   {
     question: "Does Vyfoo support QR ordering?",
     answer:
-      "Yes. QR ordering is included and feeds directly into the same kitchen and billing flow as counter orders, rather than operating as a separate system.",
+      "Yes. Table-linked QR menus let guests browse and order from their phones, and those orders enter the same kitchen and billing flow as counter orders.",
   },
   {
     question: "How does restaurant inventory work?",
     answer:
-      "Inventory can be linked to recipes so that a sold item deducts its ingredients, giving a more accurate read on stock than till data alone. The depth of waste tracking and supplier management depends on your configuration — see the Inventory & Recipes page.",
+      "Inventory is recipe-based: each sale deducts the ingredients in that dish, so stock levels and variance reports reflect what was actually sold.",
   },
   {
     question: "What does the $99/month plan include?",
     answer:
-      "The Starter plan (Vyfoo Complete) includes POS, KDS, QR ordering, order status display, inventory, CRM, reporting, and staff mobile POS for a single outlet, with setup and training as outlined at signup. See the Pricing page for the full list and current terms.",
+      "Starter includes POS, KDS, QR ordering, Order Status Display, inventory and recipes, CRM, reporting, and staff mobile POS for one outlet, with a $0 setup fee, no lock-in contract, and a 30-day money-back guarantee.",
   },
   {
     question: "Is a credit card required for the trial?",
-    answer: "No. The Starter plan trial does not require a credit card to begin.",
+    answer: "No. You can start the free trial without a credit card.",
   },
   {
     question: "Is Vyfoo suitable for QSRs and cloud kitchens?",
     answer:
-      "Yes — see the dedicated QSR and Cloud Kitchen solution pages for how the platform maps to those specific operational models, including where aggregator and delivery workflows require confirmation for your setup.",
+      "Yes. QSRs run fast counter entry, combos, and token pickup screens; cloud kitchens use the KDS as a shared production queue with brand-wise reporting. See the QSR and Cloud Kitchen solution pages.",
   },
   {
     question: "How does implementation work?",
     answer:
-      "Typical stages are discovery and requirements, data and menu preparation, configuration and hardware validation, staff training and a pilot, then rollout. Timeline depends on complexity, outlet count, and readiness — see the Deployment page.",
+      "Rollouts run in five stages: discovery, data and menu preparation, configuration and hardware validation, staff training and pilot, then rollout and review. Single outlets can self-serve from the free trial; groups get guided onboarding.",
   },
   {
     question: "What integrations are available?",
     answer:
-      "See the Integrations page, which distinguishes verified native integrations, available APIs or exports, and integrations that require custom scoping. We don't represent a proposed integration as already built.",
+      "Vyfoo exports to CSV and Excel today. ERP, accounting, delivery-aggregator, and PMS connections are scoped per deployment with our team; the Integrations page has the current picture.",
   },
   {
-    question: "What security and compliance information is available?",
+    question: "What security information is available?",
     answer:
-      "See the Security page for current architecture and practices. We don't claim certifications such as SOC 2, PCI DSS, or GDPR certification for Vyfoo as a whole unless that has been independently verified and documented.",
+      "Data is encrypted in transit and at rest, access is role-based, and each restaurant's data is isolated to its own account. We do not claim third-party certifications such as SOC 2 or PCI DSS for Vyfoo as a whole; the Security page covers the architecture.",
   },
 ];

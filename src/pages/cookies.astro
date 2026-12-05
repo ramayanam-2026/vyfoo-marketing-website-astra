@@ -1,26 +1,155 @@
 ---
-import MarketingLayout from "../layouts/MarketingLayout.astro";
-import { CONTACT_EMAIL } from "../lib/urls";
+import LegalLayout from "../layouts/LegalLayout.astro";
+import { CONTACT_EMAIL, COMPANY_NAME } from "../lib/urls";
+
+const toc = [
+  { id: "what-are-cookies", label: "What cookies and local storage are" },
+  { id: "what-we-use", label: "What we use and why" },
+  { id: "cookie-table", label: "Cookies and storage we use" },
+  { id: "analytics-detail", label: "How we use Google Analytics 4" },
+  { id: "offline-storage", label: "Local storage and offline continuity" },
+  { id: "third-parties", label: "Third-party services" },
+  { id: "legal-basis", label: "Why we use them and on what basis" },
+  { id: "consent", label: "Consent by region" },
+  { id: "manage", label: "How to manage or withdraw consent" },
+  { id: "browsers", label: "Managing cookies in your browser" },
+  { id: "changes", label: "Changes and contact" },
+];
 ---
-<MarketingLayout
+<LegalLayout
   title="Cookie Policy"
-  description="How this website uses cookies and similar technologies, and how analytics are configured."
+  description="Which cookies and local storage vyfoo.com and the Vyfoo Restaurant OS use, what each is for, how long it lasts, and how to manage or withdraw consent, including Google Analytics 4."
   path="/cookies"
+  toc={toc}
+  lead="The cookies and similar storage used on vyfoo.com and the Vyfoo Restaurant OS, what each one does, and how to control them."
 >
-  <section class="page-hero">
-    <div class="container prose">
-      <p class="breadcrumbs"><a href="/">Home</a> / Cookie Policy</p>
-      <h1>Cookie Policy</h1>
-      <p>This site uses Google Analytics 4, provided by Google, to understand how the site is used (for example which pages are visited and which calls to action are clicked). This page is a placeholder structure pending legal review.</p>
-      <h2>Analytics cookies</h2>
-      <p>Google Analytics sets first-party cookies (typically named <code>_ga</code> and <code>_ga_&lt;ID&gt;</code>) that distinguish visitors and sessions. They are used for aggregated measurement only. Advertising features and ad personalization are disabled.</p>
-      <p>For visitors in the European Economic Area, the United Kingdom and Switzerland, analytics storage is denied by default: no analytics cookies are set, and Google receives only limited, cookieless signals. For visitors elsewhere, analytics cookies are allowed by default.</p>
-      <h2>Essential cookies</h2>
-      <p>This marketing site does not set any other cookies of its own.</p>
-      <h2>Your choices</h2>
-      <p>You can block or delete cookies in your browser settings, or install Google's opt-out browser add-on. Blocking analytics does not affect your ability to use this site.</p>
-      <h2>Contact</h2>
-      <p>Questions can be sent to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
-    </div>
-  </section>
-</MarketingLayout>
+  <h2 id="what-are-cookies">What cookies and local storage are</h2>
+  <p>
+    Cookies are small text files a website stores in your browser. Similar technologies, such as local storage and IndexedDB, keep
+    data on your device in the same way. This policy covers all of them as they are used by {COMPANY_NAME} (&ldquo;Vyfoo&rdquo;) on
+    <strong>vyfoo.com</strong> and in the Vyfoo Restaurant OS at <strong>fooders.vyfoo.com</strong>.
+  </p>
+  <p>
+    The marketing website uses very little: analytics measurement and nothing else that tracks you. Most of the storage described
+    below lives inside the Restaurant OS, where it is what lets a POS or kitchen terminal work, including during an internet outage.
+  </p>
+
+  <h3>First-party and third-party, session and persistent</h3>
+  <p>
+    A <strong>first-party</strong> cookie is set by the site you are visiting; a <strong>third-party</strong> cookie is set by another
+    domain. A <strong>session</strong> cookie disappears when you close the browser, while a <strong>persistent</strong> cookie or
+    stored value stays until it expires or you delete it. The table below states which applies to each item we use.
+  </p>
+
+  <h2 id="what-we-use">What we use and why</h2>
+  <h3>Strictly necessary operational storage</h3>
+  <p>
+    Authentication tokens that keep authorized staff signed in, the active state of each POS and KDS terminal, and the IndexedDB and
+    local cache that Hybrid Offline POS needs to keep taking orders when connectivity drops and to synchronize them afterwards. The
+    Restaurant OS cannot work without this storage, so it does not depend on consent.
+  </p>
+  <h3>Preference storage</h3>
+  <p>
+    Display choices you make in the Restaurant OS, such as the currency or region view, are remembered on your device so you do not
+    have to set them again.
+  </p>
+  <h3>Analytics cookies</h3>
+  <p>
+    On vyfoo.com we use Google Analytics 4 (measurement ID G-14XFNTXMSY) for aggregated page-performance and conversion attribution,
+    for example which pages are visited and which calls to action are clicked. We do not send the contents of forms to Google
+    Analytics, and advertising features are disabled.
+  </p>
+
+  <h2 id="cookie-table">Cookies and storage we use</h2>
+  <div class="table-wrap">
+    <table class="compare-table">
+      <thead>
+        <tr><th scope="col">Cookie / storage name</th><th scope="col">Type</th><th scope="col">Purpose</th><th scope="col">Duration</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>_ga</code></td><td>Analytics cookie (set by Google Analytics on vyfoo.com)</td><td>Distinguishes visitors so aggregated page-performance and conversion statistics can be produced.</td><td>2 years</td></tr>
+        <tr><td><code>_ga_14XFNTXMSY</code></td><td>Analytics cookie (set by Google Analytics on vyfoo.com)</td><td>Persists session state for our Google Analytics 4 property.</td><td>2 years</td></tr>
+        <tr><td>Authentication session (Restaurant OS)</td><td>Strictly necessary</td><td>Keeps authorized staff signed in and ties each request to the right account and role.</td><td>Session, or until sign-out</td></tr>
+        <tr><td>Terminal state and offline cache: IndexedDB and local storage (Restaurant OS)</td><td>Strictly necessary</td><td>Holds active POS and KDS terminal state and queued orders so Hybrid Offline POS can continue during an outage and then synchronize.</td><td>Kept on the device until synchronized or cleared</td></tr>
+        <tr><td>Display preferences (Restaurant OS)</td><td>Preference</td><td>Remembers display choices such as currency or region view.</td><td>Kept on the device until cleared</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="analytics-detail">How we use Google Analytics 4</h2>
+  <p>
+    Google Analytics 4 records page views, the pages you arrive from, approximate location derived from your IP address, device and
+    browser type, and events such as which calls to action are clicked and whether a demo, sales, or contact form was started or
+    submitted. We use this to see which pages help restaurants find what they need and to attribute demo and trial requests to the
+    pages that prompted them.
+  </p>
+  <p>
+    We never send the contents of a form, such as a name, email address, or message, to Google Analytics, and we do not use it for
+    advertising. When analytics storage is denied, Google Analytics receives only limited, cookieless signals and does not set the
+    cookies listed above.
+  </p>
+
+  <h2 id="offline-storage">Local storage and offline continuity</h2>
+  <p>
+    Hybrid Offline POS depends on data stored on the terminal. When a venue loses its internet connection, new orders are written to
+    the device&rsquo;s local storage and held securely until the connection returns, when they synchronize to the cloud and the
+    terminal reports its sync status.
+  </p>
+  <p>
+    Because queued orders live on the device until they synchronize, do not clear browser data or site data on a POS or KDS terminal
+    while it has unsynchronized orders. Clearing that storage before synchronization would remove those orders. Once a terminal shows
+    that everything has synchronized, clearing local data is safe.
+  </p>
+
+  <h2 id="third-parties">Third-party services</h2>
+  <ul>
+    <li><strong>Google Analytics 4</strong> is provided by Google and sets the analytics cookies listed above. Google processes the measurement data under its own privacy terms.</li>
+    <li><strong>Google Fonts</strong> serves the typefaces used on vyfoo.com. Loading them sends your IP address and browser details to Google. It does not set cookies.</li>
+  </ul>
+
+  <h2 id="legal-basis">Why we use them and on what basis</h2>
+  <p>
+    <strong>Strictly necessary storage</strong> is used because it is needed to deliver the service you ask for, such as keeping you
+    signed in or letting a terminal keep taking orders offline. Under the ePrivacy rules this kind of storage does not require
+    consent.
+  </p>
+  <p>
+    <strong>Analytics</strong> are optional. Where consent laws apply, in the European Economic Area, the United Kingdom, and
+    Switzerland, we use analytics cookies only with consent, which is why analytics storage is denied by default there. In other
+    regions we rely on our legitimate interest in understanding how the website performs, and you can opt out at any time as
+    described below. Data collected through these cookies is handled under the rights described in our
+    <a href="/privacy#rights">Privacy Policy</a>.
+  </p>
+
+  <h2 id="consent">Consent by region</h2>
+  <p>
+    For visitors in the European Economic Area, the United Kingdom, and Switzerland, analytics storage is denied by default, so the
+    analytics cookies above are not set and only limited, cookieless signals reach Google. Advertising storage is denied for all
+    visitors everywhere. Elsewhere, analytics measurement runs by default and you can switch it off as described below.
+  </p>
+  <p>
+    Strictly necessary storage in the Restaurant OS is required to provide the service you ask for and is not optional. See the
+    <a href="/privacy">Privacy Policy</a> for how we handle personal data more broadly.
+  </p>
+
+  <h2 id="manage">How to manage or withdraw consent</h2>
+  <ul>
+    <li><strong>Browser controls.</strong> Every major browser lets you block or delete cookies and clear local storage. Blocking strictly necessary storage will stop the Restaurant OS from working.</li>
+    <li><strong>Google Analytics opt-out.</strong> Google offers a browser add-on at <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">tools.google.com/dlpage/gaoptout</a> that prevents Google Analytics from collecting data about your visits.</li>
+    <li><strong>Ask us.</strong> Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> and we will help you with any request about analytics data connected to your visits.</li>
+  </ul>
+
+  <h2 id="browsers">Managing cookies in your browser</h2>
+  <p>
+    Cookie controls live in your browser&rsquo;s privacy or security settings. In Chrome, Edge, and Firefox, look for the cookies and
+    site data options, where you can block cookies for all sites or specific sites and delete what is already stored. In Safari, use
+    the privacy settings to block all cookies or to manage website data one site at a time. Mobile browsers offer the same controls in
+    their settings. Each browser&rsquo;s help pages describe the exact steps for the version you use.
+  </p>
+
+  <h2 id="changes">Changes and contact</h2>
+  <p>
+    We update this policy when the cookies and storage we use change, and show the date at the top of the page. Questions can be sent
+    to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+  </p>
+</LegalLayout>

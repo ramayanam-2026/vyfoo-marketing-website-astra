@@ -67,6 +67,14 @@ export const solutionsGroup: NavGroup = {
         { label: "Food Trucks", href: "/solutions/food-truck" },
       ],
     },
+    {
+      heading: "By region",
+      links: [
+        { label: "India", href: "/solutions/india-restaurant-pos" },
+        { label: "UAE", href: "/solutions/uae" },
+        { label: "Saudi Arabia", href: "/solutions/saudi-arabia" },
+      ],
+    },
   ],
 };
 
@@ -90,10 +98,24 @@ export const resourcesGroup: NavGroup = {
   label: "Resources",
   columns: [
     {
+      heading: "Learn & evaluate",
       links: [
+        { label: "Restaurant Operating System", href: "/restaurant-operating-system" },
+        { label: "What Is a Kitchen Display System?", href: "/what-is-a-kitchen-display-system" },
+        { label: "Restaurant POS Guide", href: "/restaurant-pos-guide" },
+        { label: "Multi-Outlet Reporting", href: "/multi-outlet-reporting" },
         { label: "Blog", href: "/blog" },
         { label: "Compare Vyfoo", href: "/compare" },
-        { label: "Case Studies", href: "/case-studies" },
+        { label: "Deployment Blueprints", href: "/case-studies" },
+      ],
+    },
+    {
+      heading: "Trust & architecture",
+      links: [
+        { label: "Security", href: "/security" },
+        { label: "Hardware Compatibility", href: "/hardware-compatibility" },
+        { label: "Integrations", href: "/integrations" },
+        { label: "Deployment", href: "/deployment" },
       ],
     },
   ],
@@ -122,20 +144,15 @@ export const primaryNav: NavGroup[] = [
 
 export const footerNav = {
   product: productGroup.columns.flatMap((c) => c.links),
-  solutions: solutionsGroup.columns.flatMap((c) => c.links),
-  resources: [
-    { label: "Blog", href: "/blog" },
-    { label: "Compare Vyfoo", href: "/compare" },
-    { label: "Case Studies", href: "/case-studies" },
-    { label: "Security", href: "/security" },
-    { label: "Integrations", href: "/integrations" },
-    { label: "Deployment", href: "/deployment" },
-    { label: "Hardware Compatibility", href: "/hardware-compatibility" },
-  ],
+  solutions: [...solutionsGroup.columns[0].links, ...solutionsGroup.columns[1].links],
+  regions: solutionsGroup.columns[2].links,
+  resources: resourcesGroup.columns[0].links,
+  trust: resourcesGroup.columns[1].links,
   company: [
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
     { label: "Pricing", href: "/pricing" },
+    { label: "India Pricing", href: "/pricing/india" },
   ],
   legal: [
     { label: "Privacy Policy", href: "/privacy" },

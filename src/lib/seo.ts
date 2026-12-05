@@ -66,14 +66,27 @@ export function softwareApplicationJsonLd() {
     "@type": "SoftwareApplication",
     name: "Vyfoo",
     applicationCategory: "BusinessApplication",
-    operatingSystem: "Web, iPadOS, Android",
+    operatingSystem: "Web, iOS, Android, Windows",
     description:
       "Hybrid cloud-and-offline restaurant operating system connecting POS billing, kitchen display, QR ordering, inventory, and reporting.",
     offers: {
       "@type": "Offer",
-      price: "99",
+      price: "99.00",
       priceCurrency: "USD",
       url: new URL("/pricing", SITE_URL).toString(),
     },
+  };
+}
+
+/** FAQPage JSON-LD. Always generated from the same array that renders the visible FAQ, so the two cannot drift apart. */
+export function faqJsonLd(faqs: { question: string; answer: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
   };
 }

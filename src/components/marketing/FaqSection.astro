@@ -1,0 +1,30 @@
+---
+import FaqAccordion from "./FaqAccordion.astro";
+import type { Faq } from "../../data/faqs";
+
+interface Props {
+  faqs: Faq[];
+  title?: string;
+  /** Alternate section background. */
+  tone?: "plain" | "subtle";
+}
+const { faqs, title = "Frequently asked questions", tone = "plain" } = Astro.props;
+---
+<section class={`section ${tone === "subtle" ? "section--cream" : ""}`}>
+  <div class="container faq-section">
+    <div class="faq-section__head">
+      <p class="eyebrow">FAQ</p>
+      <h2>{title}</h2>
+    </div>
+    <FaqAccordion faqs={faqs} />
+  </div>
+</section>
+
+<style>
+  .faq-section { display: grid; gap: var(--space-8); grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .faq-section :global(.faq-accordion) { max-width: none; margin: 0; }
+  @media (min-width: 960px) {
+    .faq-section { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); gap: 4rem; }
+    .faq-section__head { position: sticky; top: calc(var(--nav-height) + 2rem); }
+  }
+</style>

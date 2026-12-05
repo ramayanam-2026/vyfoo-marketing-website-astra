@@ -1,26 +1,33 @@
 ---
 import MarketingLayout from "../../layouts/MarketingLayout.astro";
+import FaqSection from "../../components/marketing/FaqSection.astro";
 import { productModules } from "../../data/products";
 import { solutions } from "../../data/solutions";
 import { urls } from "../../lib/urls";
-import { breadcrumbJsonLd } from "../../lib/seo";
+import { breadcrumbJsonLd, faqJsonLd } from "../../lib/seo";
 
 export function getStaticPaths() {
   return productModules.map((p) => ({ params: { slug: p.slug }, props: { product: p } }));
 }
 
 const { product } = Astro.props;
-const relatedSolutions = solutions.slice(0, 3);
+const path = `/features/${product.slug}`;
+// Solutions that actually use this module, so every page links to genuinely relevant pages.
+const relatedSolutions = solutions.filter((s) => s.mappedCapabilities.some((m) => m.href === path));
+const otherModules = productModules.filter((p) => p.slug !== product.slug).slice(0, 4);
 ---
 <MarketingLayout
-  title={`${product.name} — Vyfoo`}
+  title={`${product.name} for Restaurants`}
   description={`${product.tagline} ${product.description}`}
-  path={`/features/${product.slug}`}
-  structuredData={[breadcrumbJsonLd([
-    { name: "Home", path: "/" },
-    { name: "Product", path: "/features" },
-    { name: product.name, path: `/features/${product.slug}` },
-  ])]}
+  path={path}
+  structuredData={[
+    breadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Product", path: "/features" },
+      { name: product.name, path },
+    ]),
+    faqJsonLd(product.faqs),
+  ]}
 >
   <section class="page-hero">
     <div class="container">
@@ -40,35 +47,42 @@ const relatedSolutions = solutions.slice(0, 3);
       <h2>What's included</h2>
       <div class="grid-auto grid-auto--2">
         <div class="card">
-          <h3>Core capabilities</h3>
+          <h3>Capabilities</h3>
           <ul class="check-list">{product.capabilities.map((c: string) => <li>{c}</li>)}</ul>
         </div>
-        {product.conditionalCapabilities && (
-          <div class="card">
-            <h3>Configuration-dependent</h3>
-            <ul>{product.conditionalCapabilities.map((c: string) => <li>{c}</li>)}</ul>
-            <p class="caveat-note">These depend on your plan and setup — confirm scope during a demo rather than assuming universal availability.</p>
-          </div>
-        )}
+        <div class="card">
+          <h3>How it connects</h3>
+          <p>{product.flow}</p>
+          <p class="availability">{product.availability}</p>
+          <a class="link-arrow" href="/restaurant-operating-system">How the whole order flow works</a>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="section">
     <div class="container prose">
-      <h2>How {product.shortName} fits the connected order flow</h2>
-      <p>
-        {product.name} doesn't operate as a standalone tool. It's one stage in the same order flow that runs through
-        POS, kitchen, fulfillment, billing, and reporting — see the <a href="/restaurant-operating-system">Restaurant Operating System</a> overview for the full picture.
-      </p>
-      <h2>Who uses this</h2>
-      <p>Relevant across restaurant types — see how it maps to a few specific operating models:</p>
+      <h2>Where {product.name} is used</h2>
+      {relatedSolutions.length > 0 ? (
+        <>
+          <p>These operating models rely on {product.name} every day:</p>
+          <ul>
+            {relatedSolutions.map((s) => <li><a href={`/solutions/${s.slug}`}>{s.name}</a></li>)}
+          </ul>
+        </>
+      ) : (
+        <p>It is part of every Vyfoo deployment, from a single café to a multi-outlet group.</p>
+      )}
+      <h2>Related modules</h2>
       <ul>
-        {relatedSolutions.map((s) => <li><a href={`/solutions/${s.slug}`}>{s.name}</a></li>)}
+        {otherModules.map((m) => <li><a href={`/features/${m.slug}`}>{m.name}</a>: {m.tagline}</li>)}
       </ul>
     </div>
   </section>
+
+  <FaqSection faqs={product.faqs} title={`${product.name}: common questions`} tone="subtle" />
 </MarketingLayout>
 
 <style>
+  .availability { font-weight: 600; color: var(--color-text-primary); }
 </style>

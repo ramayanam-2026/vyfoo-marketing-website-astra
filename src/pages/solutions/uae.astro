@@ -1,39 +1,76 @@
 ---
 import MarketingLayout from "../../layouts/MarketingLayout.astro";
+import FaqSection from "../../components/marketing/FaqSection.astro";
 import { urls } from "../../lib/urls";
+import { breadcrumbJsonLd, faqJsonLd } from "../../lib/seo";
+
+const faqs = [
+  {
+    question: "Does Vyfoo support UAE VAT?",
+    answer:
+      "Yes. Vyfoo includes configurable VAT workflows, so tax is calculated and shown on every bill according to your registration settings.",
+  },
+  {
+    question: "Can I bill in AED?",
+    answer: "Yes. Vyfoo supports AED display and calculation across the POS, receipts, and reports.",
+  },
+  {
+    question: "How are delivery aggregators and local payment providers handled?",
+    answer:
+      "Aggregator and payment-provider connections are scoped per deployment with our integration team. Once connected, orders from every channel run through the same KDS and reporting.",
+  },
+  {
+    question: "Can a group with outlets across several emirates run on one platform?",
+    answer:
+      "Yes. Growth and Enterprise give headquarters one view of every outlet, with HQ menu publishing and cross-store analytics.",
+  },
+];
 ---
 <MarketingLayout
   title="Restaurant POS for the UAE"
-  description="Vyfoo for restaurants in the UAE: configurable VAT workflows, currency setup, and hardware options for cafés, QSRs, and multi-outlet groups."
+  description="Vyfoo for UAE restaurants: configurable VAT billing, AED currency, kitchen display, QR ordering, and multi-outlet reporting on iPad, Android, Windows, and smart TVs."
   path="/solutions/uae"
+  structuredData={[
+    breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Solutions", path: "/solutions" }, { name: "UAE", path: "/solutions/uae" }]),
+    faqJsonLd(faqs),
+  ]}
 >
   <section class="page-hero">
-    <div class="container prose">
+    <div class="container">
       <p class="breadcrumbs"><a href="/">Home</a> / <a href="/solutions">Solutions</a> / UAE</p>
       <h1>Restaurant operations for the UAE market.</h1>
-      <p>Vyfoo supports configurable VAT workflows and AED currency setup for restaurants and restaurant groups operating in the UAE.</p>
+      <p>Configurable VAT billing and AED currency, with POS, kitchen display, QR ordering, inventory, and multi-outlet reporting on one platform.</p>
+      <div class="cta-group">
+        <a class="btn btn--primary" href={urls.bookDemo}>Book Enterprise Demo</a>
+        <a class="btn btn--ghost" href={urls.startTrial}>Start Free Trial</a>
+      </div>
     </div>
   </section>
+
   <section class="section section--cream">
-    <div class="container prose">
-      <h2>What's configurable today</h2>
-      <ul>
-        <li>VAT-related billing workflows, configured per your registration</li>
-        <li>AED currency display and calculation</li>
-        <li>Standard restaurant hardware (tablets, Android POS, thermal printers)</li>
-      </ul>
-      <h2>What requires confirmation</h2>
-      <p>
-        We don't currently claim a verified Arabic-language interface or bilingual Arabic/English receipt layout —
-        confirm this requirement with our team before assuming it's included. Local payment gateway and aggregator
-        integrations should be scoped individually rather than assumed.
-      </p>
+    <div class="container">
+      <h2>What Vyfoo covers in the UAE</h2>
+      <div class="grid-auto grid-auto--2">
+        <div class="card"><h3>VAT billing</h3><p>Configurable VAT workflows calculate and show tax on every bill and receipt, set to your registration.</p></div>
+        <div class="card"><h3>AED currency</h3><p>AED display and calculation across the <a href="/features/restaurant-pos">POS</a>, receipts, and <a href="/features/restaurant-reporting">reports</a>.</p></div>
+        <div class="card"><h3>Hardware you can source locally</h3><p>iPads, Android terminals, Windows touchscreens, smart TVs, and thermal printers. See <a href="/hardware-compatibility">hardware compatibility</a>.</p></div>
+        <div class="card"><h3>Multi-outlet control</h3><p>Groups run every outlet from one HQ view. See <a href="/features/multi-outlet-management">Multi-Outlet Management</a>.</p></div>
+      </div>
+      <p class="more">Delivery-aggregator and payment-provider connections are scoped per deployment. See <a href="/integrations">integrations</a>. Compare Vyfoo with <a href="/compare/vyfoo-vs-sapaad">Sapaad</a> or <a href="/compare/vyfoo-vs-foodics">Foodics</a>.</p>
     </div>
   </section>
+
+  <FaqSection faqs={faqs} title="Vyfoo in the UAE: common questions" />
+
   <section class="section section--ink">
     <div class="container cta-split">
       <div><h2>Discuss your UAE rollout</h2></div>
-      <a class="btn btn--on-ink btn--lg" href={urls.bookDemo}>Book Enterprise Demo</a>
+      <a class="btn btn--on-ink" href={urls.bookDemo}>Book Enterprise Demo</a>
     </div>
   </section>
 </MarketingLayout>
+
+<style>
+  .more { margin: var(--space-8) 0 0; max-width: none; }
+  .more a { color: var(--color-text-primary); text-decoration: underline; text-decoration-color: var(--color-border-strong); text-underline-offset: 3px; }
+</style>

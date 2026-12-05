@@ -41,9 +41,17 @@ const year = new Date().getFullYear();
       <p class="footer-col__heading">Solutions</p>
       <ul>{footerNav.solutions.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
     </nav>
+    <nav class="footer-col" aria-label="Solutions by region">
+      <p class="footer-col__heading">By region</p>
+      <ul>{footerNav.regions.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+    </nav>
     <nav class="footer-col" aria-label="Resources">
       <p class="footer-col__heading">Resources</p>
       <ul>{footerNav.resources.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+    </nav>
+    <nav class="footer-col" aria-label="Trust and architecture">
+      <p class="footer-col__heading">Trust &amp; architecture</p>
+      <ul>{footerNav.trust.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
     </nav>
     <nav class="footer-col" aria-label="Company">
       <p class="footer-col__heading">Company</p>
@@ -95,9 +103,10 @@ const year = new Date().getFullYear();
   .footer-legal a { color: var(--color-text-on-dark-muted); text-decoration: none; font-size: 0.85rem; }
   .footer-legal a:hover { color: #fff; }
 
-  @media (min-width: 640px) { .footer-grid { grid-template-columns: repeat(4, 1fr); } }
+  @media (min-width: 640px) { .footer-grid { grid-template-columns: repeat(3, 1fr); } }
   @media (min-width: 960px) {
-    .footer-grid { grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr; }
-    .footer-col--brand { grid-column: auto; }
+    .footer-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .footer-col--brand { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-10); padding-bottom: var(--space-8); border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+    .footer-col--brand .footer-text, .footer-col--brand .footer-text:first-of-type { margin: 0; }
   }
 </style>

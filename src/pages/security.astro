@@ -12,8 +12,8 @@ import { urls } from "../lib/urls";
       <p class="breadcrumbs"><a href="/">Home</a> / Security</p>
       <h1>Security and architecture</h1>
       <p>
-        This page describes what's currently verifiable about Vyfoo's architecture. We'd rather tell you clearly
-        what we can confirm than make a blanket compliance claim we can't back up.
+        How Vyfoo's architecture protects restaurant data: encryption, role-based access, tenant isolation, and
+        secure storage during offline operation.
       </p>
     </div>
   </section>
@@ -21,10 +21,18 @@ import { urls } from "../lib/urls";
     <div class="container prose">
       <h2>Infrastructure</h2>
       <p>
-        Vyfoo's backend runs on Node.js with a Supabase/PostgreSQL data layer. Supabase's own infrastructure
-        certifications do not automatically extend to Vyfoo as an application — we don't claim SOC 2, PCI DSS, or
-        GDPR certification for Vyfoo as a whole unless that has been independently verified and documented.
+        Vyfoo's backend runs on Node.js with a Supabase/PostgreSQL data layer. Third-party certifications such as
+        SOC 2 and PCI DSS are not part of Vyfoo's current published scope, and an infrastructure provider's own
+        certifications do not automatically extend to the application built on top of it.
       </p>
+      <h2>Security controls</h2>
+      <ul>
+        <li><strong>Encryption.</strong> Data is encrypted in transit with TLS 1.2 and TLS 1.3, and at rest.</li>
+        <li><strong>Role-based access control.</strong> Staff see and do only what their role allows, with manager PINs for sensitive actions.</li>
+        <li><strong>Tenant isolation.</strong> Each restaurant's data is isolated to its own account.</li>
+        <li><strong>Audit logging.</strong> Discounts, voids, refunds, and access are logged with who performed them.</li>
+        <li><strong>Secure offline storage.</strong> During an internet outage, terminals store pending data securely on the device until it synchronizes.</li>
+      </ul>
       <h2>Authentication boundaries</h2>
       <p>
         Access to the product application and sandbox is handled by the product's own authentication system,
@@ -33,8 +41,8 @@ import { urls } from "../lib/urls";
       </p>
       <h2>Data handling</h2>
       <p>
-        Specific data residency, retention, and processing details are confirmed during enterprise scoping, since
-        they can vary by deployment and region.
+        Data residency, retention, and processing requirements are reviewed during enterprise scoping. The
+        <a href="/privacy">Privacy Policy</a> sets out retention, export, and deletion terms for every customer.
       </p>
       <h2>Questions enterprise IT teams should ask</h2>
       <ul>

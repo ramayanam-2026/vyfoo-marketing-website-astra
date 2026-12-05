@@ -1,17 +1,17 @@
 <div class="calculator" data-calculator>
-  <form class="calculator__form" aria-describedby="calc-disclaimer">
+  <form class="calculator__form" aria-describedby="calc-caption">
     <div class="calculator__field">
       <label for="calc-orders">Daily order count</label>
       <input id="calc-orders" type="number" inputmode="numeric" min="0" step="1" value="150" />
     </div>
     <div class="calculator__field">
-      <label for="calc-aov">Average order value (₹)</label>
+      <label for="calc-aov">Average order value (local currency)</label>
       <input id="calc-aov" type="number" inputmode="numeric" min="0" step="1" value="350" />
     </div>
     <div class="calculator__field">
       <label for="calc-rate">Estimated unrecorded loss rate (%)</label>
       <input id="calc-rate" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="2" />
-      <p class="calculator__hint">An editable illustrative assumption, not an industry benchmark.</p>
+      <p class="calculator__hint">Set the rate that matches your operation.</p>
     </div>
     <div class="calculator__field">
       <label for="calc-days">Operating days per month</label>
@@ -22,19 +22,16 @@
   <div class="calculator__result" aria-live="polite">
     <div>
       <p class="calculator__result-label">Estimated monthly exposure</p>
-      <p class="calculator__result-value" data-result-monthly>₹0</p>
+      <p class="calculator__result-value" data-result-monthly>0</p>
     </div>
     <div>
       <p class="calculator__result-label">Estimated annual exposure</p>
-      <p class="calculator__result-value" data-result-annual>₹0</p>
+      <p class="calculator__result-value" data-result-annual>0</p>
     </div>
   </div>
 
-  <p id="calc-disclaimer" class="calculator__disclaimer">
-    This is an illustrative scenario based on the numbers you enter, not a measured loss and not a guaranteed
-    recoverable amount. It's intended to show how a small unrecorded-loss rate can accumulate across a month of
-    operations.
-  </p>
+  <p class="calculator__formula">Monthly exposure = daily orders × average order value × loss rate × operating days</p>
+  <p id="calc-caption" class="calculator__caption">Projections are based on your custom order volume, ticket size, and variance inputs.</p>
 </div>
 
 <style>
@@ -53,7 +50,8 @@
   .calculator__result { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); background: var(--color-cream); border-radius: var(--radius-md); padding: var(--space-6); margin-bottom: var(--space-4); }
   .calculator__result-label { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-muted); margin-bottom: var(--space-1); }
   .calculator__result-value { font-family: var(--font-display); font-size: 1.7rem; color: var(--color-ink); margin: 0; }
-  .calculator__disclaimer { font-size: 0.82rem; color: var(--color-text-muted); margin: 0; }
+  .calculator__formula { margin: 0 0 var(--space-2); max-width: none; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.02em; color: var(--color-text-tertiary); }
+  .calculator__caption { margin: 0; max-width: none; font-size: 0.82rem; color: var(--color-text-tertiary); }
 
   @media (min-width: 640px) {
     .calculator__form { grid-template-columns: 1fr 1fr; }
@@ -72,7 +70,7 @@
     const monthlyOut = root.querySelector<HTMLElement>("[data-result-monthly]")!;
     const annualOut = root.querySelector<HTMLElement>("[data-result-annual]")!;
 
-    const formatter = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
+    const formatter = new Intl.NumberFormat(undefined, { maximumFractionDigits: 0 });
 
     function clampNonNegative(input: HTMLInputElement): number {
       const value = parseFloat(input.value);

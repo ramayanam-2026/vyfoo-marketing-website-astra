@@ -1,18 +1,33 @@
 ---
 import MarketingLayout from "../../layouts/MarketingLayout.astro";
-import { pricingTiers, starterOfferTerms } from "../../data/pricing";
+import FaqSection from "../../components/marketing/FaqSection.astro";
+import { pricingTiers, starterOfferTerms, pricingFaqs } from "../../data/pricing";
 import { urls } from "../../lib/urls";
+import { breadcrumbJsonLd, faqJsonLd } from "../../lib/seo";
+
+const faqs = [
+  {
+    question: "Does Vyfoo handle GST billing in India?",
+    answer:
+      "Yes. Vyfoo includes configurable GST workflows, KOT generation, and INR billing, set to your registration.",
+  },
+  ...pricingFaqs,
+];
 ---
 <MarketingLayout
   title="India Pricing"
-  description="Vyfoo pricing for restaurants in India: Vyfoo Complete at $99/month for a single outlet, with GST-ready billing configuration, plus Growth and Enterprise plans for multi-outlet groups."
+  description="Vyfoo pricing for restaurants in India: Starter with GST-ready billing, KOT generation, KDS, QR ordering, inventory, and CRM included, plus Growth and Enterprise plans for multi-outlet groups."
   path="/pricing/india"
+  structuredData={[
+    breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Pricing", path: "/pricing" }, { name: "India", path: "/pricing/india" }]),
+    faqJsonLd(faqs),
+  ]}
 >
   <section class="page-hero">
     <div class="container">
       <p class="breadcrumbs"><a href="/">Home</a> / <a href="/pricing">Pricing</a> / India</p>
       <h1>Pricing for restaurants in India.</h1>
-      <p>Billing supports configurable GST workflows. Commercial terms below are the same global structure, shown for Indian operators.</p>
+      <p>The same all-inclusive plans, with configurable GST billing, KOT generation, and INR billing for Indian restaurants and chains.</p>
     </div>
   </section>
 
@@ -21,7 +36,7 @@ import { urls } from "../../lib/urls";
       {pricingTiers.map((tier) => (
         <div class={`card pricing-card ${tier.featured ? "pricing-card--featured" : ""}`}>
           <h2>{tier.name}</h2>
-          <p class="pricing-card__price">{tier.price}<span>{tier.priceNote ?? " "}</span></p>
+          <p class="pricing-card__price">{tier.price}<span>{tier.priceNote}</span></p>
           <p>{tier.positioning}</p>
           <ul>{tier.included.map((i) => <li>{i}</li>)}</ul>
           <a class={`btn btn--block ${tier.featured ? "btn--primary" : "btn--ghost"}`} href={tier.ctaHref} data-plan={tier.id}>{tier.ctaLabel}</a>
@@ -34,18 +49,20 @@ import { urls } from "../../lib/urls";
     <div class="container prose">
       <h2>GST and local operations</h2>
       <p>
-        Vyfoo supports configurable GST workflows, KOT generation, and standard restaurant billing requirements
-        common to Indian restaurant operations. Final tax configuration should be confirmed against your specific
-        filing requirements with your accountant — using Vyfoo does not by itself guarantee GST compliance.
+        Vyfoo includes configurable GST workflows, KOT generation, and standard restaurant billing for Indian
+        operations. See the <a href="/solutions/india-restaurant-pos">India restaurant POS</a> page for the full
+        picture, or compare with <a href="/compare/vyfoo-vs-petpooja">Petpooja</a>.
       </p>
-      <ul>{starterOfferTerms.map((t) => <li>{t}</li>)}</ul>
+      <ul class="check-list">{starterOfferTerms.map((t) => <li>{t}</li>)}</ul>
     </div>
   </section>
+
+  <FaqSection faqs={faqs} title="India pricing: common questions" />
 
   <section class="section section--ink">
     <div class="container cta-split">
       <div><h2>Questions about GST setup or multi-outlet rollout in India?</h2></div>
-      <a class="btn btn--on-ink btn--lg" href={urls.contact}>Talk to us</a>
+      <a class="btn btn--on-ink" href={urls.contact}>Talk to us</a>
     </div>
   </section>
 </MarketingLayout>
