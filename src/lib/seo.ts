@@ -81,6 +81,7 @@ export function softwareApplicationJsonLd(region: PricingRegion = "global") {
         priceCurrency: p.currency,
         billingDuration: "P1Y",
         unitCode: "ANN",
+        ...(region === "india" ? { valueAddedTaxIncluded: false } : {}),
       },
       url: new URL(region === "india" ? "/pricing/india" : "/pricing", SITE_URL).toString(),
     },

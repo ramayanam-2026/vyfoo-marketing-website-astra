@@ -14,7 +14,7 @@ const year = new Date().getFullYear();
       <div class="dual-convert__card">
         <h2>Ready to run your restaurant on one system?</h2>
         <p>Explore Vyfoo Complete and get started without an enterprise sales process.</p>
-        <p class="dual-convert__price">{starterPrice[region].price}<span>/year · single outlet</span></p>
+        <p class="dual-convert__price">{starterPrice[region].price}<span>/year · single outlet{starterPrice[region].tax ? ` · ${starterPrice[region].tax}` : ""}</span></p>
         <a class="btn btn--ghost" href={urls.startTrial}>Start Free Trial</a>
       </div>
       <div class="dual-convert__card dual-convert__card--dark">

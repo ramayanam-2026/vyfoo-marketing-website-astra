@@ -19,7 +19,7 @@ const faqs = [
 <MarketingLayout
   region="india"
   title="India Pricing"
-  description="Vyfoo pricing for restaurants in India: Starter at ₹14,999 per outlet per year with GST-ready billing, KOT generation, KDS, QR ordering, inventory, and CRM included, plus Growth and Enterprise plans for multi-outlet groups."
+  description="Vyfoo pricing for restaurants in India: Starter at ₹14,999 per outlet per year (excluding GST) with GST-ready billing, KOT generation, KDS, QR ordering, inventory, and CRM included, plus Growth and Enterprise plans for multi-outlet groups."
   path="/pricing/india"
   structuredData={[
     breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Pricing", path: "/pricing" }, { name: "India", path: "/pricing/india" }]),
@@ -57,6 +57,7 @@ const faqs = [
         operations. See the <a href="/solutions/india-restaurant-pos">India restaurant POS</a> page for the full
         picture, or compare with <a href="/compare/vyfoo-vs-petpooja">Petpooja</a>.
       </p>
+      <p>Starter pricing excludes GST, which is added at the applicable rate.</p>
       <ul class="check-list">{starterOfferTerms.map((t) => <li>{t}</li>)}</ul>
     </div>
   </section>

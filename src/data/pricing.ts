@@ -4,8 +4,8 @@ export type PricingRegion = "global" | "india";
 
 /** Starter is billed annually only; there is no monthly price. */
 export const starterPrice = {
-  global: { price: "$1,100", note: "/year per outlet", amount: "1100.00", currency: "USD", spoken: "$1,100 per outlet per year" },
-  india: { price: "₹14,999", note: "/year per outlet", amount: "14999.00", currency: "INR", spoken: "₹14,999 per outlet per year" },
+  global: { price: "$1,100", note: "/year per outlet", tax: "", amount: "1100.00", currency: "USD", spoken: "$1,100 per outlet per year" },
+  india: { price: "₹14,999", note: "/year per outlet, excl. GST", tax: "excl. GST", amount: "14999.00", currency: "INR", spoken: "₹14,999 per outlet per year, excluding GST" },
 } as const;
 
 export interface PricingTier {
@@ -102,7 +102,7 @@ export const pricingFaqs = [
   {
     question: "Is there a monthly plan?",
     answer:
-      "No. Starter is billed annually: $1,100 per outlet per year globally and ₹14,999 per outlet per year in India.",
+      "No. Starter is billed annually: $1,100 per outlet per year globally and ₹14,999 per outlet per year in India, excluding GST.",
   },
   {
     question: "Is a credit card required for the trial?",

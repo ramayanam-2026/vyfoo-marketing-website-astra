@@ -28,7 +28,7 @@ export interface Comparison {
 const V = {
   markets: "Built for India, the GCC, and Southeast Asia, with configurable GST, VAT, and sales-tax workflows.",
   hardware: "Hardware-agnostic: iPads, Android terminals, Windows touchscreens, and browser-based screens including smart TVs.",
-  pricing: "Flat $1,100/year per outlet (₹14,999/year in India) with POS, KDS, QR ordering, Order Status Display, inventory, CRM, and reporting included. $0 setup and a 30-day money-back guarantee.",
+  pricing: "Flat $1,100/year per outlet (₹14,999/year in India, excluding GST) with POS, KDS, QR ordering, Order Status Display, inventory, CRM, and reporting included. $0 setup and a 30-day money-back guarantee.",
   kds: "Kitchen Display System with station routing, included in every plan.",
   inventory: "Recipe-level inventory with automatic deduction on every sale, included in every plan.",
   offline: "Hybrid architecture: order entry continues over the local network and syncs to the cloud when the connection returns.",
@@ -207,7 +207,7 @@ export const comparisons: Comparison[] = [
       {
         question: "How do Vyfoo and Restroworks differ on pricing?",
         answer:
-          "Restroworks quotes pricing through sales on a per-user model. Vyfoo publishes a flat $1,100 per outlet per year for Starter (₹14,999 in India), with Growth priced per location and Enterprise by annual agreement.",
+          "Restroworks quotes pricing through sales on a per-user model. Vyfoo publishes a flat $1,100 per outlet per year for Starter (₹14,999 in India, excluding GST), with Growth priced per location and Enterprise by annual agreement.",
       },
       {
         question: "Which suits a growing restaurant group?",
@@ -256,7 +256,7 @@ export const comparisons: Comparison[] = [
       {
         question: "How does pricing compare with Petpooja?",
         answer:
-          "Petpooja sells tiered plans that unlock modules such as the kitchen display and token management at higher tiers. Vyfoo's Starter (₹14,999 per outlet per year in India, $1,100 globally) includes POS, KDS, QR ordering, Order Status Display, inventory, CRM, and reporting for one outlet.",
+          "Petpooja sells tiered plans that unlock modules such as the kitchen display and token management at higher tiers. Vyfoo's Starter (₹14,999 per outlet per year in India, excluding GST; $1,100 globally) includes POS, KDS, QR ordering, Order Status Display, inventory, CRM, and reporting for one outlet.",
       },
     ],
     sources: [
