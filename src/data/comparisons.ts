@@ -28,7 +28,7 @@ export interface Comparison {
 const V = {
   markets: "Built for India, the GCC, and Southeast Asia, with configurable GST, VAT, and sales-tax workflows.",
   hardware: "Hardware-agnostic: iPads, Android terminals, Windows touchscreens, and browser-based screens including smart TVs.",
-  pricing: "Flat $99/month per outlet with POS, KDS, QR ordering, Order Status Display, inventory, CRM, and reporting included. $0 setup, no lock-in, 30-day money-back guarantee.",
+  pricing: "Flat $1,100/year per outlet (₹14,999/year in India) with POS, KDS, QR ordering, Order Status Display, inventory, CRM, and reporting included. $0 setup and a 30-day money-back guarantee.",
   kds: "Kitchen Display System with station routing, included in every plan.",
   inventory: "Recipe-level inventory with automatic deduction on every sale, included in every plan.",
   offline: "Hybrid architecture: order entry continues over the local network and syncs to the cloud when the connection returns.",
@@ -38,7 +38,7 @@ const V = {
 
 const WHY = {
   pricing:
-    "All-in-one transparent pricing: $99/month per outlet includes POS, KDS, QR ordering, Order Status Display, inventory, CRM, and reporting instead of selling them as add-on modules.",
+    "All-in-one transparent pricing: $1,100 per outlet per year includes POS, KDS, QR ordering, Order Status Display, inventory, CRM, and reporting instead of selling them as add-on modules.",
   hardware:
     "Hardware-agnostic flexibility: Vyfoo runs on iPads, Android terminals, Windows touchscreens, and smart TVs, so you keep the devices you already own.",
   order:
@@ -84,9 +84,9 @@ export const comparisons: Comparison[] = [
           "Toast publishes offerings for a handful of countries beyond the US. Vyfoo is built for India, the GCC, and Southeast Asia, with configurable GST and VAT workflows.",
       },
       {
-        question: "What does the $99/month Vyfoo plan include compared with Toast's plans?",
+        question: "What does the Vyfoo Starter plan include compared with Toast's plans?",
         answer:
-          "Vyfoo's Starter includes POS, KDS, QR ordering, Order Status Display, inventory, CRM, and reporting for one outlet. Toast sells software tiers plus hardware and processing, with KDS and handhelds in higher tiers or add-ons.",
+          "Vyfoo's Starter ($1,100 per outlet per year) includes POS, KDS, QR ordering, Order Status Display, inventory, CRM, and reporting for one outlet. Toast sells software tiers plus hardware and processing, with KDS and handhelds in higher tiers or add-ons.",
       },
     ],
     sources: [
@@ -122,7 +122,7 @@ export const comparisons: Comparison[] = [
       {
         question: "Is Square's free plan cheaper than Vyfoo?",
         answer:
-          "Square's Free plan has no software fee, with card processing charged per transaction and the kitchen display as a paid per-device add-on. Vyfoo's Starter is $99/month per outlet with KDS, QR ordering, inventory, CRM, and reporting included. The better value depends on which modules you need.",
+          "Square's Free plan has no software fee, with card processing charged per transaction and the kitchen display as a paid per-device add-on. Vyfoo's Starter is $1,100 per outlet per year with KDS, QR ordering, inventory, CRM, and reporting included. The better value depends on which modules you need.",
       },
       {
         question: "Does Vyfoo include a kitchen display like Square Plus?",
@@ -207,7 +207,7 @@ export const comparisons: Comparison[] = [
       {
         question: "How do Vyfoo and Restroworks differ on pricing?",
         answer:
-          "Restroworks quotes pricing through sales on a per-user model. Vyfoo publishes a flat $99/month per outlet for Starter, with Growth priced per location and Enterprise by annual agreement.",
+          "Restroworks quotes pricing through sales on a per-user model. Vyfoo publishes a flat $1,100 per outlet per year for Starter (₹14,999 in India), with Growth priced per location and Enterprise by annual agreement.",
       },
       {
         question: "Which suits a growing restaurant group?",
@@ -256,7 +256,7 @@ export const comparisons: Comparison[] = [
       {
         question: "How does pricing compare with Petpooja?",
         answer:
-          "Petpooja sells tiered plans that unlock modules such as the kitchen display and token management at higher tiers. Vyfoo's $99/month Starter includes POS, KDS, QR ordering, Order Status Display, inventory, CRM, and reporting for one outlet.",
+          "Petpooja sells tiered plans that unlock modules such as the kitchen display and token management at higher tiers. Vyfoo's Starter (₹14,999 per outlet per year in India, $1,100 globally) includes POS, KDS, QR ordering, Order Status Display, inventory, CRM, and reporting for one outlet.",
       },
     ],
     sources: [
@@ -293,7 +293,7 @@ export const comparisons: Comparison[] = [
       {
         question: "Which is better for Saudi Arabia?",
         answer:
-          "If ZATCA e-invoicing is your deciding requirement, Foodics publishes compliance for it. If you want KDS, QR ordering, inventory, and CRM in one $99/month plan across several countries, Vyfoo fits.",
+          "If ZATCA e-invoicing is your deciding requirement, Foodics publishes compliance for it. If you want KDS, QR ordering, inventory, and CRM in one annual plan across several countries, Vyfoo fits.",
       },
       {
         question: "Does Vyfoo run on my existing hardware?",
@@ -342,7 +342,7 @@ export const comparisons: Comparison[] = [
       {
         question: "How does pricing differ from Sapaad?",
         answer:
-          "Sapaad is sold as a modular suite on a pay-as-you-go style model. Vyfoo's Starter is a flat $99/month per outlet with KDS, Order Status Display, QR ordering, inventory, CRM, and reporting included.",
+          "Sapaad is sold as a modular suite on a pay-as-you-go style model. Vyfoo's Starter is a flat $1,100 per outlet per year with KDS, Order Status Display, QR ordering, inventory, CRM, and reporting included.",
       },
     ],
     sources: [
@@ -420,7 +420,7 @@ export const comparisons: Comparison[] = [
       {
         question: "How is pricing different from Revel?",
         answer:
-          "Revel provides quote-based pricing. Vyfoo publishes a flat $99/month per outlet for Starter; Growth is priced per location and Enterprise by annual agreement.",
+          "Revel provides quote-based pricing. Vyfoo publishes a flat $1,100 per outlet per year for Starter; Growth is priced per location and Enterprise by annual agreement.",
       },
       {
         question: "Which is better for franchises?",

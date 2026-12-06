@@ -1,9 +1,11 @@
 ---
 import MarketingLayout from "../../layouts/MarketingLayout.astro";
 import FaqSection from "../../components/marketing/FaqSection.astro";
-import { pricingTiers, starterOfferTerms, pricingFaqs } from "../../data/pricing";
+import { getPricingTiers, starterOfferTerms, pricingFaqs } from "../../data/pricing";
 import { urls } from "../../lib/urls";
-import { breadcrumbJsonLd, faqJsonLd } from "../../lib/seo";
+import { breadcrumbJsonLd, faqJsonLd, softwareApplicationJsonLd } from "../../lib/seo";
+
+const pricingTiers = getPricingTiers("india");
 
 const faqs = [
   {
@@ -15,11 +17,13 @@ const faqs = [
 ];
 ---
 <MarketingLayout
+  region="india"
   title="India Pricing"
-  description="Vyfoo pricing for restaurants in India: Starter with GST-ready billing, KOT generation, KDS, QR ordering, inventory, and CRM included, plus Growth and Enterprise plans for multi-outlet groups."
+  description="Vyfoo pricing for restaurants in India: Starter at ₹14,999 per outlet per year with GST-ready billing, KOT generation, KDS, QR ordering, inventory, and CRM included, plus Growth and Enterprise plans for multi-outlet groups."
   path="/pricing/india"
   structuredData={[
     breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Pricing", path: "/pricing" }, { name: "India", path: "/pricing/india" }]),
+    softwareApplicationJsonLd("india"),
     faqJsonLd(faqs),
   ]}
 >

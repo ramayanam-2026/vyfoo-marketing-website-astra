@@ -3,21 +3,24 @@ import BaseLayout from "./BaseLayout.astro";
 import SiteHeader from "../components/navigation/SiteHeader.astro";
 import SiteFooter from "../components/layout/SiteFooter.astro";
 import type { SeoProps } from "../lib/seo";
+import type { PricingRegion } from "../data/pricing";
 
 interface Props extends SeoProps {
   structuredData?: object[];
   /** Set true to hide the dual-conversion + footer section (rarely needed). */
   hideFooterConvert?: boolean;
+  /** Currency of the Starter price shown in the footer card. */
+  region?: PricingRegion;
 }
 
-const { hideFooterConvert = false, ...props } = Astro.props;
+const { hideFooterConvert = false, region = "global", ...props } = Astro.props;
 ---
 <BaseLayout {...props}>
   <SiteHeader />
   <main id="main">
     <slot />
   </main>
-  <SiteFooter showConvert={!hideFooterConvert} />
+  <SiteFooter showConvert={!hideFooterConvert} region={region} />
 </BaseLayout>
 
 <!-- Button system now lives centrally in src/styles/global.css (imported by

@@ -159,27 +159,26 @@ deployments are production builds, so they will report to the same property unle
 
 ## Claims that still need product-side verification
 
-The copy avoids invented certifications, integrations, customers, and metrics. These
-statements describe intended product behaviour and should be confirmed against the real
-product before launch:
+The copy avoids invented certifications, integrations, customers, and metrics. These statements describe intended
+product behaviour and should be confirmed against the real product:
 
-- "Hybrid Local-Network Offline Mode", the **Local node** in the architecture diagram,
-  and `LOCAL NODE READY` in the preview chrome. The page already states that exact
-  offline scope depends on hardware and network setup.
+- "Hybrid Local-Network Offline Mode", the **Local node** in the architecture diagram, and `LOCAL NODE READY` in the
+  preview chrome.
 - Workflow tags such as `AUTO-DEDUCT` (recipe-level stock deduction) and `STATION ROUTED`.
-- Governance capabilities (role-based permissions, audit trail, discount limits, cash
-  reconciliation).
-- "$99/mo All-Inclusive Starter" next to the plan's "where supported" items (e.g. WhatsApp).
+- Capabilities stated as fact: role-based permissions with manager PINs, the audit trail, cash reconciliation,
+  hold-and-fire course pacing, seat and item bill splits, QR ordering in the browser, WhatsApp order notifications,
+  per-terminal sync status, and encryption in transit (TLS 1.2/1.3) and at rest.
+- **Pricing:** Starter is billed annually only, at $1,100 per outlet per year globally and ₹14,999 per outlet per year in
+  India, with no monthly price. The 30-day money-back guarantee and $0 setup fee are stated in the Terms.
 
-All figures inside the product previews are labelled illustrative sample data.
-Legal pages (`/privacy`, `/terms`, `/cookies`) are placeholders pending counsel review.
-Competitor pages mark vendor-specific facts as "confirm directly" rather than asserting them.
+Product previews use generic menu and outlet content, and the HQ preview is captioned "Live HQ Rollup • All Outlets".
 
 ## Not yet done
 
-- Competitor-specific researched detail on `/compare/*`.
-- More blog articles (two starter posts exist).
-- Self-hosting the fonts (currently Google Fonts, as specified).
+- Favicon, apple-touch icon, and the social share image still use a placeholder "V" mark; they need the real logo file.
+- No cookie consent banner exists (the Cookie Policy describes the regional analytics defaults).
+- Fonts and the logo are loaded from external hosts; self-hosting would remove those dependencies.
+- Counsel review of the legal pages, and product confirmation of anything under "Deliberately not claimed" below.
 
 ## Content maintenance
 

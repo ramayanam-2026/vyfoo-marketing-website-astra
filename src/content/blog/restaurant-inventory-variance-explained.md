@@ -88,4 +88,4 @@ A till that only records revenue cannot produce the theoretical side of the equa
 
 Formats that run on perishables and pours see the benefit first. [Cafés and bakeries](/solutions/cafe) track milk, dairy, and baked goods against recipes, and [bars and breweries](/solutions/bars-and-breweries) track pour-level beverage stock.
 
-Recipe-based inventory is included in the $99 per month Starter plan, along with the POS, kitchen display, QR ordering, CRM, and reporting. You can see the full list on the [pricing page](/pricing), and if you want to walk through your own recipe setup, [book a demo](/contact/demo).
+Recipe-based inventory is included in the Starter plan ($1,100 per outlet per year), along with the POS, kitchen display, QR ordering, CRM, and reporting. You can see the full list on the [pricing page](/pricing), and if you want to walk through your own recipe setup, [book a demo](/contact/demo).

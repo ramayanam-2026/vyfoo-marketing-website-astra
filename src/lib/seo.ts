@@ -1,4 +1,5 @@
 import { SITE_NAME, SITE_URL, LOGO_URL } from "./urls";
+import { starterPrice, type PricingRegion } from "../data/pricing";
 
 export interface SeoProps {
   title: string;
@@ -60,7 +61,8 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
   };
 }
 
-export function softwareApplicationJsonLd() {
+export function softwareApplicationJsonLd(region: PricingRegion = "global") {
+  const p = starterPrice[region];
   return {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -71,9 +73,16 @@ export function softwareApplicationJsonLd() {
       "Hybrid cloud-and-offline restaurant operating system connecting POS billing, kitchen display, QR ordering, inventory, and reporting.",
     offers: {
       "@type": "Offer",
-      price: "99.00",
-      priceCurrency: "USD",
-      url: new URL("/pricing", SITE_URL).toString(),
+      price: p.amount,
+      priceCurrency: p.currency,
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price: p.amount,
+        priceCurrency: p.currency,
+        billingDuration: "P1Y",
+        unitCode: "ANN",
+      },
+      url: new URL(region === "india" ? "/pricing/india" : "/pricing", SITE_URL).toString(),
     },
   };
 }

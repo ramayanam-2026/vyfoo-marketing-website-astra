@@ -45,9 +45,9 @@ export const homepageFaqs: Faq[] = [
       "Inventory is recipe-based: each sale deducts the ingredients in that dish, so stock levels and variance reports reflect what was actually sold.",
   },
   {
-    question: "What does the $99/month plan include?",
+    question: "What does the Starter plan include?",
     answer:
-      "Starter includes POS, KDS, QR ordering, Order Status Display, inventory and recipes, CRM, reporting, and staff mobile POS for one outlet, with a $0 setup fee, no lock-in contract, and a 30-day money-back guarantee.",
+      "Starter costs $1,100 per outlet per year (₹14,999 in India) and includes POS, KDS, QR ordering, Order Status Display, inventory and recipes, CRM, reporting, and staff mobile POS for one outlet, with a $0 setup fee and a 30-day money-back guarantee. There is no monthly price.",
   },
   {
     question: "Is a credit card required for the trial?",

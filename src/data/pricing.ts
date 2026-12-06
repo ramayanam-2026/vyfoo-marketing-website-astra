@@ -1,5 +1,13 @@
 import { urls } from "../lib/urls";
 
+export type PricingRegion = "global" | "india";
+
+/** Starter is billed annually only; there is no monthly price. */
+export const starterPrice = {
+  global: { price: "$1,100", note: "/year per outlet", amount: "1100.00", currency: "USD", spoken: "$1,100 per outlet per year" },
+  india: { price: "₹14,999", note: "/year per outlet", amount: "14999.00", currency: "INR", spoken: "₹14,999 per outlet per year" },
+} as const;
+
 export interface PricingTier {
   id: "starter" | "growth" | "enterprise";
   name: string;
@@ -13,78 +21,89 @@ export interface PricingTier {
   featured?: boolean;
 }
 
-export const pricingTiers: PricingTier[] = [
-  {
-    id: "starter",
-    name: "Starter — Vyfoo Complete",
-    price: "$99",
-    priceNote: "/month per outlet",
-    buyer: "Independent restaurants, cafés, and single-outlet operators",
-    positioning:
-      "The all-inclusive restaurant OS for one outlet. $0 setup fee, no lock-in contract, and a 30-day money-back guarantee.",
-    included: [
-      "Restaurant POS and billing",
-      "Kitchen Display System",
-      "QR ordering",
-      "Order Status Display",
-      "Inventory and recipes",
-      "Restaurant CRM",
-      "Reporting",
-      "Staff mobile POS",
-      "WhatsApp order notifications",
-      "Setup and training",
-    ],
-    ctaLabel: "Start Free Trial",
-    ctaHref: urls.startTrial,
-  },
-  {
-    id: "growth",
-    name: "Growth",
-    price: "Per-location",
-    priceNote: "volume pricing for multi-outlet groups",
-    buyer: "Restaurant groups with 2–10 outlets",
-    positioning:
-      "Built for 2–10 outlets with centralized HQ menu publishing, cross-store analytics, and guided onboarding.",
-    included: [
-      "Everything in Starter, at every outlet",
-      "Centralized HQ menu publishing",
-      "Cross-store analytics and outlet comparison",
-      "Regional tax configuration per outlet",
-      "Guided onboarding across locations",
-    ],
-    ctaLabel: "Book a Demo",
-    ctaHref: urls.bookDemo,
-    featured: true,
-  },
-  {
-    id: "enterprise",
-    name: "Enterprise",
-    price: "Custom",
-    priceNote: "annual agreement for 10 to 200+ outlets",
-    buyer: "Franchises and restaurant groups with 10 to 200+ outlets",
-    positioning:
-      "Tailored rollout playbooks, dedicated onboarding engineering, custom role hierarchies, and priority SLAs on a custom annual agreement.",
-    included: [
-      "Everything in Growth",
-      "Tailored rollout playbooks",
-      "Dedicated onboarding engineering",
-      "Custom role hierarchies",
-      "Priority SLAs",
-      "Custom annual agreement",
-    ],
-    ctaLabel: "Contact Enterprise Sales",
-    ctaHref: urls.talkToSales,
-  },
-];
+export function getPricingTiers(region: PricingRegion = "global"): PricingTier[] {
+  const starter = starterPrice[region];
+  return [
+    {
+      id: "starter",
+      name: "Starter — Vyfoo Complete",
+      price: starter.price,
+      priceNote: starter.note,
+      buyer: "Independent restaurants, cafés, and single-outlet operators",
+      positioning:
+        "The all-inclusive restaurant OS for one outlet. One annual price, a $0 setup fee, and a 30-day money-back guarantee.",
+      included: [
+        "Restaurant POS and billing",
+        "Kitchen Display System",
+        "QR ordering",
+        "Order Status Display",
+        "Inventory and recipes",
+        "Restaurant CRM",
+        "Reporting",
+        "Staff mobile POS",
+        "WhatsApp order notifications",
+        "Setup and training",
+      ],
+      ctaLabel: "Start Free Trial",
+      ctaHref: urls.startTrial,
+    },
+    {
+      id: "growth",
+      name: "Growth",
+      price: "Per-location",
+      priceNote: "volume pricing for multi-outlet groups",
+      buyer: "Restaurant groups with 2–10 outlets",
+      positioning:
+        "Built for 2–10 outlets with centralized HQ menu publishing, cross-store analytics, and guided onboarding.",
+      included: [
+        "Everything in Starter, at every outlet",
+        "Centralized HQ menu publishing",
+        "Cross-store analytics and outlet comparison",
+        "Regional tax configuration per outlet",
+        "Guided onboarding across locations",
+      ],
+      ctaLabel: "Book a Demo",
+      ctaHref: urls.bookDemo,
+      featured: true,
+    },
+    {
+      id: "enterprise",
+      name: "Enterprise",
+      price: "Custom",
+      priceNote: "annual agreement for 10 to 200+ outlets",
+      buyer: "Franchises and restaurant groups with 10 to 200+ outlets",
+      positioning:
+        "Tailored rollout playbooks, dedicated onboarding engineering, custom role hierarchies, and priority SLAs on a custom annual agreement.",
+      included: [
+        "Everything in Growth",
+        "Tailored rollout playbooks",
+        "Dedicated onboarding engineering",
+        "Custom role hierarchies",
+        "Priority SLAs",
+        "Custom annual agreement",
+      ],
+      ctaLabel: "Contact Enterprise Sales",
+      ctaHref: urls.talkToSales,
+    },
+  ];
+}
+
+/** Global tiers (kept as a named export for existing imports). */
+export const pricingTiers = getPricingTiers("global");
 
 export const starterOfferTerms = [
   "No credit card required for the free trial",
   "$0 setup fee",
-  "No long-term lock-in contract",
+  "One annual price, with no monthly billing",
   "30-day money-back guarantee on your first paid Starter subscription",
 ];
 
 export const pricingFaqs = [
+  {
+    question: "Is there a monthly plan?",
+    answer:
+      "No. Starter is billed annually: $1,100 per outlet per year globally and ₹14,999 per outlet per year in India.",
+  },
   {
     question: "Is a credit card required for the trial?",
     answer: "No. You can start the Starter free trial without entering a credit card.",

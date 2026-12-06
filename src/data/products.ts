@@ -113,7 +113,7 @@ export const productModules: ProductModule[] = [
           "A QR order is a normal Vyfoo order. It lands on the KDS, shows on the pickup screen, and deducts inventory exactly as a counter order does.",
       },
       {
-        question: "Is QR ordering included in the $99/month plan?",
+        question: "Is QR ordering included in the Starter plan?",
         answer: "Yes. QR ordering is part of Starter and every other plan.",
       },
     ],
@@ -211,7 +211,7 @@ export const productModules: ProductModule[] = [
           "Yes. Menus are published centrally from HQ and outlets receive them without re-keying.",
       },
       {
-        question: "Is Multi-Outlet Management included in the $99 plan?",
+        question: "Is Multi-Outlet Management included in the Starter plan?",
         answer:
           "Starter covers a single outlet. Multi-outlet management comes with Growth and Enterprise.",
       },

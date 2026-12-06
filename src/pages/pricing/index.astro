@@ -16,12 +16,12 @@ const compare: { label: string; values: (string | boolean)[] }[] = [
   { label: "Tailored rollout playbooks", values: [false, false, yes] },
   { label: "Custom role hierarchies", values: [false, false, yes] },
   { label: "Priority SLAs", values: [false, false, yes] },
-  { label: "Agreement", values: ["Monthly, no lock-in", "Per-location volume pricing", "Custom annual agreement"] },
+  { label: "Agreement", values: ["Annual subscription", "Per-location volume pricing", "Custom annual agreement"] },
 ];
 ---
 <MarketingLayout
   title="Pricing"
-  description="Vyfoo pricing: $99/month per outlet for Starter with POS, KDS, QR ordering, inventory, CRM, and reporting included; per-location pricing for 2–10 outlets; custom annual agreements for 10 to 200+ outlets."
+  description="Vyfoo pricing: Starter is $1,100 per outlet per year (₹14,999 in India) with POS, KDS, QR ordering, inventory, CRM, and reporting included; per-location pricing for 2–10 outlets; custom annual agreements for 10 to 200+ outlets."
   path="/pricing"
   structuredData={[
     breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Pricing", path: "/pricing" }]),
@@ -65,7 +65,7 @@ const compare: { label: string; values: (string | boolean)[] }[] = [
       <ul class="check-list">
         {starterOfferTerms.map((t) => <li>{t}</li>)}
       </ul>
-      <p class="terms-note">The free trial needs no credit card. The 30-day money-back guarantee covers your first paid subscription.</p>
+      <p class="terms-note">The free trial needs no credit card. The 30-day money-back guarantee covers your first paid subscription. In India, Starter is ₹14,999 per outlet per year: see <a href="/pricing/india">India pricing</a>.</p>
     </div>
   </section>
 
