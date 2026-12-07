@@ -28,7 +28,7 @@ export interface Comparison {
 const V = {
   markets: "Built for India, the GCC, and Southeast Asia, with configurable GST, VAT, and sales-tax workflows.",
   hardware: "Hardware-agnostic: iPads, Android terminals, Windows touchscreens, and browser-based screens including smart TVs.",
-  pricing: "Flat $1,100/year per outlet (₹14,999/year in India, excluding GST) with POS, KDS, QR ordering, Order Status Display, inventory, CRM, and reporting included. $0 setup and a 30-day money-back guarantee.",
+  pricing: "Flat $1,100/year per outlet (₹14,999/year in India, excluding GST) with POS, KDS, QR ordering, Order Status Display, inventory, CRM, and reporting included. No setup fee and a 30-day money-back guarantee.",
   kds: "Kitchen Display System with station routing, included in every plan.",
   inventory: "Recipe-level inventory with automatic deduction on every sale, included in every plan.",
   offline: "Hybrid architecture: order entry continues over the local network and syncs to the cloud when the connection returns.",

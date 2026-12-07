@@ -47,7 +47,7 @@ export const homepageFaqs: Faq[] = [
   {
     question: "What does the Starter plan include?",
     answer:
-      "Starter costs $1,100 per outlet per year (₹14,999 in India, excluding GST) and includes POS, KDS, QR ordering, Order Status Display, inventory and recipes, CRM, reporting, and staff mobile POS for one outlet, with a $0 setup fee and a 30-day money-back guarantee. There is no monthly price.",
+      "Starter costs $1,100 per outlet per year (₹14,999 in India, excluding GST) and includes POS, KDS, QR ordering, Order Status Display, inventory and recipes, CRM, reporting, and staff mobile POS for one outlet, with no setup fee and a 30-day money-back guarantee. There is no monthly price.",
   },
   {
     question: "Is a credit card required for the trial?",

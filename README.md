@@ -169,7 +169,7 @@ product behaviour and should be confirmed against the real product:
   hold-and-fire course pacing, seat and item bill splits, QR ordering in the browser, WhatsApp order notifications,
   per-terminal sync status, and encryption in transit (TLS 1.2/1.3) and at rest.
 - **Pricing:** Starter is billed annually only, at $1,100 per outlet per year globally and ₹14,999 per outlet per year (excluding GST) in
-  India, with no monthly price. The 30-day money-back guarantee and $0 setup fee are stated in the Terms.
+  India, with no monthly price. The 30-day money-back guarantee and the absence of a setup fee are stated in the Terms.
 
 Product previews use generic menu and outlet content, and the HQ preview is captioned "Live HQ Rollup • All Outlets".
 

@@ -64,6 +64,6 @@ Quick-service operators feel the kitchen and pickup gaps first, which is why [QS
 
 ## How Vyfoo approaches it
 
-Vyfoo is built as a restaurant operating system from the start. The Starter plan at $1,100 per outlet per year (₹14,999 in India, excluding GST) includes the POS, kitchen display, QR ordering, order status display, inventory and recipes, CRM, and reporting, with a $0 setup fee and a 30-day money-back guarantee. You can see exactly what each plan covers on the [pricing page](/pricing).
+Vyfoo is built as a restaurant operating system from the start. The Starter plan at $1,100 per outlet per year (₹14,999 in India, excluding GST) includes the POS, kitchen display, QR ordering, order status display, inventory and recipes, CRM, and reporting, with no setup fee and a 30-day money-back guarantee. You can see exactly what each plan covers on the [pricing page](/pricing).
 
 If you would like to see how your own menu and kitchen layout map onto a single order flow, [book a walkthrough](/contact/demo) and bring your outlet count and the tools you use today.

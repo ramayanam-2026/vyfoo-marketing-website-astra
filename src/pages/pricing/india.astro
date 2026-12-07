@@ -1,11 +1,12 @@
 ---
 import MarketingLayout from "../../layouts/MarketingLayout.astro";
 import FaqSection from "../../components/marketing/FaqSection.astro";
-import { getPricingTiers, starterOfferTerms, pricingFaqs } from "../../data/pricing";
+import { getPricingTiers, getStarterOfferTerms, pricingFaqs } from "../../data/pricing";
 import { urls } from "../../lib/urls";
 import { breadcrumbJsonLd, faqJsonLd, softwareApplicationJsonLd } from "../../lib/seo";
 
 const pricingTiers = getPricingTiers("india");
+const starterOfferTerms = getStarterOfferTerms("india");
 
 const faqs = [
   {
@@ -27,7 +28,7 @@ const faqs = [
     faqJsonLd(faqs),
   ]}
 >
-  <section class="page-hero">
+  <section class="page-hero pricing-intro">
     <div class="container">
       <p class="breadcrumbs"><a href="/">Home</a> / <a href="/pricing">Pricing</a> / India</p>
       <h1>Pricing for restaurants in India.</h1>
@@ -35,7 +36,7 @@ const faqs = [
     </div>
   </section>
 
-  <section class="section" id="start-trial">
+  <section class="section-tight" id="start-trial">
     <div class="container grid-auto grid-auto--3">
       {pricingTiers.map((tier) => (
         <div class={`card pricing-card ${tier.featured ? "pricing-card--featured" : ""}`}>
@@ -73,6 +74,7 @@ const faqs = [
 </MarketingLayout>
 
 <style>
+  .pricing-intro { padding-bottom: var(--space-8); }
   .pricing-card { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-8); }
   .pricing-card h2 { font-size: 1.25rem; letter-spacing: -0.02em; margin-bottom: 0; }
   .pricing-card__price { margin: 0; max-width: none; font-family: var(--font-display); font-weight: 800; font-size: 2.5rem; line-height: 1.05; letter-spacing: -0.035em; color: var(--color-text-primary); }

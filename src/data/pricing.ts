@@ -4,8 +4,8 @@ export type PricingRegion = "global" | "india";
 
 /** Starter is billed annually only; there is no monthly price. */
 export const starterPrice = {
-  global: { price: "$1,100", note: "/year per outlet", tax: "", amount: "1100.00", currency: "USD", spoken: "$1,100 per outlet per year" },
-  india: { price: "₹14,999", note: "/year per outlet, excl. GST", tax: "excl. GST", amount: "14999.00", currency: "INR", spoken: "₹14,999 per outlet per year, excluding GST" },
+  global: { price: "$1,100", note: "/year per outlet", tax: "", setup: "$0 setup fee", amount: "1100.00", currency: "USD", spoken: "$1,100 per outlet per year" },
+  india: { price: "₹14,999", note: "/year per outlet, excl. GST", tax: "excl. GST", setup: "₹0 setup fee", amount: "14999.00", currency: "INR", spoken: "₹14,999 per outlet per year, excluding GST" },
 } as const;
 
 export interface PricingTier {
@@ -31,7 +31,7 @@ export function getPricingTiers(region: PricingRegion = "global"): PricingTier[]
       priceNote: starter.note,
       buyer: "Independent restaurants, cafés, and single-outlet operators",
       positioning:
-        "The all-inclusive restaurant OS for one outlet. One annual price, a $0 setup fee, and a 30-day money-back guarantee.",
+        `The all-inclusive restaurant OS for one outlet. One annual price, a ${starter.setup}, and a 30-day money-back guarantee.`,
       included: [
         "Restaurant POS and billing",
         "Kitchen Display System",
@@ -91,12 +91,17 @@ export function getPricingTiers(region: PricingRegion = "global"): PricingTier[]
 /** Global tiers (kept as a named export for existing imports). */
 export const pricingTiers = getPricingTiers("global");
 
-export const starterOfferTerms = [
-  "No credit card required for the free trial",
-  "$0 setup fee",
-  "One annual price, with no monthly billing",
-  "30-day money-back guarantee on your first paid Starter subscription",
-];
+export function getStarterOfferTerms(region: PricingRegion = "global") {
+  return [
+    "No credit card required for the free trial",
+    starterPrice[region].setup,
+    "One annual price, with no monthly billing",
+    "30-day money-back guarantee on your first paid Starter subscription",
+  ];
+}
+
+/** Global terms (kept as a named export for existing imports). */
+export const starterOfferTerms = getStarterOfferTerms("global");
 
 export const pricingFaqs = [
   {
