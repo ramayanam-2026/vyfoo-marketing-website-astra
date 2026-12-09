@@ -1,7 +1,17 @@
 ---
 import { CONTACT_EMAIL, leadsEndpoint } from "../../lib/urls";
+import { partnerBusinessTypes } from "../../data/partners";
 ---
-<form class="lead-form" data-lead-form data-form-type="contact" data-form-name="General Contact" data-email={CONTACT_EMAIL} data-endpoint={leadsEndpoint} novalidate>
+<form class="lead-form" data-lead-form data-topic-form data-form-type="contact" data-form-name="General Contact" data-email={CONTACT_EMAIL} data-endpoint={leadsEndpoint} novalidate>
+  <div class="lead-form__field lead-form__field--full">
+    <label for="cf-topic">What can we help with?</label>
+    <select id="cf-topic" name="inquiryType" data-topic-select>
+      <option value="general">General enquiry</option>
+      <option value="pricing">Pricing and plans</option>
+      <option value="partners">Partners: resellers and affiliates</option>
+    </select>
+  </div>
+
   <div class="lead-form__row">
     <div class="lead-form__field">
       <label for="cf-name">Full name <span aria-hidden="true">*</span></label>
@@ -24,8 +34,31 @@ import { CONTACT_EMAIL, leadsEndpoint } from "../../lib/urls";
       <input id="cf-phone" name="phone" type="tel" autocomplete="tel" />
     </div>
   </div>
+
+  <div class="lead-form__partner" data-partner-fields hidden>
+    <div class="lead-form__row">
+      <div class="lead-form__field">
+        <label for="cf-biztype">Business type <span aria-hidden="true">*</span></label>
+        <select id="cf-biztype" name="partnerBusinessType" aria-describedby="cf-biztype-error" data-error="Please choose your business type." disabled>
+          <option value="">Select one</option>
+          {partnerBusinessTypes.map((t) => <option value={t.value}>{t.label}</option>)}
+        </select>
+        <p class="lead-form__error" id="cf-biztype-error" hidden></p>
+      </div>
+      <div class="lead-form__field">
+        <label for="cf-location">City or region <span aria-hidden="true">*</span></label>
+        <input id="cf-location" name="partnerLocation" type="text" autocomplete="address-level2" aria-describedby="cf-location-error" data-error="Please tell us where you work." disabled />
+        <p class="lead-form__error" id="cf-location-error" hidden></p>
+      </div>
+    </div>
+    <div class="lead-form__field lead-form__field--full">
+      <label for="cf-clients">Roughly how many restaurants do you work with?</label>
+      <input id="cf-clients" name="partnerClientCount" type="text" inputmode="numeric" placeholder="For example, 25" disabled />
+    </div>
+  </div>
+
   <div class="lead-form__field lead-form__field--full">
-    <label for="cf-message">How can we help? <span aria-hidden="true">*</span></label>
+    <label for="cf-message"><span data-label-text>How can we help?</span> <span aria-hidden="true">*</span></label>
     <textarea id="cf-message" name="message" rows="5" required aria-required="true" aria-describedby="cf-message-error" data-error="Please tell us how we can help."></textarea>
     <p class="lead-form__error" id="cf-message-error" hidden></p>
   </div>
@@ -40,7 +73,7 @@ import { CONTACT_EMAIL, leadsEndpoint } from "../../lib/urls";
     <a href="/privacy">our privacy policy</a>. We don't sell your information.
   </p>
 
-  <button type="submit" class="btn btn--primary btn--block" data-lead-form-submit>Send message</button>
+  <button type="submit" class="btn btn--primary btn--block" data-lead-form-submit data-default-label="Send message">Send message</button>
 
   <div class="lead-form__status" role="status" aria-live="polite" data-lead-form-status hidden></div>
 </form>
@@ -48,4 +81,43 @@ import { CONTACT_EMAIL, leadsEndpoint } from "../../lib/urls";
 <script>
   import { initLeadForm } from "../../lib/forms";
   document.querySelectorAll<HTMLFormElement>("[data-lead-form]").forEach(initLeadForm);
+
+  // Inquiry type: choosing "Partners" reveals the short partner application and relabels the form.
+  // Partner-only fields are disabled while hidden, so they are neither validated nor submitted.
+  document.querySelectorAll<HTMLFormElement>("[data-topic-form]").forEach((form) => {
+    const select = form.querySelector<HTMLSelectElement>("[data-topic-select]");
+    const block = form.querySelector<HTMLElement>("[data-partner-fields]");
+    const submit = form.querySelector<HTMLButtonElement>("[data-lead-form-submit]");
+    const labelText = form.querySelector<HTMLElement>("[data-label-text]");
+    if (!select || !block || !submit || !labelText) return;
+    const defaultLabel = labelText.textContent ?? "";
+    const defaultSubmit = submit.dataset.defaultLabel ?? "Send message";
+    const required = new Set(["partnerBusinessType", "partnerLocation"]);
+
+    function apply(): void {
+      const partner = select!.value === "partners";
+      block!.hidden = !partner;
+      block!.querySelectorAll<HTMLInputElement | HTMLSelectElement>("input, select").forEach((el) => {
+        el.disabled = !partner;
+        const mustFill = partner && required.has(el.name);
+        el.required = mustFill;
+        if (mustFill) el.setAttribute("aria-required", "true");
+        else el.removeAttribute("aria-required");
+      });
+      labelText!.textContent = partner ? "Tell us about your business and how you'd like to work with Vyfoo" : defaultLabel;
+      submit!.textContent = partner ? "Submit partner application" : defaultSubmit;
+      submit!.dataset.label = submit!.textContent ?? defaultSubmit;
+    }
+
+    const topic = new URLSearchParams(location.search).get("topic");
+    if (topic && Array.from(select.options).some((o) => o.value === topic)) select.value = topic;
+    select.addEventListener("change", apply);
+    form.addEventListener("reset", () => setTimeout(apply, 0));
+    apply();
+  });
 </script>
+
+<style>
+  /* The global label-span rule colors required asterisks; the relabelled message text is not one. */
+  :global(.lead-form__field label [data-label-text]) { color: var(--color-text-primary); }
+</style>

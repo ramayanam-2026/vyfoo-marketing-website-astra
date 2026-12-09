@@ -106,6 +106,7 @@ const gaId = import.meta.env.PROD ? GA_MEASUREMENT_ID : "";
         if (internal && url.pathname === "/contact/demo") track("enterprise_demo_cta_clicked", params);
         else if (internal && (url.pathname === "/contact/enterprise" || url.pathname === "/contact/sales")) track("contact_sales_clicked", params);
         if (trialHref && link.href === trialHref) track("trial_cta_clicked", params);
+        if (internal && url.pathname === "/contact" && url.searchParams.get("topic") === "partners") track("partner_cta_clicked", params);
       });
 
       const path = location.pathname.replace(/\/$/, "");

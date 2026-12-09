@@ -1,0 +1,208 @@
+---
+import MarketingLayout from "../layouts/MarketingLayout.astro";
+import FaqSection from "../components/marketing/FaqSection.astro";
+import { starterPrice } from "../data/pricing";
+import {
+  PARTNER_RATE_MIN, PARTNER_RATE_MAX, PARTNER_APPLY_HREF,
+  partnerPersonas, partnerSteps, partnerBenefits, partnerFaqs,
+} from "../data/partners";
+import { CONTACT_EMAIL } from "../lib/urls";
+import { breadcrumbJsonLd, faqJsonLd } from "../lib/seo";
+
+// Commission figures are calculated from the published Starter prices, never typed in,
+// so they stay correct if pricing changes.
+const usd = (n: number) => "$" + Math.round(n).toLocaleString("en-US");
+const inr = (n: number) => "₹" + Math.round(n).toLocaleString("en-IN");
+const priceUsd = Number(starterPrice.global.amount);
+const priceInr = Number(starterPrice.india.amount);
+const lo = PARTNER_RATE_MIN / 100;
+const hi = PARTNER_RATE_MAX / 100;
+const outletCounts = [1, 10, 25, 50];
+const tables = [
+  {
+    title: "Global pricing",
+    sub: `${starterPrice.global.price} per outlet per year`,
+    rows: outletCounts.map((n) => ({ n, low: usd(priceUsd * n * lo), high: usd(priceUsd * n * hi) })),
+  },
+  {
+    title: "India pricing",
+    sub: `${starterPrice.india.price} per outlet per year, excluding GST`,
+    rows: outletCounts.map((n) => ({ n, low: inr(priceInr * n * lo), high: inr(priceInr * n * hi) })),
+  },
+];
+---
+<MarketingLayout
+  title={`Vyfoo Partner Program: Earn ${PARTNER_RATE_MIN}% to ${PARTNER_RATE_MAX}% Recurring Commission`}
+  description={`Join the Vyfoo partner program for resellers and affiliates. Earn ${PARTNER_RATE_MIN}% to ${PARTNER_RATE_MAX}% recurring commission on every restaurant you bring to Vyfoo, every year they stay.`}
+  path="/partners"
+  structuredData={[
+    breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Partners", path: "/partners" }]),
+    faqJsonLd(partnerFaqs),
+  ]}
+>
+  <section class="page-hero partner-hero">
+    <div class="container partner-hero__grid">
+      <div class="partner-hero__copy">
+        <p class="breadcrumbs"><a href="/">Home</a> / Partners</p>
+        <span class="tag">Partner program</span>
+        <h1>Earn {PARTNER_RATE_MIN}% to {PARTNER_RATE_MAX}% recurring commission for every restaurant you bring to Vyfoo.</h1>
+        <p>
+          Resellers and affiliates earn commission on the subscription of every restaurant they bring to Vyfoo, and keep earning
+          every year that restaurant stays.
+        </p>
+        <div class="cta-group">
+          <a class="btn btn--primary" href={PARTNER_APPLY_HREF}>Become a Partner</a>
+          <a class="btn btn--ghost" href="#earnings">See how earnings work</a>
+        </div>
+        <ul class="partner-hero__ticks">
+          <li>{PARTNER_RATE_MIN}% to {PARTNER_RATE_MAX}% commission</li>
+          <li>Paid every year the restaurant stays</li>
+          <li>Resellers and affiliates welcome</li>
+        </ul>
+      </div>
+      <aside class="rate-card" aria-label="Commission range">
+        <p class="rate-card__label">Commission</p>
+        <p class="rate-card__value">{PARTNER_RATE_MIN}%–{PARTNER_RATE_MAX}%</p>
+        <p class="rate-card__text">of subscription revenue, recurring every year the restaurant stays with Vyfoo</p>
+        <p class="rate-card__foot">Your rate is confirmed when your application is approved.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--cream">
+    <div class="container">
+      <h2>Who the program is for</h2>
+      <p class="lede">If restaurant owners already trust you before they buy software, Vyfoo is an easy recommendation.</p>
+      <div class="grid-auto grid-auto--2">
+        {partnerPersonas.map((p) => (
+          <div class="card"><h3>{p.title}</h3><p>{p.text}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>How it works</h2>
+      <ol class="steps">
+        {partnerSteps.map((s, i) => (
+          <li class="card step">
+            <span class="step__n" aria-hidden="true">{i + 1}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--cream" id="earnings">
+    <div class="container">
+      <h2>What the commission looks like</h2>
+      <p class="lede">
+        Commission per restaurant is the Starter price multiplied by your rate. These tables show the range at
+        {PARTNER_RATE_MIN}% and at {PARTNER_RATE_MAX}%, per year. The amount repeats every year the restaurant stays.
+      </p>
+      <div class="grid-auto grid-auto--2">
+        {tables.map((t) => (
+          <div class="card earn">
+            <h3>{t.title}</h3>
+            <p class="earn__sub">{t.sub}</p>
+            <div class="table-wrap">
+              <table class="compare-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Restaurants</th>
+                    <th scope="col">At {PARTNER_RATE_MIN}%</th>
+                    <th scope="col">At {PARTNER_RATE_MAX}%</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {t.rows.map((r) => (
+                    <tr><th scope="row">{r.n}</th><td>{r.low}</td><td>{r.high}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ))}
+      </div>
+      <p class="earn__note">
+        Calculated from the Starter list price, rounded to the nearest whole unit. These are calculations, not forecasts of what
+        any partner will earn. Your rate, anywhere from {PARTNER_RATE_MIN}% to {PARTNER_RATE_MAX}%, is confirmed when your
+        application is approved. See <a href="/pricing">pricing</a> for the plans.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Why partners choose Vyfoo</h2>
+      <div class="grid-auto grid-auto--2">
+        {partnerBenefits.map((b) => (
+          <div class="card"><h3>{b.title}</h3><p>{b.text}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--cream">
+    <div class="container prose">
+      <h2>Program details</h2>
+      <ul class="check-list">
+        <li><strong>Commission:</strong> {PARTNER_RATE_MIN}% to {PARTNER_RATE_MAX}% of the subscription revenue from the restaurants you bring, with your rate confirmed on approval.</li>
+        <li><strong>Recurring:</strong> you earn on each annual subscription and again every year the restaurant stays with Vyfoo.</li>
+        <li><strong>Basis:</strong> subscription fees, excluding taxes.</li>
+        <li><strong>Agreement:</strong> payouts, referral attribution, and the other terms are set out in the partner agreement you receive on approval.</li>
+      </ul>
+      <p>Want to ask something first? Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    </div>
+  </section>
+
+  <FaqSection faqs={partnerFaqs} title="Partner program: common questions" />
+
+  <section class="section section--ink">
+    <div class="container cta-split">
+      <div>
+        <h2>Ready to sell Vyfoo?</h2>
+        <p>Tell us about your business and we will take it from there.</p>
+      </div>
+      <a class="btn btn--on-ink" href={PARTNER_APPLY_HREF}>Become a Partner</a>
+    </div>
+  </section>
+</MarketingLayout>
+
+<style>
+  .partner-hero__grid { display: grid; gap: var(--space-10); grid-template-columns: minmax(0, 1fr); align-items: center; }
+  @media (min-width: 1000px) { .partner-hero__grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); gap: 4rem; } }
+  .partner-hero h1 { max-width: 22ch; }
+  .partner-hero__copy > p { max-width: 46rem; }
+  .rate-card { padding: var(--space-8); border-radius: var(--radius-xl, 24px); background: linear-gradient(160deg, #0f172a 0%, var(--color-obsidian) 100%); color: #fff; box-shadow: var(--shadow-lg); }
+  .rate-card p { margin: 0; max-width: none; }
+  .rate-card__label { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
+  .rate-card__value { margin: var(--space-2) 0 var(--space-3) !important; font-family: var(--font-display); font-weight: 800; font-size: clamp(2.4rem, 1.6rem + 1.9vw, 3.2rem); line-height: 1; letter-spacing: -0.04em; white-space: nowrap; color: #fff; }
+  .rate-card__text { font-size: 1rem; line-height: 1.5; color: rgba(255, 255, 255, 0.85); }
+  .rate-card__foot { margin-top: var(--space-6) !important; padding-top: var(--space-4); border-top: 1px solid rgba(255, 255, 255, 0.14); font-size: 0.85rem; color: rgba(255, 255, 255, 0.6); }
+  .partner-hero__ticks { list-style: none; margin: var(--space-6) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); }
+  .partner-hero__ticks li { position: relative; padding-left: 1.6rem; font-size: 0.92rem; font-weight: 600; color: var(--color-text-secondary); }
+  .partner-hero__ticks li::before { content: ""; position: absolute; left: 0; top: 0.18em; width: 18px; height: 18px; border-radius: 50%; background: var(--color-emerald-bg); }
+  .partner-hero__ticks li::after { content: ""; position: absolute; left: 4px; top: calc(0.18em + 4px); width: 10px; height: 10px; background: var(--color-emerald-text); -webkit-mask: var(--icon-check) center / contain no-repeat; mask: var(--icon-check) center / contain no-repeat; }
+  .lede { max-width: 46rem; margin-bottom: var(--space-8); }
+
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-6); grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 860px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .step { padding: var(--space-8); }
+  .step__n { display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; margin-bottom: var(--space-4); border-radius: 50%; background: var(--color-obsidian); color: #fff; font-family: var(--font-mono); font-size: 0.9rem; font-weight: 600; }
+  .step h3 { margin-bottom: var(--space-2); }
+  .step p { margin: 0; }
+
+  .earn { padding: var(--space-8); min-width: 0; }
+  .earn .compare-table { min-width: 0; width: 100%; }
+  @media (max-width: 480px) { .earn { padding: var(--space-6); } }
+  .earn h3 { margin-bottom: var(--space-1); }
+  .earn__sub { margin: 0 0 var(--space-5); max-width: none; font-size: 0.88rem; color: var(--color-text-tertiary); }
+  .earn .table-wrap { margin: 0; }
+  .earn .compare-table th[scope="row"] { font-family: var(--font-body); font-size: 0.92rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--color-text-primary); background: transparent; }
+  .earn__note { margin: var(--space-6) 0 0; max-width: none; font-size: 0.88rem; color: var(--color-text-tertiary); }
+  .earn__note a { color: var(--color-text-primary); text-underline-offset: 3px; }
+</style>

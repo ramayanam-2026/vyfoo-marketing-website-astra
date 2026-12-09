@@ -150,6 +150,7 @@ export const footerNav = {
   trust: resourcesGroup.columns[1].links,
   company: [
     { label: "About", href: "/about" },
+    { label: "Partners", href: "/partners" },
     { label: "Contact", href: "/contact" },
     { label: "Pricing", href: "/pricing" },
     { label: "India Pricing", href: "/pricing/india" },

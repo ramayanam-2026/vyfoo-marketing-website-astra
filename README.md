@@ -196,3 +196,9 @@ Product previews use generic menu and outlet content, and the HQ preview is capt
   supports it.
 - **Cookie consent:** there is no on-site consent banner. The Cookie Policy describes the regional analytics defaults
   (denied by default for the EEA, UK, and Switzerland), so add a banner before changing that wording.
+- **Partner program** (`/partners`): the commission range, personas, steps, and FAQs live in `src/data/partners.ts`
+  (`PARTNER_RATE_MIN` and `PARTNER_RATE_MAX` drive every mention of the range, and the earnings tables are calculated from
+  the published Starter prices). Every "Become a Partner" button goes to `/contact?topic=partners#message`, which preselects
+  "Partners" in the contact form's inquiry-type dropdown and reveals the partner application fields. Partner submissions reach
+  the leads webhook with `inquiryType: "partners"` and `formName: "Partner Application"`. Payout timing and referral
+  attribution are intentionally not published; they are set in the partner agreement.

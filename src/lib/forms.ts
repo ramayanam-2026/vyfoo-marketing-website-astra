@@ -12,7 +12,8 @@
  *  - With no endpoint configured, says so plainly and offers a mailto fallback.
  *  - On any failure, keeps the visitor's input and offers the mailto fallback.
  *  - A hidden honeypot field drops bot submissions without contacting the endpoint.
- *  - No form values are ever sent to Google Analytics.
+ *  - No free-text form values are ever sent to Google Analytics. Only the form type and the fixed
+ *    inquiry-type category (a dropdown value such as "partners") are attached to events.
  */
 import { track } from "./analytics";
 
@@ -52,7 +53,9 @@ export function initLeadForm(form: HTMLFormElement): void {
     }
   }
 
-  function fieldError(input: HTMLInputElement | HTMLTextAreaElement, message: string): void {
+  type Field = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
+
+  function fieldError(input: Field, message: string): void {
     input.setAttribute("aria-invalid", "true");
     const err = form.querySelector<HTMLElement>(`#${input.id}-error`);
     if (err) {
@@ -71,13 +74,14 @@ export function initLeadForm(form: HTMLFormElement): void {
   }
 
   function validate(): boolean {
-    const invalid: Array<HTMLInputElement | HTMLTextAreaElement> = [];
-    form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("[required]").forEach((input) => {
+    const invalid: Field[] = [];
+    form.querySelectorAll<Field>("[required]").forEach((input) => {
+      if (input.disabled) return; // fields that are hidden or not applicable are never validated
       const value = input.value.trim();
       if (!value) {
         fieldError(input, input.dataset.error ?? "Please complete this field.");
         invalid.push(input);
-      } else if (input.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+      } else if (input instanceof HTMLInputElement && input.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
         fieldError(input, "Please enter a valid email address.");
         invalid.push(input);
       }
@@ -93,7 +97,7 @@ export function initLeadForm(form: HTMLFormElement): void {
     const utm = Object.fromEntries(UTM_KEYS.filter((k) => params.get(k)).map((k) => [k, params.get(k)]));
     return {
       formType,
-      formName,
+      formName: values.inquiryType === "partners" ? "Partner Application" : formName,
       ...values,
       pageUrl: location.origin + location.pathname,
       referrer: document.referrer || undefined,
@@ -135,16 +139,20 @@ export function initLeadForm(form: HTMLFormElement): void {
         keepalive: true,
       });
       if (!res.ok) throw new Error(`status ${res.status}`);
+      // Read the category before reset() puts the dropdown back to its default.
+      const inquiry = (form.elements.namedItem("inquiryType") as HTMLSelectElement | null)?.value;
+      const eventParams = { form_type: formType, ...(inquiry ? { inquiry_type: inquiry } : {}) };
       showStatus("success", "Thanks — your message was received. Our team will follow up using the email you provided.");
-      track(`${eventPrefix}_form_submitted`, { form_type: formType });
-      track("generate_lead", { form_type: formType });
+      track(`${eventPrefix}_form_submitted`, eventParams);
+      track("generate_lead", eventParams);
+      if (inquiry === "partners") track("partner_application_submitted", eventParams);
       form.reset();
     } catch {
       showStatus("error", "Something went wrong sending this form, so please email us directly so we don't lose your request:", true);
     } finally {
       clearTimeout(timer);
       submitBtn!.disabled = false;
-      submitBtn!.textContent = idleLabel;
+      submitBtn!.textContent = submitBtn!.dataset.label ?? idleLabel;
     }
   });
 }
