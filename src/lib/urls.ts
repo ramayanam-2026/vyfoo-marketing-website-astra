@@ -55,6 +55,12 @@ export const leadsEndpoint: string = (env.PUBLIC_VYFOO_LEADS_ENDPOINT ?? "").tri
 export const LOGO_URL: string =
   (env.PUBLIC_VYFOO_LOGO_URL ?? "").trim() || "https://thm48z6y8bsrgthx.public.blob.vercel-storage.com/vyfoo-logo";
 
+/**
+ * Crisp live-chat website ID. It is public by design (every visitor's browser receives it), so it is
+ * safe to commit. Set PUBLIC_CRISP_WEBSITE_ID to override it, or to an empty value to switch the chat off.
+ */
+export const CRISP_WEBSITE_ID: string = (env.PUBLIC_CRISP_WEBSITE_ID ?? "faa6d58a-145b-4854-8cca-13b1de6c399f").trim();
+
 export const CONTACT_EMAIL = "contact@vyfoo.com";
 export const CONTACT_PHONE = "+91 72172 15635";
 export const COMPANY_NAME = "VYQDA Technologies";

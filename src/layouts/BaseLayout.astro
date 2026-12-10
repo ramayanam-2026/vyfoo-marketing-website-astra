@@ -2,7 +2,7 @@
 import "../styles/global.css";
 import { buildSeo, organizationJsonLd, websiteJsonLd, type SeoProps } from "../lib/seo";
 import { GA_MEASUREMENT_ID } from "../lib/analytics";
-import { urls, LOGO_URL } from "../lib/urls";
+import { urls, LOGO_URL, CRISP_WEBSITE_ID } from "../lib/urls";
 
 interface Props extends SeoProps {
   structuredData?: object[];
@@ -14,6 +14,7 @@ const jsonLd = [organizationJsonLd(), websiteJsonLd(), ...structuredData];
 
 // GA4 loads in production builds only, so `astro dev` never sends hits.
 const gaId = import.meta.env.PROD ? GA_MEASUREMENT_ID : "";
+const crispId = import.meta.env.PROD ? CRISP_WEBSITE_ID : "";
 ---
 <!doctype html>
 <html lang="en">
@@ -78,6 +79,38 @@ const gaId = import.meta.env.PROD ? GA_MEASUREMENT_ID : "";
           });
           gtag("js", new Date());
           gtag("config", gaId, { allow_google_signals: false, allow_ad_personalization_signals: false });
+        </script>
+      </>
+    )}
+
+    {crispId && (
+      <>
+        <!-- Crisp live chat (every page). The widget script is injected once the page has loaded and the browser is
+             idle, or at the visitor's first interaction, so the third-party script stays off the critical path. -->
+        <script is:inline define:vars={{ crispId }}>
+          window.$crisp = [];
+          window.CRISP_WEBSITE_ID = crispId;
+          (function () {
+            var started = false;
+            function load() {
+              if (started) return;
+              started = true;
+              var s = document.createElement("script");
+              s.src = "https://client.crisp.chat/l.js";
+              s.async = true;
+              document.head.appendChild(s);
+            }
+            var triggers = ["pointerdown", "keydown", "scroll", "touchstart"];
+            function onFirstInteraction() {
+              triggers.forEach(function (t) { window.removeEventListener(t, onFirstInteraction); });
+              load();
+            }
+            triggers.forEach(function (t) { window.addEventListener(t, onFirstInteraction, { passive: true }); });
+            window.addEventListener("load", function () {
+              if ("requestIdleCallback" in window) window.requestIdleCallback(load, { timeout: 4000 });
+              else setTimeout(load, 3000);
+            });
+          })();
         </script>
       </>
     )}

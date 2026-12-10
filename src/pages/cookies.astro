@@ -30,7 +30,7 @@ const toc = [
     <strong>vyfoo.com</strong> and in the Vyfoo Restaurant OS at <strong>fooders.vyfoo.com</strong>.
   </p>
   <p>
-    The marketing website uses very little: analytics measurement and nothing else that tracks you. Most of the storage described
+    The marketing website uses very little: analytics measurement and a live chat widget. Most of the storage described
     below lives inside the Restaurant OS, where it is what lets a POS or kitchen terminal work, including during an internet outage.
   </p>
 
@@ -60,6 +60,12 @@ const toc = [
     Analytics, and advertising features are disabled.
   </p>
 
+  <h3>Live chat storage</h3>
+  <p>
+    The chat widget on vyfoo.com is provided by Crisp. It keeps an identifier in your browser so a conversation can continue as you
+    move between pages and when you return later. Crisp states that this storage is used for the chat service and not for tracking.
+  </p>
+
   <h2 id="cookie-table">Cookies and storage we use</h2>
   <div class="table-wrap">
     <table class="compare-table">
@@ -69,6 +75,7 @@ const toc = [
       <tbody>
         <tr><td><code>_ga</code></td><td>Analytics cookie (set by Google Analytics on vyfoo.com)</td><td>Distinguishes visitors so aggregated page-performance and conversion statistics can be produced.</td><td>2 years</td></tr>
         <tr><td><code>_ga_14XFNTXMSY</code></td><td>Analytics cookie (set by Google Analytics on vyfoo.com)</td><td>Persists session state for our Google Analytics 4 property.</td><td>2 years</td></tr>
+        <tr><td><code>crisp-client/*</code></td><td>Functional cookie (set by Crisp on vyfoo.com)</td><td>Keeps the live chat session working across pages and visits so a conversation can continue. Crisp states it is not used for tracking.</td><td>Up to 6 months, renewed when you return</td></tr>
         <tr><td>Authentication session (Restaurant OS)</td><td>Strictly necessary</td><td>Keeps authorized staff signed in and ties each request to the right account and role.</td><td>Session, or until sign-out</td></tr>
         <tr><td>Terminal state and offline cache: IndexedDB and local storage (Restaurant OS)</td><td>Strictly necessary</td><td>Holds active POS and KDS terminal state and queued orders so Hybrid Offline POS can continue during an outage and then synchronize.</td><td>Kept on the device until synchronized or cleared</td></tr>
         <tr><td>Display preferences (Restaurant OS)</td><td>Preference</td><td>Remembers display choices such as currency or region view.</td><td>Kept on the device until cleared</td></tr>
@@ -105,6 +112,7 @@ const toc = [
   <ul>
     <li><strong>Google Analytics 4</strong> is provided by Google and sets the analytics cookies listed above. Google processes the measurement data under its own privacy terms.</li>
     <li><strong>Google Fonts</strong> serves the typefaces used on vyfoo.com. Loading them sends your IP address and browser details to Google. It does not set cookies.</li>
+    <li><strong>Crisp</strong> provides the live chat. Its widget loads from crisp.chat, which receives your IP address and browser details, and Crisp processes chat conversations on our behalf. See <a href="https://help.crisp.chat/en/article/crisp-cookie-policy-1147xor/" rel="noopener">Crisp's cookie policy</a>.</li>
   </ul>
 
   <h2 id="legal-basis">Why we use them and on what basis</h2>
@@ -128,13 +136,17 @@ const toc = [
     visitors everywhere. Elsewhere, analytics measurement runs by default and you can switch it off as described below.
   </p>
   <p>
+    The live chat widget loads for visitors in every region once the page has loaded, and Crisp sets its chat storage when the widget
+    runs.
+  </p>
+  <p>
     Strictly necessary storage in the Restaurant OS is required to provide the service you ask for and is not optional. See the
     <a href="/privacy">Privacy Policy</a> for how we handle personal data more broadly.
   </p>
 
   <h2 id="manage">How to manage or withdraw consent</h2>
   <ul>
-    <li><strong>Browser controls.</strong> Every major browser lets you block or delete cookies and clear local storage. Blocking strictly necessary storage will stop the Restaurant OS from working.</li>
+    <li><strong>Browser controls.</strong> Every major browser lets you block or delete cookies and clear local storage. Blocking strictly necessary storage will stop the Restaurant OS from working, and blocking chat storage means a conversation will not continue between pages or visits.</li>
     <li><strong>Google Analytics opt-out.</strong> Google offers a browser add-on at <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">tools.google.com/dlpage/gaoptout</a> that prevents Google Analytics from collecting data about your visits.</li>
     <li><strong>Ask us.</strong> Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> and we will help you with any request about analytics data connected to your visits.</li>
   </ul>

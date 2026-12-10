@@ -202,3 +202,8 @@ Product previews use generic menu and outlet content, and the HQ preview is capt
   "Partners" in the contact form's inquiry-type dropdown and reveals the partner application fields. Partner submissions reach
   the leads webhook with `inquiryType: "partners"` and `formName: "Partner Application"`. Payout timing and referral
   attribution are intentionally not published; they are set in the partner agreement.
+- **Live chat (Crisp):** the widget is loaded from `BaseLayout.astro` on every page in production builds. The website ID is the
+  public constant `CRISP_WEBSITE_ID` in `src/lib/urls.ts` (override or switch off with `PUBLIC_CRISP_WEBSITE_ID`). The script is
+  injected after the page has loaded and the browser is idle, or at the visitor's first interaction. The Privacy and Cookie
+  policies describe the chat storage; if you enable Crisp's "Total Privacy Mode" (no cookie until a visitor opens the chat),
+  update the Cookie Policy wording to match.
