@@ -142,9 +142,22 @@ export const primaryNav: NavGroup[] = [
   pricingGroup,
 ];
 
+/**
+ * Keyword-rich anchor text for the highest-demand solution pages. One list feeds the solutions hub, the
+ * homepage, and the footer, so the anchors are identical everywhere.
+ */
+export const solutionAnchors = [
+  { label: "QSR & Fast Food POS System", href: "/solutions/qsr" },
+  { label: "Cafe, Coffee Shop & Bakery POS", href: "/solutions/cafe" },
+  { label: "Multi-Location & Chain Restaurant Software", href: "/solutions/multi-outlet" },
+  { label: "Fine Dining Restaurant POS", href: "/solutions/fine-dining" },
+  { label: "Central Kitchen & Commissary Software", href: "/solutions/central-kitchen" },
+];
+const anchorLabel = new Map(solutionAnchors.map((a) => [a.href, a.label]));
+
 export const footerNav = {
   product: productGroup.columns.flatMap((c) => c.links),
-  solutions: [...solutionsGroup.columns[0].links, ...solutionsGroup.columns[1].links],
+  solutions: [...solutionsGroup.columns[0].links, ...solutionsGroup.columns[1].links].map((l) => ({ ...l, label: anchorLabel.get(l.href) ?? l.label })),
   regions: solutionsGroup.columns[2].links,
   resources: resourcesGroup.columns[0].links,
   trust: resourcesGroup.columns[1].links,

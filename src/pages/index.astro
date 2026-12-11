@@ -6,6 +6,7 @@ import WorkflowPipeline from "../components/marketing/WorkflowPipeline.astro";
 import ArchitectureDiagram from "../components/marketing/ArchitectureDiagram.astro";
 import HQDashboardPreview from "../components/marketing/HQDashboardPreview.astro";
 import FaqAccordion from "../components/marketing/FaqAccordion.astro";
+import PopularSolutions from "../components/marketing/PopularSolutions.astro";
 import { urls } from "../lib/urls";
 import { solutions } from "../data/solutions";
 import { pricingTiers } from "../data/pricing";
@@ -42,8 +43,8 @@ const auditLog = [
 ];
 ---
 <MarketingLayout
-  title="Vyfoo — The Restaurant Operating System for Independent Restaurants and Growing Chains"
-  description="Connect POS billing, kitchen operations, QR ordering, customer fulfillment, inventory, and reporting in one restaurant operating system. For independent restaurants and multi-outlet groups."
+  title="Vyfoo — All-in-One Restaurant Operating System & Hybrid Cloud POS"
+  description="Vyfoo is an all-in-one restaurant operating system and hybrid cloud POS: POS billing, kitchen display, QR ordering, inventory, and reporting for independent restaurants and multi-outlet chains."
   path="/"
   structuredData={[softwareApplicationJsonLd(), faqJsonLd(homepageFaqs)]}
   hideFooterConvert
@@ -55,15 +56,16 @@ const auditLog = [
       <div class="hero__copy">
         <p class="eyebrow-pill">
           <span class="pulse-dot"></span>
-          <span>Unified Restaurant OS</span><span class="sep">•</span><span class="hide-xs">Cloud + Offline</span>
+          <span>All-in-One Restaurant Operating System</span><span class="sep">•</span><span class="hide-xs">Hybrid Cloud POS</span>
         </p>
         <h1>
           <span>Run your restaurant<span class="stop">.</span></span>
           <span class="hero__muted">Not five different systems<span class="stop">.</span></span>
         </h1>
         <p class="hero__lede">
-          Connect counter billing, kitchen operations, QR ordering, inventory, and outlet-level reporting in one
-          restaurant operating system — built for independent restaurants, growing brands, and multi-outlet operators.
+          Vyfoo is an all-in-one restaurant operating system and hybrid cloud POS. It connects counter billing, kitchen
+          operations, QR ordering, inventory, and outlet-level reporting, and is built for independent restaurants, growing
+          brands, and multi-outlet operators.
         </p>
         <div class="cta-group">
           <a class="btn btn--primary" href={urls.bookDemo}>Book Enterprise Demo</a>
@@ -131,6 +133,7 @@ const auditLog = [
         <p class="eyebrow">Solutions</p>
         <h2>Built around how your restaurant actually operates.</h2>
       </div>
+      <div class="solutions-popular"><PopularSolutions /></div>
       <h3 class="subhead">Enterprise & multi-location operations</h3>
       <div class="grid-auto grid-auto--3">
         {enterpriseSolutions.map((s) => (
@@ -457,4 +460,5 @@ const auditLog = [
   .path p:not(.mock-label) { margin-bottom: var(--space-6); font-size: 0.95rem; flex: 1; }
   .path .btn { width: 100%; }
   @media (min-width: 640px) { .path .btn { width: auto; } }
+  .solutions-popular { margin-bottom: var(--space-8); }
 </style>
