@@ -1,10 +1,16 @@
 ---
 import MarketingLayout from "../layouts/MarketingLayout.astro";
+import AnswerBox from "../components/marketing/AnswerBox.astro";
 import FaqSection from "../components/marketing/FaqSection.astro";
 import { urls } from "../lib/urls";
 import { breadcrumbJsonLd, faqJsonLd } from "../lib/seo";
 
 const faqs = [
+  {
+    question: "How do restaurant inventory platforms handle mismatches between POS sales, recipes, and delivery records when calculating stock?",
+    answer:
+      "They compare three sources. POS sales and recipes give theoretical usage, and delivery or purchase records add what arrived. Counts show what is left, and the gap between theoretical and actual usage is the mismatch. Vyfoo calculates the theoretical side automatically, so mismatches surface by ingredient. Accuracy depends on recipes, portions, and counts.",
+  },
   {
     question: "How do you calculate inventory variance?",
     answer:
@@ -23,8 +29,8 @@ const faqs = [
 ];
 ---
 <MarketingLayout
-  title="Restaurant Inventory Variance Explained"
-  description="What inventory variance is, why it happens, how to calculate it, and how Vyfoo's recipe-based stock deduction connects what you sell to what you actually use."
+  title="Restaurant Inventory Variance & Stock Mismatches Explained"
+  description="How restaurant inventory variance works, and how Vyfoo reconciles POS sales, recipes, and delivery records to find stock mismatches."
   path="/restaurant-inventory-variance"
   structuredData={[
     breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Inventory Variance", path: "/restaurant-inventory-variance" }]),
@@ -35,6 +41,7 @@ const faqs = [
     <div class="container prose">
       <p class="breadcrumbs"><a href="/">Home</a> / Inventory Variance</p>
       <h1>The gap between what you sold and what you used.</h1>
+      <AnswerBox heading="How does Vyfoo reconcile POS sales, recipes, and delivery records?" text={"Vyfoo reconciles three records to find stock mismatches: POS sales, recipe bills of materials, and purchase or delivery records. It deducts each sale's recipe ingredients automatically, adds deliveries, then compares theoretical usage with your counts, flagging gaps by ingredient so you can investigate them quickly."} />
       <p>Inventory variance is the difference between theoretical stock usage, based on recipes and sales, and actual stock on hand. A widening gap points to waste, portioning drift, or unrecorded loss.</p>
     </div>
   </section>

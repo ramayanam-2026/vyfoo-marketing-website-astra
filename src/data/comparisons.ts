@@ -1,6 +1,8 @@
 import type { Faq } from "./faqs";
 
 export const COMPARISON_AS_OF = "November 2026";
+/** Year shown in comparison titles; update it together with COMPARISON_AS_OF when the facts are re-verified. */
+export const COMPARISON_YEAR = 2026;
 
 export interface ComparisonRow {
   label: string;
@@ -10,6 +12,14 @@ export interface ComparisonRow {
 
 export interface Comparison {
   slug: string;
+  /** Name used in "[altName] Alternative" titles and headings. */
+  altName: string;
+  /** Short name used in "Vyfoo vs. [shortName]". */
+  shortName: string;
+  /** Adds "Best " before the alternative title. */
+  best?: boolean;
+  titleSuffix?: string;
+  relatedGuide?: { label: string; href: string };
   /** Display name used in headings and copy. */
   competitor: string;
   summary: string;
@@ -52,6 +62,11 @@ const WHY = {
 export const comparisons: Comparison[] = [
   {
     slug: "vyfoo-vs-toast",
+    altName: "Toast POS",
+    shortName: "Toast",
+    best: true,
+    titleSuffix: " Compared",
+    relatedGuide: { label: "Toast vs. Lightspeed vs. Vyfoo: the three-way guide", href: "/blog/toast-vs-lightspeed-vs-vyfoo" },
     competitor: "Toast",
     summary:
       "Toast is a restaurant platform that bundles POS software, its own hardware, and integrated payment processing. It is built around the US market, with regional offerings published for Canada, the UK, Ireland, and Australia.",
@@ -98,6 +113,8 @@ export const comparisons: Comparison[] = [
   },
   {
     slug: "vyfoo-vs-square",
+    altName: "Square for Restaurants",
+    shortName: "Square",
     competitor: "Square for Restaurants",
     summary:
       "Square for Restaurants is a payments-led POS with a free entry plan, per-location Plus and Premium plans, and integrated card processing, designed for fast self-serve setup.",
@@ -141,6 +158,10 @@ export const comparisons: Comparison[] = [
   },
   {
     slug: "vyfoo-vs-lightspeed",
+    altName: "Lightspeed Restaurant",
+    shortName: "Lightspeed",
+    best: true,
+    relatedGuide: { label: "Toast vs. Lightspeed vs. Vyfoo: the three-way guide", href: "/blog/toast-vs-lightspeed-vs-vyfoo" },
     competitor: "Lightspeed Restaurant",
     summary:
       "Lightspeed Restaurant is a tiered cloud POS from a company that also serves retail and golf. Its kitchen display is billed per screen, and several other capabilities sit in higher tiers or add-ons.",
@@ -183,6 +204,8 @@ export const comparisons: Comparison[] = [
   },
   {
     slug: "vyfoo-vs-posist",
+    altName: "Posist (Restroworks)",
+    shortName: "Posist",
     competitor: "Posist (Restroworks)",
     summary:
       "Restroworks, formerly Posist and rebranded in 2024, is a New Delhi-headquartered cloud platform for enterprise restaurant chains, franchises, and multi-brand operators. The company reports more than 25,000 restaurants across 52 countries.",
@@ -222,6 +245,8 @@ export const comparisons: Comparison[] = [
   },
   {
     slug: "vyfoo-vs-petpooja",
+    altName: "Petpooja",
+    shortName: "Petpooja",
     competitor: "Petpooja",
     summary:
       "Petpooja is an India-origin restaurant POS and billing platform widely used across Indian restaurants, with GST-ready billing, KOT workflows, and ready-made delivery-aggregator integrations.",
@@ -266,6 +291,8 @@ export const comparisons: Comparison[] = [
   },
   {
     slug: "vyfoo-vs-foodics",
+    altName: "Foodics",
+    shortName: "Foodics",
     competitor: "Foodics",
     summary:
       "Foodics is a Riyadh-based restaurant management platform focused on the MENA region, including Saudi Arabia, the UAE, Egypt, and Kuwait.",
@@ -308,6 +335,8 @@ export const comparisons: Comparison[] = [
   },
   {
     slug: "vyfoo-vs-sapaad",
+    altName: "Sapaad",
+    shortName: "Sapaad",
     competitor: "Sapaad",
     summary:
       "Sapaad is a UAE-based cloud restaurant POS and management suite covering dine-in, takeaway, delivery, and online orders, with regional sites across the Middle East and Asia.",
@@ -352,6 +381,8 @@ export const comparisons: Comparison[] = [
   },
   {
     slug: "vyfoo-vs-touchbistro",
+    altName: "TouchBistro",
+    shortName: "TouchBistro",
     competitor: "TouchBistro",
     summary:
       "TouchBistro is an iPad-based restaurant POS aimed at independent and small-group restaurants. It sells add-ons such as Kitchen Display, Inventory Management, Online Ordering, Loyalty, and Reservations for an additional cost.",
@@ -391,6 +422,8 @@ export const comparisons: Comparison[] = [
   },
   {
     slug: "vyfoo-vs-revel",
+    altName: "Revel Systems",
+    shortName: "Revel",
     competitor: "Revel Systems",
     summary:
       "Revel Systems is an iPad-based hybrid cloud POS for restaurants and retail, aimed at multi-location and franchise operators.",
@@ -434,4 +467,13 @@ export const comparisons: Comparison[] = [
 
 export function getComparisonBySlug(slug: string) {
   return comparisons.find((c) => c.slug === slug);
+}
+
+/** Search-facing copy for a comparison page: "alternative" and "vs" intent in one title. */
+export function comparisonSeo(c: Comparison) {
+  return {
+    title: `${c.best ? "Best " : ""}${c.altName} Alternative (${COMPARISON_YEAR}) | Vyfoo vs. ${c.shortName}${c.titleSuffix ?? ""}`,
+    h1: `${c.altName} alternative: Vyfoo vs. ${c.shortName}`,
+    description: `Looking for a ${c.altName} alternative? Compare Vyfoo and ${c.shortName} on pricing structure, hardware, kitchen display, and offline operation.`,
+  };
 }

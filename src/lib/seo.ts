@@ -11,8 +11,19 @@ export interface SeoProps {
   ogImage?: string;
 }
 
+/** Canonical path: no query/hash, no trailing slash (the root stays "/"). */
+export function canonicalPath(path: string): string {
+  const clean = path.split(/[?#]/)[0].replace(/\/+$/, "");
+  return clean === "" ? "/" : clean;
+}
+
+/** Absolute canonical URL: https://vyfoo.com/solutions/cafe, never /solutions/cafe/ (root is https://vyfoo.com/). */
+export function absoluteUrl(path: string): string {
+  return new URL(canonicalPath(path), SITE_URL).toString();
+}
+
 export function buildSeo(props: SeoProps) {
-  const canonical = new URL(props.path, SITE_URL).toString();
+  const canonical = absoluteUrl(props.path);
   const fullTitle = props.title.includes(SITE_NAME)
     ? props.title
     : `${props.title} | ${SITE_NAME}`;
@@ -56,7 +67,7 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
       "@type": "ListItem",
       position: i + 1,
       name: item.name,
-      item: new URL(item.path, SITE_URL).toString(),
+      item: absoluteUrl(item.path),
     })),
   };
 }
@@ -83,7 +94,7 @@ export function softwareApplicationJsonLd(region: PricingRegion = "global") {
         unitCode: "ANN",
         ...(region === "india" ? { valueAddedTaxIncluded: false } : {}),
       },
-      url: new URL(region === "india" ? "/pricing/india" : "/pricing", SITE_URL).toString(),
+      url: absoluteUrl(region === "india" ? "/pricing/india" : "/pricing"),
     },
   };
 }

@@ -4,15 +4,15 @@ import { comparisons, COMPARISON_AS_OF } from "../../data/comparisons";
 import { breadcrumbJsonLd } from "../../lib/seo";
 ---
 <MarketingLayout
-  title="Compare Vyfoo to Other Restaurant POS Systems"
-  description="Fair, sourced comparisons of Vyfoo against Toast, Square, Lightspeed, Posist (Restroworks), Petpooja, Foodics, Sapaad, TouchBistro, and Revel. See where each excels and where Vyfoo fits better."
+  title="Restaurant POS Alternatives: Compare Vyfoo to Toast, Square & More"
+  description="Restaurant POS alternatives compared fairly: Vyfoo vs. Toast, Square, Lightspeed, Posist (Restroworks), Petpooja, Foodics, Sapaad, TouchBistro, and Revel."
   path="/compare"
   structuredData={[breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Compare", path: "/compare" }])]}
 >
   <section class="page-hero">
     <div class="container prose">
       <p class="breadcrumbs"><a href="/">Home</a> / Compare</p>
-      <h1>Compare Vyfoo to other restaurant POS systems</h1>
+      <h1>Restaurant POS alternatives: Vyfoo compared</h1>
       <p>
         Every comparison shows where the other platform genuinely excels, where Vyfoo fits better, and how they
         differ on pricing structure, hardware, kitchen display, and offline operation. Compiled from public vendor
@@ -24,7 +24,7 @@ import { breadcrumbJsonLd } from "../../lib/seo";
     <div class="container grid-auto grid-auto--3">
       {comparisons.map((c) => (
         <a class="card card--link" href={`/compare/${c.slug}`}>
-          <h3>Vyfoo vs {c.competitor}</h3>
+          <h3>{c.altName} alternative: Vyfoo vs. {c.shortName}</h3>
           <p>{c.summary}</p>
           <span class="link-arrow">Read the comparison</span>
         </a>

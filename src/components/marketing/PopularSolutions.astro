@@ -1,0 +1,19 @@
+---
+import { solutionAnchors } from "../../data/navigation";
+
+interface Props { title?: string; }
+const { title = "Popular solutions" } = Astro.props;
+---
+<nav class="popular" aria-label={title}>
+  <p class="popular__title">{title}</p>
+  <ul>
+    {solutionAnchors.map((a) => <li><a href={a.href}>{a.label}</a></li>)}
+  </ul>
+</nav>
+
+<style>
+  .popular__title { margin: 0 0 var(--space-3); max-width: none; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-tertiary); }
+  .popular ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .popular a { display: inline-block; padding: 8px 14px; border-radius: var(--radius-pill); background: #fff; border: 1px solid var(--color-border); font-size: 0.88rem; font-weight: 600; text-decoration: none; color: var(--color-text-primary); transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+  .popular a:hover { border-color: var(--color-text-primary); box-shadow: var(--shadow-sm); }
+</style>

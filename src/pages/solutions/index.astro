@@ -1,6 +1,7 @@
 ---
 import MarketingLayout from "../../layouts/MarketingLayout.astro";
 import { solutions } from "../../data/solutions";
+import PopularSolutions from "../../components/marketing/PopularSolutions.astro";
 
 const enterpriseSolutions = solutions.filter((s) => s.category === "enterprise");
 const specializedSolutions = solutions.filter((s) => s.category === "specialized");
@@ -14,7 +15,8 @@ const specializedSolutions = solutions.filter((s) => s.category === "specialized
     <div class="container">
       <p class="breadcrumbs"><a href="/">Home</a> / Solutions</p>
       <h1>Solutions by operating model</h1>
-      <p>Every restaurant operates differently. Explore the operational narrative closest to yours.</p>
+      <p>Every restaurant operates differently. Pick the page closest to yours.</p>
+      <div class="hub-popular"><PopularSolutions /></div>
     </div>
   </section>
   <section class="section">
@@ -40,6 +42,7 @@ const specializedSolutions = solutions.filter((s) => s.category === "specialized
 </MarketingLayout>
 
 <style>
+  .hub-popular { margin-top: var(--space-6); }
   .card--link { text-decoration: none; display: block; }
   .card--link:hover { border-color: var(--color-accent); }
 </style>

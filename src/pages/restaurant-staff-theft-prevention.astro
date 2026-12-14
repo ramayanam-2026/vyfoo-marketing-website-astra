@@ -1,5 +1,6 @@
 ---
 import MarketingLayout from "../layouts/MarketingLayout.astro";
+import AnswerBox from "../components/marketing/AnswerBox.astro";
 import FaqSection from "../components/marketing/FaqSection.astro";
 import { urls } from "../lib/urls";
 import { breadcrumbJsonLd, faqJsonLd } from "../lib/seo";
@@ -35,6 +36,7 @@ const faqs = [
     <div class="container">
       <p class="breadcrumbs"><a href="/">Home</a> / Staff Theft Prevention</p>
       <h1>Visibility is the first defense.</h1>
+      <AnswerBox text={"Vyfoo helps prevent restaurant staff theft by making exceptions visible. Role-based permissions and manager PINs limit who can discount or void, an audit trail records who approved each action, and shift-close reconciliation compares expected and actual cash. Software cannot eliminate theft, but it makes losses easier to spot."} />
       <p>Most restaurant loss is not one dramatic event. It is small, repeated exceptions that go unnoticed because nobody is watching the same data staff can see in real time.</p>
     </div>
   </section>

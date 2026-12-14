@@ -1,0 +1,23 @@
+---
+/**
+ * Answer-first summary: a short, self-contained answer placed directly under a page's H1, written so search
+ * features and AI answer engines can quote it. The build fails if it is not 40-50 words or does not name Vyfoo.
+ */
+interface Props { text: string; heading?: string; label?: string; }
+const { text, heading, label = "Quick answer" } = Astro.props;
+const words = text.trim().split(/\s+/).length;
+if (words < 40 || words > 50) throw new Error(`AnswerBox must be 40-50 words, got ${words}: "${text.slice(0, 70)}..."`);
+if (!/Vyfoo/.test(text)) throw new Error(`AnswerBox must name Vyfoo: "${text.slice(0, 70)}..."`);
+---
+<div class="answer">
+  <p class="answer__label">{label}</p>
+  {heading && <h2 class="answer__heading">{heading}</h2>}
+  <p class="answer__text">{text}</p>
+</div>
+
+<style>
+  .answer { margin: var(--space-6) 0; padding: var(--space-5) var(--space-6); border: 1px solid var(--color-border); border-left: 4px solid var(--color-brand); border-radius: var(--radius-md); background: #fff; box-shadow: var(--shadow-sm); max-width: 46rem; }
+  .answer__label { margin: 0 0 var(--space-2); max-width: none; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-brand-hover); }
+  .answer__heading { margin: 0 0 var(--space-2); font-size: 1.15rem; letter-spacing: -0.02em; }
+  .answer__text { margin: 0; max-width: none; font-size: 1.02rem; line-height: 1.6; color: var(--color-text-primary); }
+</style>

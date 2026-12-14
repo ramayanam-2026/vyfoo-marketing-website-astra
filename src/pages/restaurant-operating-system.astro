@@ -1,5 +1,6 @@
 ---
 import MarketingLayout from "../layouts/MarketingLayout.astro";
+import AnswerBox from "../components/marketing/AnswerBox.astro";
 import { urls } from "../lib/urls";
 ---
 <MarketingLayout
@@ -11,6 +12,7 @@ import { urls } from "../lib/urls";
     <div class="container prose">
       <p class="breadcrumbs"><a href="/">Home</a> / Restaurant Operating System</p>
       <h1>What is a restaurant operating system?</h1>
+      <AnswerBox text={"A restaurant operating system is one platform that connects POS billing, kitchen display, QR ordering, pickup screens, inventory, CRM, and reporting around a single order. Vyfoo is a hybrid cloud and offline restaurant operating system for single restaurants and multi-outlet chains, sold as one annual plan."} />
       <p>
         A restaurant operating system is software that connects the stages of a restaurant's operation — order
         entry, kitchen preparation, customer fulfillment, billing, inventory, and management reporting — around a

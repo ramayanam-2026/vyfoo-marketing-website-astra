@@ -14,8 +14,8 @@ const path = `/solutions/${solution.slug}`;
 const enterprise = solution.category === "enterprise";
 ---
 <MarketingLayout
-  title={`Restaurant OS for ${solution.name}`}
-  description={`${solution.headline} Built for ${solution.buyer}.`}
+  title={solution.seo?.title ?? `Restaurant OS for ${solution.name}`}
+  description={solution.seo?.description ?? `${solution.headline} Built for ${solution.buyer}.`}
   path={path}
   structuredData={[
     breadcrumbJsonLd([
@@ -30,7 +30,7 @@ const enterprise = solution.category === "enterprise";
     <div class="container">
       <p class="breadcrumbs"><a href="/">Home</a> / <a href="/solutions">Solutions</a> / {solution.name}</p>
       <span class="tag">{enterprise ? "Enterprise" : "Specialized"}</span>
-      <h1>{solution.headline}</h1>
+      <h1>{solution.seo?.h1 ?? solution.headline}</h1>
       <p>Built for {solution.buyer}.</p>
       <div class="cta-group">
         {enterprise ? (
@@ -70,6 +70,16 @@ const enterprise = solution.category === "enterprise";
       </div>
     </div>
   </section>
+
+  {solution.sections?.map((sec, i) => (
+    <section class={`section ${i % 2 === 0 ? "section--cream" : ""}`}>
+      <div class="container prose">
+        <h2>{sec.heading}</h2>
+        {sec.paragraphs.map((p: string) => <p set:html={p} />)}
+        {sec.bullets && <ul class="check-list">{sec.bullets.map((b: string) => <li set:html={b} />)}</ul>}
+      </div>
+    </section>
+  ))}
 
   <FaqSection faqs={solution.faqs} title={`${solution.name}: common questions`} tone="subtle" />
 

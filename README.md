@@ -207,3 +207,14 @@ Product previews use generic menu and outlet content, and the HQ preview is capt
   injected after the page has loaded and the browser is idle, or at the visitor's first interaction. The Privacy and Cookie
   policies describe the chat storage; if you enable Crisp's "Total Privacy Mode" (no cookie until a visitor opens the chat),
   update the Cookie Policy wording to match.
+- **Canonical URLs and redirects:** every canonical, Open Graph, structured-data, and sitemap URL is built with `absoluteUrl()` in
+  `src/lib/seo.ts`, which strips trailing slashes (the root stays `https://vyfoo.com/`). `vercel.json` sets
+  `"trailingSlash": false`, so Vercel 308-redirects any `/x/` request to `/x`, and holds the permanent 301 redirects for legacy
+  URLs that Search Console still shows. Add a rule there whenever a URL is retired, and point it at a page that exists.
+- **Answer-first boxes:** `AnswerBox.astro` sits directly under the H1 on the guides, the hybrid offline feature page, the
+  inventory variance page, and the staff theft page. The build fails if a box is not 40-50 words or does not name Vyfoo.
+- **Solution page SEO:** `src/data/solutions.ts` accepts optional `seo` (title, description, H1) and `sections` (extra H2 blocks)
+  per solution; the cafe, QSR, and multi-outlet pages use them. The five keyword anchors used on the hub, homepage, and footer
+  live in `solutionAnchors` in `src/data/navigation.ts`.
+- **Comparison titles:** `comparisonSeo()` in `src/data/comparisons.ts` builds each "[Competitor] Alternative (year) | Vyfoo vs."
+  title. Update `COMPARISON_YEAR` together with `COMPARISON_AS_OF` when the facts are re-verified.

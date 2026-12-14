@@ -11,6 +11,8 @@ export interface ProductModule {
   flow: string;
   /** Which plans include it. */
   availability: string;
+  /** Optional 40-50 word answer-first summary shown under the H1. */
+  answer?: string;
   faqs: Faq[];
 }
 
@@ -265,6 +267,8 @@ export const productModules: ProductModule[] = [
     ],
     flow: "Online, terminals sync to the cloud as orders happen. Offline, they work over the local network and queue data. Back online, the queue synchronizes automatically and HQ reporting catches up. Your deployment plan defines which devices share the local link.",
     availability: "Included in every Vyfoo plan.",
+    answer:
+      "Vyfoo's hybrid and offline POS keeps taking orders over the venue's local network when the internet drops, stores them securely on the device, and syncs to the cloud automatically when the connection returns. Each terminal reports its sync status, so managers can see what is queued.",
     faqs: [
       {
         question: "What happens when the internet goes down?",

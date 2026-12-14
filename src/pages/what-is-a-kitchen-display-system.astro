@@ -1,5 +1,6 @@
 ---
 import MarketingLayout from "../layouts/MarketingLayout.astro";
+import AnswerBox from "../components/marketing/AnswerBox.astro";
 import { urls } from "../lib/urls";
 ---
 <MarketingLayout
@@ -11,6 +12,7 @@ import { urls } from "../lib/urls";
     <div class="container prose">
       <p class="breadcrumbs"><a href="/">Home</a> / What Is a Kitchen Display System?</p>
       <h1>What is a kitchen display system?</h1>
+      <AnswerBox text={"A kitchen display system (KDS) replaces printed kitchen tickets with live screens that route each order to the right station and track its status. Vyfoo's KDS connects to the POS and QR ordering, and bumping a ticket updates the customer pickup display automatically."} />
       <p>
         A kitchen display system (KDS) replaces printed order tickets with a live digital queue on a kitchen
         screen. When an order is placed — at the counter, through QR ordering, or takeaway — it appears on the

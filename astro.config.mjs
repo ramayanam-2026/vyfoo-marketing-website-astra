@@ -5,6 +5,8 @@ import sitemap from '@astrojs/sitemap';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://vyfoo.com',
+  // Canonical URLs have no trailing slash. Pages are built as directories (dist/x/index.html), and vercel.json
+  // ("trailingSlash": false) redirects any /x/ request to /x so only one variant can be indexed.
   trailingSlash: 'never',
   integrations: [
     sitemap({

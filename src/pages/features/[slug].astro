@@ -1,6 +1,7 @@
 ---
 import MarketingLayout from "../../layouts/MarketingLayout.astro";
 import FaqSection from "../../components/marketing/FaqSection.astro";
+import AnswerBox from "../../components/marketing/AnswerBox.astro";
 import { productModules } from "../../data/products";
 import { solutions } from "../../data/solutions";
 import { urls } from "../../lib/urls";
@@ -34,6 +35,7 @@ const otherModules = productModules.filter((p) => p.slug !== product.slug).slice
       <p class="breadcrumbs"><a href="/">Home</a> / <a href="/features">Product</a> / {product.name}</p>
       <span class="tag">{product.shortName}</span>
       <h1>{product.name}</h1>
+      {product.answer && <AnswerBox text={product.answer} />}
       <p>{product.description}</p>
       <div class="cta-group">
         <a class="btn btn--primary" href={urls.bookDemo}>Book Enterprise Demo</a>

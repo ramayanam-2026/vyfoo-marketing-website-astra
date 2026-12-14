@@ -1,0 +1,35 @@
+{
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/restaurant-inventory-mismatch-solution",
+      "destination": "/restaurant-inventory-variance",
+      "statusCode": 301
+    },
+    {
+      "source": "/restaurant-inventory-mismatch-solution/",
+      "destination": "/restaurant-inventory-variance",
+      "statusCode": 301
+    },
+    {
+      "source": "/restaurant-gst-kot-operations",
+      "destination": "/solutions/india-restaurant-pos",
+      "statusCode": 301
+    },
+    {
+      "source": "/restaurant-gst-kot-operations/",
+      "destination": "/solutions/india-restaurant-pos",
+      "statusCode": 301
+    },
+    {
+      "source": "/hybrid-offline-restaurant-pos",
+      "destination": "/features/hybrid-offline-pos",
+      "statusCode": 301
+    },
+    {
+      "source": "/hybrid-offline-restaurant-pos/",
+      "destination": "/features/hybrid-offline-pos",
+      "statusCode": 301
+    }
+  ]
+}

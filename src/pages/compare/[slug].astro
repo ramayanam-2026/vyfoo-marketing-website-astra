@@ -1,7 +1,7 @@
 ---
 import MarketingLayout from "../../layouts/MarketingLayout.astro";
 import FaqSection from "../../components/marketing/FaqSection.astro";
-import { comparisons, COMPARISON_AS_OF } from "../../data/comparisons";
+import { comparisons, comparisonSeo, COMPARISON_AS_OF } from "../../data/comparisons";
 import { urls } from "../../lib/urls";
 import { breadcrumbJsonLd, faqJsonLd } from "../../lib/seo";
 
@@ -11,10 +11,11 @@ export function getStaticPaths() {
 
 const { comparison: c } = Astro.props;
 const path = `/compare/${c.slug}`;
+const seo = comparisonSeo(c);
 ---
 <MarketingLayout
-  title={`Vyfoo vs ${c.competitor}: Features, Pricing Structure & Fit`}
-  description={`A fair comparison of Vyfoo and ${c.competitor}: where ${c.competitor} excels, where Vyfoo fits better, and how they differ on pricing structure, hardware, kitchen display, and offline operation.`}
+  title={seo.title}
+  description={seo.description}
   path={path}
   structuredData={[
     breadcrumbJsonLd([
@@ -28,7 +29,7 @@ const path = `/compare/${c.slug}`;
   <section class="page-hero">
     <div class="container prose">
       <p class="breadcrumbs"><a href="/">Home</a> / <a href="/compare">Compare</a> / {c.competitor}</p>
-      <h1>Vyfoo vs {c.competitor}</h1>
+      <h1>{seo.h1}</h1>
       <p>{c.summary}</p>
       <p class="asof">Compiled from public vendor information, {COMPARISON_AS_OF}.</p>
     </div>
@@ -66,6 +67,7 @@ const path = `/compare/${c.slug}`;
   <section class="section section--cream">
     <div class="container">
       <h2>Which one fits your restaurant?</h2>
+      {c.relatedGuide && <p class="guide-link">Comparing more than two platforms? Read <a href={c.relatedGuide.href}>{c.relatedGuide.label}</a>.</p>}
       <div class="grid-auto grid-auto--2">
         <div class="card">
           <h3>Vyfoo fits better if…</h3>
@@ -103,6 +105,8 @@ const path = `/compare/${c.slug}`;
 </MarketingLayout>
 
 <style>
+  .guide-link { margin: 0 0 var(--space-6); max-width: none; }
+  .guide-link a { color: var(--color-text-primary); font-weight: 600; text-underline-offset: 3px; }
   .asof { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.04em; color: var(--color-text-tertiary); }
   .fit .tag { margin-bottom: var(--space-4); }
   .fit .check-list { margin-bottom: 0; }
