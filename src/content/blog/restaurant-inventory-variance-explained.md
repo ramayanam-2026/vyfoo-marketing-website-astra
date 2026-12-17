@@ -1,6 +1,6 @@
 ---
 title: "Restaurant Inventory Variance Explained: How to Calculate It and What to Do About It"
-description: "What inventory variance is, how to calculate it with a worked example, why it happens, and how recipe-based deduction turns a vague stock problem into a number you can act on."
+description: "Restaurant inventory variance explained: the formula, a worked example, why it happens, and how recipe-based deduction turns stock gaps into numbers."
 publishDate: 2026-09-22
 category: "Operations"
 author: "Vyfoo Team"

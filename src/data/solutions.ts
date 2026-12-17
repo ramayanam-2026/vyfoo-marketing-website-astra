@@ -11,6 +11,8 @@ export interface Solution {
   mappedCapabilities: { module: string; href: string; note: string }[];
   /** Direct statement about adjacent-system connections for this operating model. */
   integrationNote?: string;
+  /** Meta description when the page has no full `seo` override (135-155 characters). */
+  metaDescription?: string;
   /** Overrides for the page title, meta description, and H1 (defaults are derived from name and headline). */
   seo?: { title: string; description: string; h1: string };
   /** Extra content sections. Strings may contain trusted inline HTML (links). */
@@ -517,6 +519,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: "franchise-restaurant-management",
+    metaDescription: "Franchise restaurant management with central menu and pricing control, custom role hierarchies, and franchise-wide reporting across every location.",
     name: "Franchise Operations",
     category: "enterprise",
     buyer: "Franchisors and franchise operations teams managing brand consistency across operators",
@@ -553,6 +556,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: "multi-brand-cloud-kitchen",
+    metaDescription: "Multi-brand cloud kitchen software: one shared KDS queue labeled by brand, shared stock draw-down, and brand-level reporting for virtual kitchens.",
     name: "Multi-Brand Cloud Kitchens",
     category: "enterprise",
     buyer: "Operators running several delivery-only brands out of shared kitchen space",

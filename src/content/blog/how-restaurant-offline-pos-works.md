@@ -1,6 +1,6 @@
 ---
 title: "How Restaurant Offline POS Works"
-description: "A breakdown of what 'offline POS' actually covers, from local order entry and durable storage to routing and cloud sync, and the questions to ask any vendor about it."
+description: "How restaurant offline POS works: local order entry, durable storage, routing, and cloud sync, plus the questions to ask any vendor before you buy."
 publishDate: 2026-01-20
 updatedDate: 2026-11-20
 category: "Architecture"

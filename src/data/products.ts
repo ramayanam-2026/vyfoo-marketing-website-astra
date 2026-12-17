@@ -11,6 +11,8 @@ export interface ProductModule {
   flow: string;
   /** Which plans include it. */
   availability: string;
+  /** Meta description for search results (135-155 characters). */
+  metaDescription: string;
   /** Optional 40-50 word answer-first summary shown under the H1. */
   answer?: string;
   faqs: Faq[];
@@ -19,6 +21,7 @@ export interface ProductModule {
 export const productModules: ProductModule[] = [
   {
     slug: "restaurant-pos",
+    metaDescription: "Restaurant POS for fast order entry, split bills, and GST, VAT, or sales tax, connected to the kitchen display. Runs on iPad, Android, and Windows.",
     name: "Restaurant POS",
     shortName: "POS",
     tagline: "Order entry and billing built for real restaurant floors.",
@@ -55,6 +58,7 @@ export const productModules: ProductModule[] = [
   },
   {
     slug: "kitchen-display-system",
+    metaDescription: "Kitchen display system that replaces paper tickets with a live, station-routed queue. Timers, bump actions, and a pickup screen keep the line moving.",
     name: "Kitchen Display System",
     shortName: "KDS",
     tagline: "Replace the paper ticket rail with a live kitchen queue.",
@@ -90,6 +94,7 @@ export const productModules: ProductModule[] = [
   },
   {
     slug: "qr-ordering",
+    metaDescription: "Table-linked QR ordering that sends guest orders straight into the kitchen and billing flow, with no app to download. Included in every Vyfoo plan.",
     name: "QR Ordering",
     shortName: "QR Ordering",
     tagline: "Table-linked menus guests can browse and order from directly.",
@@ -122,6 +127,7 @@ export const productModules: ProductModule[] = [
   },
   {
     slug: "order-status-display",
+    metaDescription: "Order status display that shows customers when their order is ready, synced to kitchen bump actions. Runs on any browser, smart TV, or tablet screen.",
     name: "Order Status Display",
     shortName: "OSDS",
     tagline: "Let customers see when their order is ready, without asking.",
@@ -154,6 +160,7 @@ export const productModules: ProductModule[] = [
   },
   {
     slug: "inventory-management",
+    metaDescription: "Restaurant inventory software with recipe-level stock deduction on every sale, waste logging, and variance tracking, so stock matches what you sold.",
     name: "Inventory & Recipes",
     shortName: "Inventory",
     tagline: "Connect what is sold to what is actually in stock.",
@@ -187,6 +194,7 @@ export const productModules: ProductModule[] = [
   },
   {
     slug: "multi-outlet-management",
+    metaDescription: "Multi-outlet restaurant management: central menu publishing, cross-store analytics, role hierarchies, and per-outlet tax settings for 2 to 200+ outlets.",
     name: "Multi-Outlet Management",
     shortName: "Multi-Outlet",
     tagline: "One operating model across every location.",
@@ -221,6 +229,7 @@ export const productModules: ProductModule[] = [
   },
   {
     slug: "restaurant-reporting",
+    metaDescription: "Restaurant reporting on sales, order volume, product mix, and staff, drawn from the same transactions that run the floor, with CSV and Excel exports.",
     name: "Restaurant Reporting",
     shortName: "Reporting",
     tagline: "See sales, volume, and performance without waiting on a spreadsheet.",
@@ -254,6 +263,7 @@ export const productModules: ProductModule[] = [
   },
   {
     slug: "hybrid-offline-pos",
+    metaDescription: "Hybrid offline POS that keeps taking orders over the local network when the internet drops, then syncs to the cloud automatically when it returns.",
     name: "Hybrid & Offline POS",
     shortName: "Offline POS",
     tagline: "A connectivity drop should not stop the counter from taking orders.",
@@ -289,6 +299,7 @@ export const productModules: ProductModule[] = [
   },
   {
     slug: "restaurant-crm",
+    metaDescription: "Restaurant CRM that builds guest records and order history from every counter and QR order, with WhatsApp order notifications. Your data stays yours.",
     name: "Restaurant CRM",
     shortName: "CRM",
     tagline: "Know who is ordering, without a separate loyalty tool.",

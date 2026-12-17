@@ -21,6 +21,7 @@ We make Vyfoo, so read this with that in mind. Everything below about Toast and 
 <tr><td>Kitchen display</td><td>Higher tiers or an optional add-on</td><td>Priced per screen per month</td><td>Included in every plan</td></tr>
 <tr><td>Inventory</td><td>Inventory management and food-cost tools; some features need an extra subscription</td><td>Advanced inventory in higher tiers or as an add-on</td><td>Recipe-based inventory in every plan</td></tr>
 <tr><td>Offline</td><td>Offline mode for orders, tickets, and card payments</td><td>Offline mode, with a local server option</td><td>Hybrid local-network operation that syncs when back online</td></tr>
+<tr><td>Pricing model</td><td>Tiered software plans plus hardware and card-processing fees; custom quotes for multi-location</td><td>Tiered plans with per-screen and add-on items</td><td>One published annual price per outlet, with KDS, QR ordering, inventory, and CRM included</td></tr>
 <tr><td>Multiple locations</td><td>Central menu publishing and location pricing; custom pricing for multi-location setups</td><td>Multi-location management in higher tiers or add-ons</td><td>HQ menu publishing and cross-store analytics with Growth and Enterprise</td></tr>
 </tbody>
 </table>
@@ -61,17 +62,34 @@ Lightspeed runs mainly on iPads, which many operators already own, though it is 
 
 Vyfoo prices the software subscription and runs on iPads, Android terminals, Windows touchscreens, and smart TVs, so there is no hardware purchase to start. The trade-off is that you bring or source your own devices.
 
+## Pricing and total cost: what you actually pay for
+
+Toast and Lightspeed both publish tiered plans, but the headline plan is rarely the whole bill. Toast pairs its software tiers with hardware and card-processing fees, and quotes custom pricing for multi-location and enterprise setups. Lightspeed sells tiers plus add-ons, including the kitchen display per screen per month and advanced inventory in higher tiers. We quote no competitor figures because they vary by region, plan, and negotiation.
+
+To compare total cost fairly, price each of these for your own setup:
+
+- the software tier that includes the features you need, such as KDS, inventory, and multi-location tools;
+- the number of kitchen screens, if the display is priced per screen;
+- inventory and other add-ons that sit outside the base plan;
+- hardware, whether you buy it, finance it, or already own it;
+- payment-processing rates and any commitment attached to them;
+- every additional location.
+
+Vyfoo's pricing is published and flat. **Vyfoo Complete costs $1,100 per outlet per year** (₹14,999 per outlet per year in India, excluding GST). There is no monthly price. It includes the POS, Kitchen Display System, QR ordering, Order Status Display, inventory and recipes, CRM, and reporting, with a $0 setup fee and a 30-day money-back guarantee. For 2 to 10 outlets, Growth uses per-location volume pricing, and Enterprise is a custom annual agreement for 10 to 200+ outlets.
+
+The practical difference is predictability. With a modular stack, your annual cost depends on the tier, the number of screens, the hardware, the processing, and the add-ons, so the total is something you work out site by site. With Vyfoo, the software cost for one outlet is a single published number, and there is no add-on math for the kitchen display, QR ordering, inventory, or CRM. The subscription prices the software, so devices and whatever you pay your payment processor are separate line items in any comparison. See the full [pricing](/pricing) and the [India pricing](/pricing/india).
+
 ## Multi-location pricing models
 
 For a group, the pricing model matters more than the list price. Toast publishes tiered software plans for standard restaurants and quotes custom pricing for multi-location and enterprise setups, plus hardware and card-processing fees. Lightspeed uses tiers, with multi-location management and advanced inventory in higher tiers or add-ons, and its kitchen display is billed per screen.
 
-Vyfoo prices the first outlet at a flat annual rate with everything included. Growth is priced per location for 2 to 10 outlets, and Enterprise is a custom annual agreement for 10 to 200+ outlets with HQ menu publishing, custom role hierarchies, tailored rollout playbooks, and priority SLAs. See the [multi-location restaurant software](/solutions/multi-outlet) page and the [pricing](/pricing).
+Vyfoo prices the first outlet at the flat annual rate above, with everything included. Growth is priced per location for 2 to 10 outlets, and Enterprise is a custom annual agreement for 10 to 200+ outlets with HQ menu publishing, custom role hierarchies, tailored rollout playbooks, and priority SLAs. See the [multi-location restaurant software](/solutions/multi-outlet) page and the [pricing](/pricing).
 
 ## Which should you choose?
 
 - **Choose Toast** if you want hardware, payments, and software from one vendor and a deep add-on ecosystem.
 - **Choose Lightspeed** if you are standardized on iPad and want a flexible, tiered POS, including hotel-restaurant features.
-- **Choose Vyfoo** if you want KDS, inventory, QR ordering, and CRM included in one plan, hardware freedom, and hybrid offline operation, particularly across India, the GCC, and Southeast Asia.
+- **Choose Vyfoo** if you want one published annual price with KDS, inventory, QR ordering, and CRM included, hardware freedom, and hybrid offline operation, particularly across India, the GCC, and Southeast Asia.
 
 For the full side-by-side details, read the [Vyfoo vs. Toast](/compare/vyfoo-vs-toast) and [Vyfoo vs. Lightspeed](/compare/vyfoo-vs-lightspeed) comparisons. If you would like to see how your own menu and kitchen layout map onto Vyfoo, [book a walkthrough](/contact/demo).
 

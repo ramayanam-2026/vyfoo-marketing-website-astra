@@ -1,6 +1,6 @@
 ---
 title: "Kitchen Display System Rollout Checklist: Seven Steps From Paper Tickets to Screens"
-description: "A practical checklist for rolling out a kitchen display system: mapping stations, cleaning up modifiers, placing screens, setting timers, training the line, and tuning after go-live."
+description: "Roll out a kitchen display system in seven steps: map stations, clean up modifiers, place screens, set timers, agree bump rules, train, and tune."
 publishDate: 2026-10-20
 category: "Kitchen"
 author: "Vyfoo Team"

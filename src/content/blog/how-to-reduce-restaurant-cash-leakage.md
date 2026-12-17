@@ -1,6 +1,6 @@
 ---
 title: "How to Reduce Restaurant Cash Leakage: A Practical Guide for Operators"
-description: "Where restaurant revenue quietly goes missing, how to estimate your exposure, and the permissions, audit trail, and reconciliation routine that make leakage visible."
+description: "Reduce restaurant cash leakage with permissions, manager PINs, audit trails, and shift reconciliation. Estimate your exposure and build a weekly review."
 publishDate: 2026-09-08
 category: "Operations"
 author: "Vyfoo Team"

@@ -13,7 +13,9 @@
     "check": "astro check",
     "check:css": "node scripts/check-css-vars.mjs",
     "prebuild": "npm run check:css && npm run check:env",
-    "check:env": "node scripts/check-env.mjs"
+    "check:env": "node scripts/check-env.mjs",
+    "check:meta": "node scripts/check-meta.mjs",
+    "postbuild": "npm run check:meta"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

@@ -218,3 +218,8 @@ Product previews use generic menu and outlet content, and the HQ preview is capt
   live in `solutionAnchors` in `src/data/navigation.ts`.
 - **Comparison titles:** `comparisonSeo()` in `src/data/comparisons.ts` builds each "[Competitor] Alternative (year) | Vyfoo vs."
   title. Update `COMPARISON_YEAR` together with `COMPARISON_AS_OF` when the facts are re-verified.
+- **Meta description check:** `npm run build` ends with `scripts/check-meta.mjs`, which fails the build if any indexable page has a
+  meta description under 70 or over 155 characters (redirect stubs, noindex pages, and the 404 page are skipped). Run it alone with
+  `npm run check:meta`, or set `SEO_CHECK=warn` to print the list without failing. Feature pages take their description from
+  `metaDescription` in `src/data/products.ts`, and solution pages from `seo.description` or `metaDescription` in
+  `src/data/solutions.ts`; other pages set it on their layout; blog posts use the `description` front-matter field.

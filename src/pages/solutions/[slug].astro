@@ -15,7 +15,7 @@ const enterprise = solution.category === "enterprise";
 ---
 <MarketingLayout
   title={solution.seo?.title ?? `Restaurant OS for ${solution.name}`}
-  description={solution.seo?.description ?? `${solution.headline} Built for ${solution.buyer}.`}
+  description={solution.seo?.description ?? solution.metaDescription ?? `${solution.headline} Built for ${solution.buyer}.`}
   path={path}
   structuredData={[
     breadcrumbJsonLd([

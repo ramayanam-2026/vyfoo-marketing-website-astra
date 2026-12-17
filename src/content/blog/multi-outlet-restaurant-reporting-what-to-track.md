@@ -1,6 +1,6 @@
 ---
 title: "Multi-Outlet Restaurant Reporting: What to Track and How to Review It"
-description: "The metrics headquarters should compare across restaurant locations, how to avoid misleading outlet comparisons, and a weekly review routine that turns reports into decisions."
+description: "Multi-outlet restaurant reporting: the metrics to track across locations, how to compare outlets fairly, and a weekly review routine that drives action."
 publishDate: 2026-10-06
 category: "Multi-Outlet"
 author: "Vyfoo Team"

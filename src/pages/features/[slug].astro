@@ -19,7 +19,7 @@ const otherModules = productModules.filter((p) => p.slug !== product.slug).slice
 ---
 <MarketingLayout
   title={`${product.name} for Restaurants`}
-  description={`${product.tagline} ${product.description}`}
+  description={product.metaDescription}
   path={path}
   structuredData={[
     breadcrumbJsonLd([
